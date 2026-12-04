@@ -401,19 +401,19 @@ const BG = 0x10151c;
 // Versionado por contenido de las copias web (models/web/). La prueba estática
 // recalcula los hashes, así que este mapa no puede quedar desfasado.
 const MODEL_VERSIONS = Object.freeze({
-  "antigua-aduana": "41873ca9",
-  "banco-dugand": "2d29c661",
-  "bellas-artes": "ed8eb09f",
-  "caja-agraria": "269d58ab",
-  "cine-rex": "7582bac4",
-  "edificio-garcia": "c0b1f3e4",
-  "edificio-scadta": "6aa38838",
-  "estacion-montoya": "567c00e6",
-  "estadio-romelio-martinez": "637353a5",
-  "hotel-el-prado": "e1081efb",
-  "iglesia-san-nicolas": "ee499a0d",
-  "intendencia-fluvial": "b02729e6",
-  "teatro-colon": "1d7f2b42",
+  "antigua-aduana": "e8e2d487",
+  "banco-dugand": "0c13e569",
+  "bellas-artes": "43869936",
+  "caja-agraria": "9c404dc5",
+  "cine-rex": "2bb17018",
+  "edificio-garcia": "d5a1a18c",
+  "edificio-scadta": "7808151b",
+  "estacion-montoya": "f1ee285c",
+  "estadio-romelio-martinez": "c7663755",
+  "hotel-el-prado": "3cec38da",
+  "iglesia-san-nicolas": "f2830827",
+  "intendencia-fluvial": "6d2d0e3b",
+  "teatro-colon": "5b569ff3",
 });
 
 let renderer = null;
@@ -530,7 +530,7 @@ function initScene() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // Neutral conserva el tono de las fachadas (ACES las lavaba hacia el beige).
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -540,7 +540,7 @@ function initScene() {
   if (RoomEnvironmentClass) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironmentClass(), 0.04).texture;
-    scene.environmentIntensity = 0.32;
+    scene.environmentIntensity = 0.50;
     pmrem.dispose();
   }
 
@@ -580,52 +580,78 @@ function initScene() {
     }, 3500);
   });
 
-  // Luces
-  hemi = new THREE.HemisphereLight(0xbfd0dd, 0x2a2320, 0.65);
+  // Luces — iluminación arquitectónica de 3 puntos con sombras suaves de alta resolución
+  hemi = new THREE.HemisphereLight(0xcbe0f2, 0x352b24, 0.72);
   scene.add(hemi);
 
-  keyLight = new THREE.DirectionalLight(0xfff0da, 2.6);
-  keyLight.position.set(5, 9, 4);
+  keyLight = new THREE.DirectionalLight(0xfff1dc, 2.85);
+  keyLight.position.set(5.5, 8.2, 4.8);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
-  keyLight.shadow.camera.left = -5;
-  keyLight.shadow.camera.right = 5;
-  keyLight.shadow.camera.top = 6;
-  keyLight.shadow.camera.bottom = -4;
-  keyLight.shadow.bias = -0.0004;
-  keyLight.shadow.normalBias = 0.025; // evita el acné de sombra en cubiertas inclinadas
+  keyLight.shadow.camera.near = 1.0;
+  keyLight.shadow.camera.far = 26;
+  keyLight.shadow.camera.left = -3.8;
+  keyLight.shadow.camera.right = 3.8;
+  keyLight.shadow.camera.top = 4.2;
+  keyLight.shadow.camera.bottom = -2.8;
+  keyLight.shadow.bias = -0.00025;
+  keyLight.shadow.normalBias = 0.018; // elimina acné de sombra y preserva detalle fino
+  keyLight.shadow.radius = 2.6;
   scene.add(keyLight);
 
-  const rim = new THREE.DirectionalLight(0xffb27a, 1.1);
-  rim.position.set(-6, 4, -6);
+  const rim = new THREE.DirectionalLight(0xffb574, 1.35);
+  rim.position.set(-6.5, 4.5, -5.5);
   scene.add(rim);
 
-  const fill = new THREE.DirectionalLight(0x8fa8bf, 0.45);
-  fill.position.set(-3, 2, 6);
+  const fill = new THREE.DirectionalLight(0x88acd4, 0.58);
+  fill.position.set(-4.5, 3.0, 5.5);
   scene.add(fill);
 
-  // Suelo
+  // Suelo de pedestal museográfico con halo de contacto radial
+  const floorTexCanvas = document.createElement("canvas");
+  floorTexCanvas.width = 512;
+  floorTexCanvas.height = 512;
+  const fctx = floorTexCanvas.getContext("2d");
+  if (fctx) {
+    const grad = fctx.createRadialGradient(256, 256, 12, 256, 256, 256);
+    grad.addColorStop(0.0, "#10161e");
+    grad.addColorStop(0.22, "#19222d");
+    grad.addColorStop(0.55, "#151c25");
+    grad.addColorStop(1.0, "#10151c");
+    fctx.fillStyle = grad;
+    fctx.fillRect(0, 0, 512, 512);
+  }
+  const floorTex = new THREE.CanvasTexture(floorTexCanvas);
+  floorTex.colorSpace = THREE.SRGBColorSpace;
   const ground = new THREE.Mesh(
-    new THREE.CircleGeometry(18, 64),
-    new THREE.MeshStandardMaterial({ color: 0x161d26, roughness: 0.96, metalness: 0 })
+    new THREE.CircleGeometry(18, 72),
+    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.90, metalness: 0.06 })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0x334052,
+    color: 0x4b5868,
     transparent: true,
     opacity: 0.85,
   });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(2.42, 2.47, 128), ringMat);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(2.42, 2.46, 128), ringMat);
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.005;
   scene.add(ring);
 
+  const ringAccent = new THREE.Mesh(
+    new THREE.RingGeometry(2.50, 2.518, 128),
+    new THREE.MeshBasicMaterial({ color: 0x8a6d43, transparent: true, opacity: 0.48 })
+  );
+  ringAccent.rotation.x = -Math.PI / 2;
+  ringAccent.position.y = 0.005;
+  scene.add(ringAccent);
+
   const ring2 = new THREE.Mesh(
     new THREE.RingGeometry(3.55, 3.58, 128),
-    new THREE.MeshBasicMaterial({ color: 0x232d3a, transparent: true, opacity: 0.7 })
+    new THREE.MeshBasicMaterial({ color: 0x273240, transparent: true, opacity: 0.72 })
   );
   ring2.rotation.x = -Math.PI / 2;
   ring2.position.y = 0.005;
@@ -660,11 +686,22 @@ function getBuildingBounds(obj) {
 function prepare(gltfScene) {
   const obj = gltfScene.clone(true);
 
-  // materiales listos para sombras
+  // materiales listos para sombras y filtrado anisotrópico PBR
+  const maxAniso = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
   obj.traverse((node) => {
     if (node.isMesh) {
       node.castShadow = true;
       node.receiveShadow = true;
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      for (const m of mats) {
+        if (!m) continue;
+        for (const key of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap"]) {
+          if (m[key]) {
+            m[key].anisotropy = maxAniso;
+            m[key].needsUpdate = true;
+          }
+        }
+      }
     }
   });
 

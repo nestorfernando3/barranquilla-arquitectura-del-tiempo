@@ -252,7 +252,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/antigua-aduana.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Felipe Restrepo Acosta y Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/antigua-aduana.py); fotos de referencia de Felipe Restrepo Acosta y Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública; cuerpo largo, pórtico con frontón y pabellón de cúpula documentados visualmente. Interior y fachada al río inferidos.",
       targetSize: 4.8,
     },
@@ -340,7 +340,7 @@ export const BUILDINGS: Building[] = [
       url: "/models/hotel-el-prado.glb",
       evidence: "inferido",
       credit:
-        "Modelo procedural L2 (modelgen); fotos de referencia de Jdvillalobos (CC BY-SA 4.0; una foto en dominio público), Wikimedia Commons.",
+        "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/hotel-el-prado.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0; una foto en dominio público), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; torre central, alas en U con arquerías hacia el patio y piscina documentados visualmente. Interiores, ampliaciones posteriores y remates decorativos inferidos.",
       targetSize: 4.8,
     },
@@ -436,7 +436,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/edificio-garcia.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/edificio-garcia.py); referencias de Jdvillalobos en dominio público, Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/edificio-garcia.py); referencias de Jdvillalobos en dominio público, Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción procedural interpretativa desde dos fotografías públicas: esquina curva, vitrina y mamparas de bloques de vidrio, dos bandas de balcón curvo, balcones rectos laterales, proa curva retranqueada y torre de seis plantas. Medianeras posteriores e interiores inferidos.",
       targetSize: 4.8,
     },
@@ -526,7 +526,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/estacion-montoya.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); foto de referencia de Jdvillalobos (CC BY 3.0, Wikimedia Commons).",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/estacion-montoya.py); fotos de referencia de Jdvillalobos (CC BY 3.0, Wikimedia Commons); texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; interiores, fachada posterior y cubierta interior inferidos.",
       targetSize: 4.8,
     },
@@ -596,7 +596,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/intendencia-fluvial.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Felipe Restrepo Acosta y Jdvillalobos (CC BY-SA 4.0) y Fvengoechea (CC BY-SA 3.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/intendencia-fluvial.py); fotos de referencia de Felipe Restrepo Acosta y Jdvillalobos (CC BY-SA 4.0) y Fvengoechea (CC BY-SA 3.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; la torre de control del massing original no aparece en las fuentes visuales actuales.",
       targetSize: 4.8,
     },
@@ -662,7 +662,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/edificio-scadta.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Jdvillalobos (CC BY-SA 4.0; foto 2007 en dominio público), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/edificio-scadta.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0; foto 2007 en dominio público), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; esquina curva, bandas de piso y basamento comercial documentados visualmente. Cubierta, zaga e interiores inferidos.",
       targetSize: 4.8,
     },
@@ -749,7 +749,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/teatro-colon.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/teatro-colon.py); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/teatro-colon.py); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde tres vistas públicas: proa curva de carabela a la izquierda, marquesina turquesa en voladizo sin columnas, muro modular de bloques de vidrio, cinco apliques en abanico y cuerpo derecho de dos ventanas. Sala interior y zaga inferidas.",
       targetSize: 4.8,
     },
@@ -815,7 +815,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/iglesia-san-nicolas.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/iglesia-san-nicolas.py); fotos de referencia de Tecsie (CC BY-SA 3.0) y Felipe Restrepo Acosta (CC BY-SA 4.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/iglesia-san-nicolas.py); fotos de referencia de Tecsie (CC BY-SA 3.0) y Felipe Restrepo Acosta (CC BY-SA 4.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública: fachada neogótica de cinco paños con seis columnas corintias, medallones, crestería de bustos, nicho central y dos torres octogonales con rosetones radiales y cupulines. Costado norte y testero posterior inferidos.",
       targetSize: 4.8,
     },
@@ -891,7 +891,7 @@ export const BUILDINGS: Building[] = [
       url: "/models/bellas-artes.glb",
       evidence: "inferido",
       credit:
-        "Modelo procedural L2 (modelgen); fotos de referencia de Jdvillalobos (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons.",
+        "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/bellas-artes.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note:
         "Reconstrucción interpretativa desde fotografía pública; pórtico, balconada y cubierta de teja documentados visualmente. El lenguaje neocolonial del edificio —coherente con los estilos originales de El Prado— sustituyó al brief modernista previo tras revisión documental (2026-08-22). Laterales, fondo e interiores inferidos.",
       targetSize: 4.8,
@@ -959,7 +959,7 @@ export const BUILDINGS: Building[] = [
       url: "/models/caja-agraria.glb",
       evidence: "evocativo",
       credit:
-        "Modelo procedural L2 (modelgen); fotos de referencia de Jdvillalobos (dominio público), Wikimedia Commons.",
+        "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/caja-agraria.py); fotos de referencia de Jdvillalobos (dominio público), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note:
         "Reconstrucción evocativa desde la pared ciega con relieve abstracto y el costado nervado documentados visualmente. No hay fotografía libre de la fachada principal ni del acceso; esos elementos permanecen sin modelar.",
       targetSize: 4.8,
@@ -1026,7 +1026,7 @@ export const BUILDINGS: Building[] = [
       url: "/models/estadio-romelio-martinez.glb",
       evidence: "inferido",
       credit:
-        "Modelo procedural L2 (modelgen); fotos de referencia de José David Villalobos (dominio público), Jdvillalobos (CC BY 3.0) y Hdedea (CC BY-SA 3.0), Wikimedia Commons.",
+        "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/estadio-romelio-martinez.py); fotos de referencia de José David Villalobos (dominio público), Jdvillalobos (CC BY 3.0) y Hdedea (CC BY-SA 3.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note:
         "Reconstrucción interpretativa desde fotografía pública; torre de acceso, celosías, franja ocre y cubierta curva de tribuna documentadas visualmente. La geometría completa del estadio y las remodelaciones recientes son inferidas.",
       targetSize: 4.8,
@@ -1115,7 +1115,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/banco-dugand.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/banco-dugand.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/banco-dugand.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública: ocho columnas gigantes pareadas con tercio inferior acanalado y volutas jónico-scamozzi, pórtico con artesonado, portal con frontón partido, entablamento con dentículos/modillones y ático con balaustrada. Medianeras, cubierta e interiores inferidos.",
       targetSize: 4.8,
     },
@@ -1212,7 +1212,7 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/cine-rex.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0), Jdvillalobos (dominio público) y LuisCG11 (CC BY-SA 4.0), Wikimedia Commons.",
+      credit: "Modelo procedural L2 en Blender PBR (tools/modelgen/blender/cine-rex.py); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0) y Jdvillalobos (dominio público), Wikimedia Commons; texturas PBR CC0 de Poly Haven.",
       note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; mirador curvo esquinero con emblema, pilonos déco y bandas turquesa documentados visualmente. Sala y distribución interior inferidas.",
       targetSize: 4.8,
     },

@@ -953,6 +953,16 @@ def main():
                 v.co.z -= min_z
             o.data.update()
 
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pbr_lib import upgrade_objects_to_pbr
+    upgrade_objects_to_pbr(objs, palette_spec={
+        "mat-zocalo": ("concrete", 0.50),
+        "mat-estuco_med": ("stucco", 0.45),
+        "mat-estuco_cla": ("stucco", 0.48),
+        "mat-persiana": ("corrugated", 0.65),
+        "mat-vidrio_blq": ("glass_block", 0.58),
+    })
+
     total_tris = sum(len(o.data.polygons) for o in objs)
     print(f"[blender] {SLUG}: {len(objs)} nodos, {total_tris} triángulos, min_z={min_z:.5f}")
 
@@ -970,7 +980,9 @@ def main():
         export_apply=True,
         export_normals=True,
         export_materials='EXPORT',
-        export_texcoords=False,
+        export_texcoords=True,
+        export_image_format='JPEG',
+        export_image_quality=82,
     )
     print(f"[blender] exportado GLB en {out_glb}")
 

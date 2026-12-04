@@ -1684,7 +1684,11 @@ def main():
                 v.co.z -= min_z
             o.data.update()
 
-    # Estadísticas rápidas
+    # Estadísticas rápidas y aplicación de texturas PBR CC0 + UVs métricos
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pbr_lib import upgrade_objects_to_pbr
+    upgrade_objects_to_pbr(objs)
+
     total_tris = sum(len(o.data.polygons) for o in objs)
     print(f"[blender] {SLUG}: {len(objs)} nodos, {total_tris} triángulos, min_z={min_z:.5f}")
 
@@ -1702,7 +1706,9 @@ def main():
         export_apply=True,
         export_normals=True,
         export_materials='EXPORT',
-        export_texcoords=False,
+        export_texcoords=True,
+        export_image_format='JPEG',
+        export_image_quality=82,
     )
     print(f"[blender] exportado GLB en {out_glb}")
 

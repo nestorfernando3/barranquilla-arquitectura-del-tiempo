@@ -36,14 +36,23 @@ function LoadedHeritageModel({ asset }: { asset: Model3DAsset }) {
 
     scene.traverse((node) => {
       if (!(node instanceof THREE.Mesh)) return;
-      node.castShadow = false;
-      node.receiveShadow = false;
+      node.castShadow = true;
+      node.receiveShadow = true;
       const tune = (material: THREE.Material): THREE.Material => {
         const next = material.clone();
         if (next instanceof THREE.MeshStandardMaterial) {
-          next.color.lerp(new THREE.Color("#d8d0bd"), 0.42);
-          next.roughness = 0.88;
-          next.metalness = 0.04;
+          const hasPbrMaps = Boolean(next.map || next.normalMap || next.roughnessMap);
+          if (hasPbrMaps) {
+            // Preserve baked PBR micro-grain, roughness maps, and metalness
+            next.color.lerp(new THREE.Color("#e8e0cf"), 0.12);
+            for (const tex of [next.map, next.normalMap, next.roughnessMap, next.metalnessMap]) {
+              if (tex) tex.anisotropy = 8;
+            }
+          } else {
+            next.color.lerp(new THREE.Color("#d8d0bd"), 0.42);
+            next.roughness = 0.88;
+            next.metalness = 0.04;
+          }
         }
         return next;
       };

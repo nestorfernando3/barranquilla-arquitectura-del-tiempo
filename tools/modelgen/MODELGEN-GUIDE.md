@@ -1,9 +1,10 @@
 # MODELGEN — Guía del generador procedural L2
 
 `tools/modelgen/` genera las trece reconstrucciones interpretativas L2 de
-*Barranquilla: Arquitectura del tiempo*. No produce levantamientos, texturas ni
-interiores: convierte escenas JSON auditables en GLB con geometría, normales,
-materiales, orientación y evidencia semántica validadas.
+*Barranquilla: Arquitectura del tiempo*. Convierte los generadores Blender 5.2
+(`tools/modelgen/blender/<slug>.py` + mapas PBR CC0 en `blender/textures/`) o las
+escenas JSON auditables de respaldo en GLB con geometría, normales, texturas PBR,
+orientación y evidencia semántica validadas.
 
 ## Rutas
 
@@ -43,19 +44,23 @@ es `--az 90`, no `--az 0`.
   `scenes/`. Teatro Rex (`teatro-rex.mjs`) y Estación Montoya
   (`estacion-montoya.mjs`) se generan completos desde su propio módulo; García,
   desde `edificio-garcia.mjs`.
-- Generadores Blender (`blender/<slug>.py`): si existe un script en
-  `tools/modelgen/blender/<slug>.py` (`banco-dugand.py`, `edificio-garcia.py`,
-  `iglesia-san-nicolas.py`, `teatro-colon.py`, con sus archivos `.blend` de
-  inspección), `build-all.mjs` lo ejecuta en modo headless con Blender
-  (configurable con `BLENDER_BIN`) y valida su GLB bajo el mismo contrato L2
-  (extras, nombres semánticos, normales, apoyo en `y = 0` y copias
+- Generadores Blender PBR (`blender/<slug>.py`): los 13 edificios cuentan con
+  generador propio en `tools/modelgen/blender/<slug>.py`, archivo fuente
+  `<slug>.blend`, biblioteca compartida `pbr_lib.py` y 11 juegos de mapas PBR CC0
+  en `blender/textures/` (`CREDITS.md`). `build-all.mjs` los ejecuta en modo
+  headless con Blender (configurable con `BLENDER_BIN`) y valida cada GLB bajo el
+  contrato L2 (extras, nombres semánticos, normales, apoyo en `y = 0` y copias
   byte-idénticas).
 - `npm run build:all` termina con `optimize-web.mjs`, que escribe
   `recorrido-narrativo/models/web/<slug>.glb`: partes fusionadas por rol y
-  material, vértices soldados, cuantización y `EXT_meshopt_compression`. Los GLB
-  canónicos no cambian; el recorrido carga la copia web y, si falla, el canónico.
-  Tras regenerar, actualizar `MODEL_VERSIONS` en `recorrido-narrativo/main.js`
-  (la prueba estática compara cada valor con el SHA-256 de la copia web).
+  material preservando `TEXCOORD_0` y texturas PBR embebidas, vértices soldados,
+  cuantización y `EXT_meshopt_compression`. Los GLB canónicos no cambian; el
+  recorrido carga la copia web y, si falla, el canónico. Tras regenerar,
+  actualizar `MODEL_VERSIONS` en `recorrido-narrativo/main.js` (la prueba
+  estática compara cada valor con el SHA-256 de la copia web).
+- `blender/render_studio.py` produce los renders de estudio Cycles Metal/CPU
+  (`tools/modelgen/renders/<slug>.png`, 1280×854, AgX) y el render base de
+  `recorrido-narrativo/og.jpg`.
 - `review.html?modelo=<slug>` (servido desde la raíz del repositorio) muestra
   frente, isométrica, lateral y posterior junto a las fotos de referencia, y
   cuenta triángulos degenerados y normales invertidas. `&src=<ruta.glb>` revisa
