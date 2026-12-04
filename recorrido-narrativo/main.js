@@ -402,18 +402,18 @@ const BG = 0x10151c;
 // recalcula los hashes, así que este mapa no puede quedar desfasado.
 const MODEL_VERSIONS = Object.freeze({
   "antigua-aduana": "41873ca9",
-  "banco-dugand": "980a86b4",
+  "banco-dugand": "2d29c661",
   "bellas-artes": "ed8eb09f",
   "caja-agraria": "269d58ab",
   "cine-rex": "7582bac4",
-  "edificio-garcia": "5f287ace",
+  "edificio-garcia": "c0b1f3e4",
   "edificio-scadta": "6aa38838",
   "estacion-montoya": "567c00e6",
   "estadio-romelio-martinez": "637353a5",
   "hotel-el-prado": "e1081efb",
-  "iglesia-san-nicolas": "b104dca9",
+  "iglesia-san-nicolas": "ee499a0d",
   "intendencia-fluvial": "b02729e6",
-  "teatro-colon": "33a69ad1",
+  "teatro-colon": "1d7f2b42",
 });
 
 let renderer = null;

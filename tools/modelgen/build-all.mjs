@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
+  access,
+  constants as fsConstants,
   copyFile,
   lstat,
   mkdir,
@@ -10,12 +13,15 @@ import {
   rename,
   rm,
 } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { writeModel } from "./build-lib.mjs";
 import { EXPECTED_SLUGS } from "./scene-schema.mjs";
 import { assertModel, inspectModel } from "./validate-lib.mjs";
+
+const execFileAsync = promisify(execFile);
 
 const TARGET_RELATIVE_PATHS = [
   "interactive-3d-temporal-map/public/models",
@@ -30,6 +36,7 @@ export async function buildAll({ projectRoot, validateOnly = false, faultAfterTa
   if (validateOnly) return validateCurrentTargets(targets);
 
   const scenesDirectory = join(projectRoot, "tools/modelgen/scenes");
+  const blenderDirectory = join(projectRoot, "tools/modelgen/blender");
   await assertExpectedSceneSet(scenesDirectory);
   const staging = await mkdtemp(join(tmpdir(), "bq-modelgen-all-"));
   const transactionId = randomUUID();
@@ -46,9 +53,14 @@ export async function buildAll({ projectRoot, validateOnly = false, faultAfterTa
   try {
     const summaries = [];
     for (const slug of EXPECTED_SLUGS) {
+      const blenderScript = join(blenderDirectory, `${slug}.py`);
       const scenePath = join(scenesDirectory, `${slug}.json`);
       const outputPath = join(staging, `${slug}.glb`);
-      await writeModel(scenePath, outputPath);
+      if (await pathExists(blenderScript)) {
+        await buildWithBlender(blenderScript, outputPath);
+      } else {
+        await writeModel(scenePath, outputPath);
+      }
       summaries.push(assertModel(await inspectModel(outputPath), slug));
     }
 
@@ -191,6 +203,42 @@ async function pathExists(path) {
   } catch (error) {
     if (error.code === "ENOENT") return false;
     throw error;
+  }
+}
+
+async function resolveBlenderBinary() {
+  const candidates = [
+    process.env.BLENDER_BIN,
+    "/Applications/Blender.app/Contents/MacOS/Blender",
+    join(homedir(), "IA/Blender.app/Contents/MacOS/Blender"),
+    join(homedir(), "Applications/Blender.app/Contents/MacOS/Blender"),
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    try {
+      await access(candidate, fsConstants.X_OK);
+      return candidate;
+    } catch {
+      // continue checking
+    }
+  }
+  return "blender";
+}
+
+async function buildWithBlender(scriptPath, outputPath) {
+  const blenderBin = await resolveBlenderBinary();
+  try {
+    await execFileAsync(
+      blenderBin,
+      ["-b", "--factory-startup", "--python", scriptPath, "--", outputPath],
+      { maxBuffer: 10 * 1024 * 1024 },
+    );
+  } catch (error) {
+    const detail = error.stderr?.trim() || error.message;
+    throw new Error(
+      `Blender build failed for ${scriptPath} (defina BLENDER_BIN si Blender no está en PATH): ${detail}`,
+      { cause: error },
+    );
   }
 }
 

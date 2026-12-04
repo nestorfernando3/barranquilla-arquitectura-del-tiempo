@@ -43,6 +43,13 @@ es `--az 90`, no `--az 0`.
   `scenes/`. Teatro Rex (`teatro-rex.mjs`) y Estación Montoya
   (`estacion-montoya.mjs`) se generan completos desde su propio módulo; García,
   desde `edificio-garcia.mjs`.
+- Generadores Blender (`blender/<slug>.py`): si existe un script en
+  `tools/modelgen/blender/<slug>.py` (`banco-dugand.py`, `edificio-garcia.py`,
+  `iglesia-san-nicolas.py`, `teatro-colon.py`, con sus archivos `.blend` de
+  inspección), `build-all.mjs` lo ejecuta en modo headless con Blender
+  (configurable con `BLENDER_BIN`) y valida su GLB bajo el mismo contrato L2
+  (extras, nombres semánticos, normales, apoyo en `y = 0` y copias
+  byte-idénticas).
 - `npm run build:all` termina con `optimize-web.mjs`, que escribe
   `recorrido-narrativo/models/web/<slug>.glb`: partes fusionadas por rol y
   material, vértices soldados, cuantización y `EXT_meshopt_compression`. Los GLB

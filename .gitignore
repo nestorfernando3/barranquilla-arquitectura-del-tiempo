@@ -4,4 +4,6 @@
 # Dependencias y salidas generadas
 **/node_modules/
 interactive-3d-temporal-map/dist/
+.herenow/
 *.log
+*.blend1

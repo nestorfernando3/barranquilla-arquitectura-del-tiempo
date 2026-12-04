@@ -435,9 +435,9 @@ export const BUILDINGS: Building[] = [
     ],
     model3d: {
       url: "/models/edificio-garcia.glb",
-      evidence: "evocativo",
-      credit: "Modelo procedural L2 (modelgen); referencias de Jdvillalobos en dominio público, Wikimedia Commons.",
-      note: "Reconstrucción procedural interpretativa desde dos fotografías públicas; las fachadas ocultas, la cubierta y los interiores permanecen inferidos. La malla Hunyuan3D anterior se conserva únicamente como archivo y no se muestra.",
+      evidence: "inferido",
+      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/edificio-garcia.py); referencias de Jdvillalobos en dominio público, Wikimedia Commons.",
+      note: "Reconstrucción procedural interpretativa desde dos fotografías públicas: esquina curva, vitrina y mamparas de bloques de vidrio, dos bandas de balcón curvo, balcones rectos laterales, proa curva retranqueada y torre de seis plantas. Medianeras posteriores e interiores inferidos.",
       targetSize: 4.8,
     },
     fragmentStory:
@@ -749,8 +749,8 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/teatro-colon.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons.",
-      note: "Reconstrucción interpretativa desde fotografía pública y volumetría curatorial; torre lateral, marquesina y muro de bloques de vidrio documentados visualmente. Sala interior y cubierta inferidas.",
+      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/teatro-colon.py); fotos de referencia de Felipe Restrepo Acosta (CC BY-SA 4.0) y José David Villalobos (CC BY 3.0), Wikimedia Commons.",
+      note: "Reconstrucción interpretativa desde tres vistas públicas: proa curva de carabela a la izquierda, marquesina turquesa en voladizo sin columnas, muro modular de bloques de vidrio, cinco apliques en abanico y cuerpo derecho de dos ventanas. Sala interior y zaga inferidas.",
       targetSize: 4.8,
     },
     fragmentStory: "Sección teatral: fachada de planos carabelados, sala longitudinal y torre-lámpara se separan como un corte escenográfico.",
@@ -815,8 +815,8 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/iglesia-san-nicolas.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Tecsie (CC BY-SA 3.0) y Felipe Restrepo Acosta (CC BY-SA 4.0), Wikimedia Commons.",
-      note: "Reconstrucción interpretativa desde fotografía pública; las dos torres de reloj documentadas corrigen el massing previo de torre única. Ornamento gótico simplificado.",
+      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/iglesia-san-nicolas.py); fotos de referencia de Tecsie (CC BY-SA 3.0) y Felipe Restrepo Acosta (CC BY-SA 4.0), Wikimedia Commons.",
+      note: "Reconstrucción interpretativa desde fotografía pública: fachada neogótica de cinco paños con seis columnas corintias, medallones, crestería de bustos, nicho central y dos torres octogonales con rosetones radiales y cupulines. Costado norte y testero posterior inferidos.",
       targetSize: 4.8,
     },
     fragmentStory: "Estratos verticales: nave, torre y remate se elevan en secuencia, como el orden de la procesión.",
@@ -1115,8 +1115,8 @@ export const BUILDINGS: Building[] = [
     model3d: {
       url: "/models/banco-dugand.glb",
       evidence: "inferido",
-      credit: "Modelo procedural L2 (modelgen); fotos de referencia de Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons.",
-      note: "Reconstrucción interpretativa desde fotografía pública; columnata clásica monumental (capiteles corintios según la foto) y entablamento documentados visualmente. Fachadas laterales, cubierta e interiores inferidos.",
+      credit: "Modelo procedural L2 en Blender (tools/modelgen/blender/banco-dugand.py); fotos de referencia de Jdvillalobos (CC BY-SA 4.0), Wikimedia Commons.",
+      note: "Reconstrucción interpretativa desde fotografía pública: ocho columnas gigantes pareadas con tercio inferior acanalado y volutas jónico-scamozzi, pórtico con artesonado, portal con frontón partido, entablamento con dentículos/modillones y ático con balaustrada. Medianeras, cubierta e interiores inferidos.",
       targetSize: 4.8,
     },
     fragmentStory: "Estratos clásicos: basamento bancario, gran orden columnado y frontis se separan mostrando la arquitectura como garantía.",

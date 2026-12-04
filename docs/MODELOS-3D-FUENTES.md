@@ -37,18 +37,18 @@ mallas fusionadas por rol y material, vértices soldados y compresión
 | slug | fotos locales | partes | triángulos | canónico | web |
 |---|---:|---:|---:|---:|---:|
 | antigua-aduana | 4 | 450 | 9 536 | 1075.6 KB | 105.1 KB |
-| banco-dugand | 2 | 263 | 8 792 | 866.7 KB | 99.0 KB |
+| banco-dugand | 2 | 39 | 47 300 | 2169.3 KB | 448.6 KB |
 | bellas-artes | 2 | 216 | 7 352 | 724.0 KB | 83.3 KB |
 | caja-agraria | 2 | 79 | 10 776 | 880.8 KB | 101.3 KB |
 | cine-rex | 3 | 1 023 | 28 228 | 2921.1 KB | 306.9 KB |
-| edificio-garcia | 2 | 1 106 | 19 188 | 2290.0 KB | 221.4 KB |
+| edificio-garcia | 2 | 48 | 17 600 | 827.8 KB | 170.3 KB |
 | edificio-scadta | 2 | 634 | 12 240 | 1441.7 KB | 141.0 KB |
 | estacion-montoya | 2 | 508 | 6 244 | 858.0 KB | 85.0 KB |
 | estadio-romelio-martinez | 4 | 202 | 5 796 | 602.6 KB | 76.3 KB |
 | hotel-el-prado | 4 | 431 | 13 332 | 1346.3 KB | 148.4 KB |
-| iglesia-san-nicolas | 2 | 124 | 8 072 | 710.1 KB | 99.6 KB |
+| iglesia-san-nicolas | 2 | 89 | 72 718 | 2804.2 KB | 556.3 KB |
 | intendencia-fluvial | 3 | 232 | 3 812 | 473.0 KB | 53.8 KB |
-| teatro-colon | 4 (3 fuentes) | 365 | 6 532 | 782.1 KB | 78.2 KB |
+| teatro-colon | 4 (3 fuentes) | 44 | 17 318 | 802.1 KB | 175.7 KB |
 
 Todos quedan bajo el límite de 100 000 triángulos y 8 MB por activo.
 
@@ -69,12 +69,25 @@ Todos quedan bajo el límite de 100 000 triángulos y 8 MB por activo.
 
 ### banco-dugand
 
-- Fuentes: dos vistas CC BY-SA 4.0.
-- Modelo: escalinata, ocho columnas clásicas gigantes, huecos profundos,
-  entablamento con dentículos, frontón y ático.
-- Corrección: representa un frente monumental de templo, no la antigua
-  interpretación de esquina residencial/comercial de vanos repetidos.
-- Limitaciones: interiores, costados no visibles y detalle exacto de capiteles.
+- Fuentes: dos vistas CC BY-SA 4.0 acreditadas (`photo-1` fachada templo
+  corintio/jónico y detalle exterior `photo-4`; no se extrapola el interior).
+- Modelo (generador Blender `tools/modelgen/blender/banco-dugand.py`, archivo
+  fuente `banco-dugand.blend`): escalinata de tres peldaños, ocho columnas
+  clásicas gigantes dispuestas en cuatro pares gemelos con basas áticas, tercio
+  inferior acanalado (20 estrías), collarín foliado, fuste superior almohadillado
+  y capiteles jónico-scamozzi con volutas en espiral; pórtico retranqueado con
+  artesonado de doce casetones, portal central con puertas de madera, dintel
+  denticulado y escudo en frontón partido con volutas, vanos altos acristalados
+  y rejas inferiores; entablamento monumental horizontal con medallones, friso
+  de guirnaldas, dentículos, modillones y ático con balaustrada de 32 balaustres
+  y cuatro pedestales con acróteras; medianeras laterales/posteriores y azotea
+  cerradas como `inferred`, más andén de contexto.
+- Revisión 2026-12-04 (Blender 5.2): reconstrucción completa en Blender (`bpy` /
+  `bmesh`) que corrige el pareado real de las ocho columnas, retira las alas
+  laterales inventadas y la cubierta flotante previa, y detalla volutas,
+  estrías, artesonado y balaustrada.
+- Limitaciones: interiores, medianeras ocultas y cubierta no visibles en foto
+  permanecen neutros o marcados como `inferred`.
 
 ### bellas-artes
 
@@ -105,12 +118,23 @@ Todos quedan bajo el límite de 100 000 triángulos y 8 MB por activo.
 
 - Fuentes: dos vistas de Jdvillalobos / José David Villalobos, dominio público
   (PD-self), registradas en `assets/reference-images/edificio-garcia/credits.json`.
-- Modelo de producción: basamento comercial, dos bandas de balcón curvo, ventanas
-  corridas, bloques de vidrio, cuerpos retranqueados y torre posterior; L2 procedural.
+- Modelo de producción (generador Blender `tools/modelgen/blender/edificio-garcia.py`,
+  archivo fuente `edificio-garcia.blend`): basamento comercial oscuro de esquina
+  curva con vitrina curva de bloques de vidrio en tres tramos, persianas
+  metálicas acanaladas con calados de ventilación y acceso residencial déco de
+  franjas horizontales y marquesina; dos bandas corridas de balcones curvos
+  volados con cielorraso crema, diez mamparas divisorias de bloques de vidrio,
+  ventanales curvos corridos con viseras metálicas inclinadas; tres cuerpos
+  laterales escalonados con balcones rectos volados abiertos; cuarta y quinta
+  planta retranqueadas con proa curva secundaria, terrazas ajardinadas y torre
+  corona de seis plantas; andén esquinero curvo de contexto.
+- Revisión 2026-12-03 (Blender 5.2): reconstrucción completa en Blender (`bpy` /
+  `bmesh`) sustituyendo el escalonamiento genérico azulado por la volumetría
+  real documentada en `photo-1` y `photo-2` (menos nodos y peso, mayor fidelidad).
 - Archivo de proceso: la malla Hunyuan3D anterior se conserva fuera de producción
   en `assets/model-archive/edificio-garcia-hunyuan3d.glb` para auditoría histórica.
-- Limitaciones: masa posterior, fachadas ocultas, cubierta e interiores son neutros
-  o inferidos desde las dos tomas.
+- Limitaciones: medianeras posteriores, cubierta superior e interiores no son
+  visibles en las dos tomas y quedan neutros o marcados como `inferred`.
 
 ### edificio-scadta
 
@@ -153,14 +177,27 @@ Todos quedan bajo el límite de 100 000 triángulos y 8 MB por activo.
 
 ### iglesia-san-nicolas
 
-- Fuentes: dos vistas CC BY-SA 3.0 / CC BY-SA 4.0.
-- Modelo: nave, cubierta, dos torres, paños y portales apuntados, dos rosetones con
-  tracería, campanarios, cupulines, pináculos y contrafuertes.
-- Revisión 2026-11-17: bajo la cornisa principal las torres son parte de la
-  fachada blanca con pilastras salmón (`photo-2`); el salmón queda en los cuerpos
-  altos. Cupulines más esbeltos sobre tambor octogonal y pináculos en las
-  esquinas de cada torre.
-- Limitaciones: retablos, vitrales, interiores y laterales no fotografiados.
+- Fuentes: dos vistas CC BY-SA 3.0 / CC BY-SA 4.0 (`photo-1` vista tres cuartos
+  con costado sur; `photo-2` elevación frontal directa).
+- Modelo (generador Blender `tools/modelgen/blender/iglesia-san-nicolas.py`,
+  archivo fuente `iglesia-san-nicolas.blend`): fachada oeste neogótica de cinco
+  paños con seis columnas corintias salmón, portales apuntados con vanos
+  perforados y puertas de madera con cuarterones, frontoncillos y lunetos
+  laterales, ventanales lanceta con celosía, cinco medallones celestes con
+  cartelas, cornisa principal con crestería de doce bustos, frontones
+  secundarios, hastial central curvo con estatua de San Nicolás bajo dosel y
+  cruz; dos torres octogonales de tres cuerpos con balconcillos, campana de
+  bronce en la izquierda y celosía en la derecha, tambor de rosetones con
+  tracería radial de doce radios, 36 pináculos góticos, linternas octogonales
+  abiertas y cupulines ojivales blancos; costado sur documentado de siete
+  tramos y atrio de contexto.
+- Revisión 2026-12-03 (Blender 5.2): reconstrucción completa en Blender (`bpy` /
+  `bmesh`) sustituyendo los cubos cuadrados previos por torres octogonales
+  fieles a las dos fotos, vanos reales perforados, carpintería detallada,
+  medallones, crestería de bustos y costado sur articulado.
+- Limitaciones: retablos, vitrales interiores, planta y costado norte/testero
+  posterior no fotografiados (resueltos de forma simétrica o neutra y marcados
+  como `inferred`).
 
 ### intendencia-fluvial
 
@@ -174,11 +211,27 @@ Todos quedan bajo el límite de 100 000 triángulos y 8 MB por activo.
 ### teatro-colon
 
 - Fuentes: cuatro archivos locales acreditados (tres registros distintos), CC
-  BY-SA 4.0 / CC BY 3.0.
-- Modelo: fachada art déco amarilla/turquesa asimétrica, torre lateral, planos que
-  evocan carabelas, muro reticulado de vidrio, ventana corrida y marquesina curva.
-- Limitaciones: masa de sala y zaga es neutra/inferida; no se inventan interiores,
-  cúpula ni una composición posterior simétrica.
+  BY-SA 4.0 / CC BY 3.0 (`photo-1` fachada frontal, `photo-2` vista tres cuartos
+  derecha y `photo-3` vista tres cuartos izquierda).
+- Modelo (generador Blender `tools/modelgen/blender/teatro-colon.py`, archivo
+  fuente `teatro-colon.blend`): fachada art déco amarilla/turquesa con
+  orientación corregida —proa curva de carabela inclinada a la izquierda (`-x`)
+  con franjas turquesas y cornisa escalonada, esquina izquierda con ventana
+  trapezoidal en pendiente, cuerpo acristalado en voladizo, alero y tambor
+  cilíndrico turquesa; centro con marquesina curva turquesa en voladizo puro
+  (sin columnas de apoyo), plafón blanco con luminarias, baranda metálica
+  tubular, escalinata de cuatro peldaños, portal profundo con cinco apliques
+  turquesas en abanico, muro modular 3D de bloques de vidrio (32 × 10) en marco
+  en L turquesa y franja superior de cuatro tramos; cuerpo asimétrico derecho
+  (`+x`) con dos ventanas apiladas en recercos turquesas y acceso comercial;
+  costado izquierdo articulado con pilastras turquesas y calado; sala y zaga
+  escalonadas neutras (`inferred`) y andén de contexto.
+- Revisión 2026-12-04 (Blender 5.2): reconstrucción completa en Blender (`bpy` /
+  `bmesh`) corrigiendo el espejo izquierda/derecha del modelo anterior, retirando
+  las columnas inventadas bajo la marquesina y restituyendo la proa curva real,
+  los cinco apliques, la ventana trapezoidal y el bloque derecho de dos ventanas.
+- Limitaciones: sala interior, zaga y cubierta posterior son neutras/inferidas;
+  no se inventan interiores, cúpula ni una composición posterior simétrica.
 
 ## Reproducibilidad
 
@@ -194,6 +247,7 @@ Revisión visual: con un servidor estático en la raíz del repositorio, abrir
 `tools/modelgen/review.html?modelo=<slug>`. Muestra cuatro vistas, las fotos de
 referencia y un conteo de triángulos degenerados y normales invertidas.
 
-Las escenas JSON son la fuente geométrica reproducible. Un refinamiento debe
+Las escenas JSON (y los scripts Blender en `tools/modelgen/blender/<slug>.py`,
+cuando existen) son la fuente geométrica reproducible. Un refinamiento debe
 partir de ellas, mantener la trazabilidad fotográfica y volver a sincronizar los
 dos destinos mediante `build:all`; no se reemplazan GLB individuales a mano.
