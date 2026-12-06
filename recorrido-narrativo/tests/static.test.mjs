@@ -9,7 +9,7 @@ const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 function functionSource(name, source = js) {
   const start = source.indexOf(`function ${name}(`);
   assert.notEqual(start, -1, `missing function ${name}`);
-  const open = source.indexOf("{", start);
+  const open = source.indexOf("{", source.indexOf(")", start));
   let depth = 0;
   for (let i = open; i < source.length; i++) {
     if (source[i] === "{") depth++;
@@ -234,4 +234,52 @@ test("timeline names each stop on hover/focus and marks act changes", () => {
 
 test("mobile story mode keeps the model as a dimmed background", () => {
   assert.match(css, /body\[data-mobile-mode="story"\] #stage\s*\{\s*opacity:\s*0\.\d+;/);
+});
+
+/* ---------- Banda sonora de época ---------- */
+
+const music = readFileSync(new URL("../music.js", import.meta.url), "utf8");
+
+test("every stop has a period track with a main and a backup YouTube ID", async () => {
+  const { SOUNDTRACK } = await import("../soundtrack.js");
+  assert.deepEqual(Object.keys(SOUNDTRACK), stopSlugs);
+  for (const [slug, t] of Object.entries(SOUNDTRACK)) {
+    assert.match(t.videoId, /^[\w-]{11}$/, `${slug} videoId`);
+    assert.match(t.backupId, /^[\w-]{11}$/, `${slug} backupId`);
+    assert.notEqual(t.videoId, t.backupId, `${slug} backup must differ`);
+    for (const field of ["title", "artist", "year", "note"]) assert.ok(t[field], `${slug}.${field}`);
+    assert.ok(t.note.length <= 160, `${slug} note ≤ 160`);
+  }
+});
+
+test("the YouTube API is requested lazily from script, never from the HTML", () => {
+  assert.doesNotMatch(html, /youtube\.com\/iframe_api/);
+  assert.match(music, /youtube\.com\/iframe_api/);
+  assert.match(music, /youtube-nocookie\.com/);
+  assert.match(music, /requestIdleCallback/);
+});
+
+test("music only sounds after a visitor gesture and can always be silenced", () => {
+  assert.match(js, /\$\("btn-start"\)\.addEventListener\("click",\s*unlockMusic\)/);
+  assert.match(music, /if \(!enabled \|\| !unlocked \|\| document\.hidden\)/);
+  assert.match(html, /id="btn-sound"[^>]*aria-pressed/);
+  assert.match(js, /e\.key === "m" \|\| e\.key === "M"/);
+});
+
+test("panel has no eyebrow above the heading and icons are drawn, not glyphs", () => {
+  assert.doesNotMatch(html, /stop-meta-top|intro-kicker/);
+  assert.doesNotMatch(html, /[◆▶❚]/);
+  assert.doesNotMatch(js, /play-icon/);
+});
+
+test("rapid navigation interrupts the panel transition without dropping clicks", () => {
+  const source = functionSource("go");
+  assert.doesNotMatch(source, /if\s*\(\s*transitioning/);
+  assert.match(source, /clearTimeout\(swapTimer\)/);
+});
+
+test("radio screen provides an accessible trigger for song notes on touch and keyboard", () => {
+  assert.match(html, /id="btn-radio-info"[^>]*aria-expanded="false"[^>]*aria-controls="radio-notes"/);
+  assert.match(music, /setEnabled\(on\)/);
+  assert.match(music, /const needsStart = !enabled \|\| !unlocked \|\| state === "idle" \|\| state === "blocked"/);
 });

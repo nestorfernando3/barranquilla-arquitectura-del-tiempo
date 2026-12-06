@@ -16,8 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Modelo 3D de la Iglesia de San Nicolás sobre fondo nocturno, con el título Barranquilla · Arquitectura del tiempo">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23d9a441'/%3E%3C/svg%3E">
 <link rel="preload" href="./vendor/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=20261117">
+<link rel="stylesheet" href="./styles.css?v=20261205c">
 <script type="importmap">
 {
   "imports": {
@@ -35,22 +36,53 @@
 
 <header class="top">
   <a class="brand" href="#" id="brand-home">
-    <span class="brand-mark">◆</span>
+    <svg class="brand-mark" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 9.4 5 5 9.4 0.6 5Z" fill="currentColor"/></svg>
     <span class="brand-text">Barranquilla <em>· Arquitectura del tiempo</em></span>
   </a>
-  <button class="ghost-btn" id="btn-about" type="button">Sobre el recorrido</button>
+  <div class="top-actions">
+    <!-- Dial: banda sonora de época (reproductor de YouTube, opcional) -->
+    <section class="radio" id="radio" aria-label="Banda sonora de época" data-state="idle" data-deck="0" hidden>
+      <div class="radio-screen">
+        <div class="radio-deck" data-deck="0" aria-hidden="true"><div id="yt-a"></div></div>
+        <div class="radio-deck" data-deck="1" aria-hidden="true"><div id="yt-b"></div></div>
+        <button class="radio-info-btn" id="btn-radio-info" type="button" aria-expanded="false" aria-controls="radio-notes" aria-label="Ver detalles de la canción"></button>
+      </div>
+      <div class="radio-meta" id="radio-meta" aria-live="polite">
+        <p class="radio-title" id="radio-title"></p>
+        <p class="radio-sub"><span id="radio-artist"></span> · <span id="radio-year"></span></p>
+      </div>
+      <button class="radio-toggle" id="btn-sound" type="button" aria-pressed="false" aria-label="Activar la banda sonora">
+        <svg class="ico ico-sound" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="mute" d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="radio-status" id="radio-status">Toca para escuchar</span>
+      </button>
+      <div class="radio-notes" id="radio-notes">
+        <div class="radio-notes-head">
+          <p class="radio-notes-title" id="radio-notes-title"></p>
+          <p class="radio-notes-sub" id="radio-notes-sub"></p>
+        </div>
+        <p class="radio-note" id="radio-note"></p>
+        <p class="radio-origin" id="radio-origin"></p>
+        <a class="radio-link" id="radio-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Escuchar en YouTube<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+    <button class="ghost-btn" id="btn-about" type="button" aria-label="Sobre el recorrido">
+      <svg class="ico ico-info" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="currentColor"/></svg>
+      <span class="about-label">Sobre el recorrido</span>
+    </button>
+  </div>
 </header>
 
 <main id="ui">
 
   <!-- Panel narrativo -->
   <section id="panel" aria-live="polite">
-    <div class="stop-meta-top">
-      <span class="kicker" id="stop-act"></span>
-      <span class="counter" id="stop-counter">01 / 13</span>
-    </div>
     <p class="year" id="stop-year"></p>
     <h1 class="name" id="stop-name"></h1>
+    <p class="stop-meta">
+      <span class="act" id="stop-act"></span>
+      <span class="counter" id="stop-counter">01 / 13</span>
+    </p>
     <div class="body" id="stop-body"></div>
     <div class="chips" id="stop-chips"></div>
     <div class="hint" id="hint-drag">Arrastra para girar el modelo · rueda para acercar</div>
@@ -70,7 +102,9 @@
   <footer class="timeline-wrap">
     <div class="transport">
       <button class="ghost-btn small" id="btn-play" type="button" aria-pressed="false">
-        <span id="play-icon">▶</span><span id="play-label">Recorrido automático</span>
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
+        <span id="play-label">Recorrido automático</span>
       </button>
       <button class="ghost-btn small mobile-mode-btn" id="btn-mobile-mode" type="button" aria-pressed="false">Ver modelo</button>
       <span class="loader" id="loader" role="status" aria-live="polite" hidden>Cargando modelo…</span>
@@ -83,8 +117,8 @@
 <!-- Portada -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
   <div class="intro-inner">
-    <p class="intro-kicker">Un recorrido en trece edificios · cuatro actos · una sola orilla</p>
     <h1 id="intro-title">Barranquilla<br><span>Arquitectura del tiempo</span></h1>
+    <p class="intro-sub">Un recorrido en trece edificios · cuatro actos · una sola orilla</p>
     <p class="intro-lede">
       Barranquilla no nació de un acta de fundación: nació de un muelle.
       Durante un siglo, todo lo que la ciudad fue —el café y el avión, el déco
@@ -93,6 +127,10 @@
       del riel de 1871 al concreto de 1961.
     </p>
     <button id="btn-start" type="button">Comenzar el recorrido</button>
+    <button class="intro-sound" id="btn-intro-sound" type="button" aria-pressed="true">
+      <span class="intro-sound-dot" aria-hidden="true"></span>
+      <span id="intro-sound-label">Con banda sonora de época</span>
+    </button>
     <p class="intro-foot">≈ 12 minutos · con flechas ← → también funciona · modelos 3D interactivos</p>
   </div>
 </div>
@@ -100,7 +138,6 @@
 <!-- Tarjeta final -->
 <div id="endcard" role="dialog" aria-modal="false" aria-labelledby="end-title" hidden>
   <div class="end-inner">
-    <p class="kicker">Epílogo</p>
     <h2 id="end-title">La tesis cabe en una frase</h2>
     <p class="end-lede">
       Barranquilla se construyó mirando el agua. Cada edificio de este recorrido
@@ -155,6 +192,15 @@
       (año exacto y autoría). Las fechas del resto de paradas están verificadas
       en las fuentes citadas por el atlas completo.
     </p>
+    <h3>La banda sonora</h3>
+    <p>
+      Cada parada suena con una pieza barranquillera o caribeña de la época del
+      edificio; para los edificios anteriores al disco se eligió música
+      tradicional de la región. El audio no se aloja en este sitio: se reproduce
+      desde YouTube con su reproductor embebido, y los derechos pertenecen a sus
+      autores, intérpretes y sellos. Puedes silenciarla con el control del dial
+      o con la tecla M.
+    </p>
     <form method="dialog"><button class="primary">Cerrar</button></form>
   </article>
 </dialog>
@@ -165,6 +211,6 @@
   </p>
 </noscript>
 
-<script type="module" src="./main.js?v=20261204-pbr"></script>
+<script type="module" src="./main.js?v=20261205c"></script>
 </body>
 </html>

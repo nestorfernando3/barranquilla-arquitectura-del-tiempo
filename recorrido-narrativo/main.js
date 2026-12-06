@@ -189,7 +189,7 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    ------------------------------------------------------------ */
 
 let index = -1;            // parada actual
-let transitioning = false; // bloquea navegación durante transición
+let swapTimer = null;      // temporizador de cambio de panel (interrumpible)
 let playTimer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -262,16 +262,27 @@ function syncTimeline() {
    ------------------------------------------------------------ */
 
 function go(i, opts = {}) {
-  if (transitioning || i === index) return;
   i = Math.max(0, Math.min(STOPS.length - 1, i));
+  if (i === index) return;
   const from = index;
   index = i;
 
   stopPlay();
   hideEndcard();
   setMobileMode("story");
+  syncTimeline();
+  $("btn-prev").disabled = i === 0;
+  const nxt = $("btn-next");
+  nxt.disabled = false;
+  const esUltima = i === STOPS.length - 1;
+  nxt.classList.toggle("final", esUltima);
+  nxt.setAttribute("aria-label", esUltima ? "Terminar y ver el epílogo" : "Parada siguiente");
 
-  // Panel: salida → contenido → entrada
+  // Panel: salida → contenido → entrada (interrumpible ante clics rápidos)
+  const alreadyLeaving = Boolean(swapTimer);
+  clearTimeout(swapTimer);
+  swapTimer = null;
+
   const swap = () => {
     renderStop(i);
     syncTimeline();
@@ -284,16 +295,90 @@ function go(i, opts = {}) {
   if (from === -1 || REDUCED) {
     swap();
   } else {
-    transitioning = true;
     panel.classList.add("leaving");
-    setTimeout(() => {
+    swapTimer = setTimeout(() => {
+      swapTimer = null;
       swap();
-      transitioning = false;
-    }, 420);
+    }, alreadyLeaving ? 180 : 360);
   }
 
   history.replaceState(null, "", "#parada=" + encodeURIComponent(STOPS[i].slug));
+  applyEra(STOPS[i].slug, from === -1);
   showModel(STOPS[i].slug).then(() => preloadNeighbors(i));
+}
+
+/* ---------- Entorno de época ----------
+   environment.js describe, por parada, la luz, el cielo y la paleta de su época.
+   Es opcional: si falla, el recorrido conserva su noche neutra. */
+let eraModule = null;
+const eraReady = import("./environment.js?v=20261205c")
+  .then((m) => {
+    eraModule = m;
+    if (index >= 0) applyPalette(STOPS[index].slug);
+    return m;
+  })
+  .catch((err) => {
+    console.warn("Entorno de época no disponible:", err);
+    return null;
+  });
+
+function applyPalette(slug) {
+  const palette = eraModule && eraModule.paletteFor ? eraModule.paletteFor(slug) : null;
+  if (!palette) return;
+  const root = document.documentElement.style;
+  for (const [key, value] of Object.entries(palette)) root.setProperty(`--${key}`, value);
+}
+
+function applyEra(slug, instant) {
+  document.body.dataset.era = slug;
+  applyPalette(slug);
+  if (env) env.setStop(slug, { instant: instant || REDUCED });
+  if (music) music.cue(slug);
+}
+
+/* ---------- Banda sonora ----------
+   music.js + soundtrack.js: una pieza por parada, con fundido cruzado.
+   La API de YouTube se pide en reposo y sólo suena tras un gesto. */
+let music = null;
+Promise.all([import("./music.js?v=20261205c"), import("./soundtrack.js?v=20261205c")])
+  .then(([{ createMusic }, { SOUNDTRACK }]) => {
+    music = createMusic({
+      tracks: SOUNDTRACK,
+      el: {
+        root: $("radio"),
+        meta: $("radio-meta"),
+        title: $("radio-title"),
+        artist: $("radio-artist"),
+        year: $("radio-year"),
+        notesTitle: $("radio-notes-title"),
+        notesSub: $("radio-notes-sub"),
+        note: $("radio-note"),
+        origin: $("radio-origin"),
+        link: $("radio-link"),
+        status: $("radio-status"),
+        toggle: $("btn-sound"),
+        infoBtn: $("btn-radio-info"),
+        deckA: $("yt-a"),
+        deckB: $("yt-b"),
+      },
+    });
+    syncIntroSound();
+    if (index >= 0) music.cue(STOPS[index].slug);
+  })
+  .catch((err) => {
+    $("btn-intro-sound").hidden = true;
+    console.warn("Banda sonora no disponible:", err);
+  });
+
+function syncIntroSound() {
+  const on = music ? music.enabled : true;
+  $("btn-intro-sound").setAttribute("aria-pressed", String(on));
+  $("intro-sound-label").textContent = on ? "Con banda sonora de época" : "Sin banda sonora";
+}
+
+// Cualquier primer gesto dentro del recorrido habilita el sonido (si está activado).
+function unlockMusic() {
+  if (music) music.unlock();
 }
 
 /** Precarga la parada siguiente (y la anterior) cuando la actual ya está en pantalla. */
@@ -317,10 +402,9 @@ const prev = () => go(index - 1);
 function startPlay() {
   if (playTimer) return;
   $("btn-play").setAttribute("aria-pressed", "true");
-  $("play-icon").textContent = "❚❚";
   $("play-label").textContent = "Pausar";
   playTimer = setInterval(() => {
-    if (!transitioning && !document.hidden) next();
+    if (!swapTimer && !document.hidden) next();
   }, AUTOPLAY_MS);
 }
 function stopPlay() {
@@ -328,7 +412,6 @@ function stopPlay() {
   clearInterval(playTimer);
   playTimer = null;
   $("btn-play").setAttribute("aria-pressed", "false");
-  $("play-icon").textContent = "▶";
   $("play-label").textContent = "Recorrido automático";
 }
 function togglePlay() {
@@ -361,6 +444,17 @@ $("btn-start").addEventListener("click", () => {
   ui.inert = false;
   go(0);
 });
+$("btn-start").addEventListener("click", unlockMusic);
+$("btn-intro-sound").addEventListener("click", () => {
+  if (!music) return;
+  music.setEnabled(!music.enabled);
+  syncIntroSound();
+});
+$("btn-sound").addEventListener("click", syncIntroSound);
+for (const type of ["pointerdown", "keydown"]) {
+  // En enlaces directos no hay portada: el primer gesto despierta la música.
+  ui.addEventListener(type, unlockMusic, { once: true, capture: true });
+}
 $("brand-home").addEventListener("click", (e) => {
   e.preventDefault();
   hideEndcard();
@@ -385,8 +479,16 @@ window.addEventListener("hashchange", () => {
 
 document.addEventListener("keydown", (e) => {
   if ($("about").open) return;
-  if (e.key === "ArrowRight") { next(); }
-  else if (e.key === "ArrowLeft") { prev(); }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") { next(); unlockMusic(); }
+  else if (e.key === "ArrowLeft") { prev(); unlockMusic(); }
+  else if (e.key === "m" || e.key === "M") {
+    if (music) {
+      if (intro.classList.contains("gone")) music.toggle();
+      else music.setEnabled(!music.enabled);
+      syncIntroSound();
+    }
+  }
   else if (e.key === " ") {
     if (intro.classList.contains("gone")) { e.preventDefault(); togglePlay(); }
   }
@@ -418,7 +520,10 @@ const MODEL_VERSIONS = Object.freeze({
 
 let renderer = null;
 let scene, camera, controls;
-let keyLight, hemi;
+let keyLight, hemi, rimLight, fillLight;
+let ground = null;
+const rings = [];                 // anillos del pedestal (interior, acento, exterior)
+let env = null;                   // entorno de época (environment.js), opcional
 let clock = null;
 let webglOK = true;
 const preparedBounds = new WeakMap(); // objeto preparado -> límites normalizados
@@ -599,13 +704,13 @@ function initScene() {
   keyLight.shadow.radius = 2.6;
   scene.add(keyLight);
 
-  const rim = new THREE.DirectionalLight(0xffb574, 1.35);
-  rim.position.set(-6.5, 4.5, -5.5);
-  scene.add(rim);
+  rimLight = new THREE.DirectionalLight(0xffb574, 1.35);
+  rimLight.position.set(-6.5, 4.5, -5.5);
+  scene.add(rimLight);
 
-  const fill = new THREE.DirectionalLight(0x88acd4, 0.58);
-  fill.position.set(-4.5, 3.0, 5.5);
-  scene.add(fill);
+  fillLight = new THREE.DirectionalLight(0x88acd4, 0.58);
+  fillLight.position.set(-4.5, 3.0, 5.5);
+  scene.add(fillLight);
 
   // Suelo de pedestal museográfico con halo de contacto radial
   const floorTexCanvas = document.createElement("canvas");
@@ -623,7 +728,7 @@ function initScene() {
   }
   const floorTex = new THREE.CanvasTexture(floorTexCanvas);
   floorTex.colorSpace = THREE.SRGBColorSpace;
-  const ground = new THREE.Mesh(
+  ground = new THREE.Mesh(
     new THREE.CircleGeometry(18, 72),
     new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.90, metalness: 0.06 })
   );
@@ -656,6 +761,7 @@ function initScene() {
   ring2.rotation.x = -Math.PI / 2;
   ring2.position.y = 0.005;
   scene.add(ring2);
+  rings.push(ring, ringAccent, ring2);
 
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -935,6 +1041,7 @@ function animate() {
   }
 
   controls.update();
+  if (env) env.update(dt, clock.elapsedTime);
   renderer.render(scene, camera);
 }
 
@@ -967,6 +1074,25 @@ function animate() {
     }
     if (room.status === "fulfilled") RoomEnvironmentClass = room.value.RoomEnvironment;
     initScene();
+    const eras = await eraReady;
+    if (eras && webglOK && renderer) {
+      try {
+        env = eras.createEnvironment({
+          THREE,
+          scene,
+          renderer,
+          camera,
+          lights: { hemi, key: keyLight, rim: rimLight, fill: fillLight },
+          ground,
+          rings,
+          reduced: REDUCED,
+        });
+        if (index >= 0) env.setStop(STOPS[index].slug, { instant: true });
+      } catch (err) {
+        env = null;
+        console.warn("No se pudo montar el entorno de época:", err);
+      }
+    }
   } catch (err) {
     webglOK = false;
     $("stage").style.display = "none";

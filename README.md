@@ -15,7 +15,12 @@ La entrada raíz redirige al recorrido narrativo y conserva rutas como
 
 El recorrido no depende de servicios externos: Three.js r170, el decodificador
 meshopt y las fuentes Fraunces y Space Grotesk (OFL) se sirven desde
-`recorrido-narrativo/vendor/`. Los modelos se entregan comprimidos desde
+`recorrido-narrativo/vendor/`. La única excepción es opcional: la banda sonora
+de época (`soundtrack.js`, `music.js`) suena desde el reproductor embebido de
+YouTube (youtube-nocookie), que se pide en reposo y sólo suena tras un gesto;
+sin red, el dial se oculta y el recorrido sigue en silencio. Cada parada cambia
+también su entorno —cielo, luz, niebla, atmósfera y paleta— según su época
+(`environment.js`). Los modelos se entregan comprimidos desde
 `recorrido-narrativo/models/web/` (≈ 1,6 MB los trece) con los GLB canónicos como
 respaldo.
 
@@ -33,7 +38,7 @@ Abra `http://127.0.0.1:4175/recorrido-narrativo/`.
 Pruebas del recorrido y del generador:
 
 ```bash
-node --test recorrido-narrativo/tests/static.test.mjs
+node --test recorrido-narrativo/tests/*.test.mjs
 cd tools/modelgen && npm test && npm run validate:all
 ```
 
