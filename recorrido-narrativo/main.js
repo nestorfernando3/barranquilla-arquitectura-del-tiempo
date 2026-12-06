@@ -857,7 +857,7 @@ function go(i, opts = {}) {
    environment.js describe, por parada, la luz, el cielo y la paleta de su época.
    Es opcional: si falla, el recorrido conserva su noche neutra. */
 let eraModule = null;
-const eraReady = import("./environment.js?v=20261206d")
+const eraReady = import("./environment.js?v=20261206f")
   .then((m) => {
     eraModule = m;
     if (index >= 0) applyPalette(STOPS[index].slug);

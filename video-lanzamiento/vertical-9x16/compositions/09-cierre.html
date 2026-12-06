@@ -1,0 +1,295 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #s9-bg {
+      position: absolute;
+      inset: 0;
+      background: #0b1522;
+      z-index: 1;
+    }
+
+    #v-caja-cierre {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    #s9-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 21, 34, 0.84);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    #s9-stack {
+      position: absolute;
+      left: 92px;
+      width: 892px;
+      top: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 6;
+    }
+
+    #s9-thesis {
+      max-width: 850px;
+      font-family: "Piazzolla", serif;
+      font-style: italic;
+      font-size: 54px;
+      font-weight: 450;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: #f5dfb0;
+      opacity: 0;
+    }
+
+    #s9-top-rule {
+      margin-top: 34px;
+      width: 132px;
+      height: 2px;
+      background: rgba(240, 190, 88, 0.68);
+      transform-origin: center center;
+      opacity: 0;
+    }
+
+    #s9-logo {
+      margin-top: 36px;
+      width: 88px;
+      height: 88px;
+      display: block;
+      opacity: 0;
+    }
+
+    #s9-lockup {
+      margin-top: 28px;
+      opacity: 0;
+    }
+
+    #s9-title {
+      font-family: "Piazzolla", serif;
+      font-size: 92px;
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: #fff9ee;
+    }
+
+    #s9-subtitle {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-style: italic;
+      font-size: 52px;
+      font-weight: 450;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: #e88a68;
+    }
+
+    #s9-credit {
+      margin-top: 26px;
+      font-family: "Jost", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      color: #e3d8c3;
+      opacity: 0;
+    }
+
+    #s9-cta-group {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      opacity: 0;
+    }
+
+    #s9-cta-pill {
+      display: inline-block;
+      padding: 16px 46px;
+      border-radius: 999px;
+      border: 2px solid #f0be58;
+      background: #15283b;
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      color: #fff9ee;
+    }
+
+    #s9-url {
+      margin-top: 22px;
+      max-width: 850px;
+      font-family: "Jost", sans-serif;
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: 0.005em;
+      color: #f0be58;
+      overflow-wrap: break-word;
+    }
+
+    #s9-music-credit {
+      margin-top: 30px;
+      max-width: 850px;
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 450;
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+      color: #d8ceba;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s9-cierre" data-width="1080" data-height="1920">
+    <div id="s9-bg" data-layout-ignore="true"></div>
+
+    <video
+      id="v-caja-cierre"
+      class="clip"
+      src="assets/footage/caja-agraria.mp4"
+      data-start="0"
+      data-media-start="6.0"
+      data-duration="5.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s9-scrim" data-layout-ignore="true"></div>
+
+    <div id="s9-stack" data-layout-allow-caption-zone="true">
+      <p id="s9-thesis">
+        «Noventa años: del hierro inglés al quiebrasol de concreto.»
+      </p>
+
+      <div id="s9-top-rule" data-layout-ignore="true"></div>
+
+      <img
+        id="s9-logo"
+        src="assets/logo-grupo-sentidos.svg"
+        width="88"
+        height="88"
+        alt="Emblema de Grupo Sentidos"
+      />
+
+      <div id="s9-lockup">
+        <h2 id="s9-title">Barranquilla</h2>
+        <div id="s9-subtitle">Arquitectura del tiempo</div>
+      </div>
+
+      <div id="s9-credit">Un proyecto de Grupo Sentidos</div>
+
+      <div id="s9-cta-group">
+        <div id="s9-cta-pill">Haz el recorrido</div>
+        <div id="s9-url" data-var-text="cta-url">
+          nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo
+        </div>
+      </div>
+
+      <div id="s9-music-credit">
+        Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Closing thesis settles first
+    tl.fromTo(
+      "#s9-thesis",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" },
+      0.08
+    );
+
+    tl.fromTo(
+      "#s9-top-rule",
+      { opacity: 0, scaleX: 0 },
+      { opacity: 1, scaleX: 1, duration: 0.34, ease: "power3.out" },
+      0.34
+    );
+
+    // Real Grupo Sentidos 9-tile emblem
+    tl.fromTo(
+      "#s9-logo",
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.38, ease: "power4.out" },
+      0.46
+    );
+
+    // Lockup
+    tl.fromTo(
+      "#s9-lockup",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      0.6
+    );
+
+    // Credit
+    tl.fromTo(
+      "#s9-credit",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
+      0.76
+    );
+
+    // CTA pill + URL
+    tl.fromTo(
+      "#s9-cta-group",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
+      0.9
+    );
+
+    // Musical credit settled by t = 1.34s (< 1.4s), holds 100% steady through 5.0s
+    tl.fromTo(
+      "#s9-music-credit",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
+      1.02
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s9-cierre"] = tl;
+    tl.seek(0);
+  </script>
+</template>

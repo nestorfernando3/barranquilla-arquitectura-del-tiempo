@@ -1,0 +1,262 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #s2-bg {
+      position: absolute;
+      inset: 0;
+      background: #0d1826;
+      z-index: 1;
+    }
+
+    .s2-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+
+    #v-montoya { z-index: 2; }
+    #v-san-nicolas { z-index: 3; }
+
+    #s2-act-badge {
+      position: absolute;
+      left: 88px;
+      top: 230px;
+      background: rgba(18, 18, 28, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.32);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #f0be58;
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .s2-card {
+      position: absolute;
+      left: 88px;
+      width: 892px;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 30px 36px 34px;
+      opacity: 0;
+    }
+
+    #s2-card-a {
+      top: 1120px;
+      z-index: 8;
+    }
+
+    #s2-card-b {
+      top: 1140px;
+      z-index: 9;
+    }
+
+    .s2-meta {
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.24;
+    }
+
+    #s2-meta-a { color: #f0b868; }
+    #s2-meta-b { color: #e394b4; }
+
+    .s2-title {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #fff9ee;
+    }
+
+    #s2-title-a { font-size: 68px; }
+    #s2-title-b { font-size: 64px; }
+
+    .s2-rule {
+      width: 100%;
+      height: 1px;
+      margin: 16px 0;
+      background: rgba(240, 190, 88, 0.24);
+    }
+
+    .s2-essay {
+      font-family: "Jost", sans-serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.26;
+      color: #f3ead8;
+    }
+
+    .editorial-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(245, 208, 138, 0.36);
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-acto-i" data-width="1080" data-height="1920">
+    <div id="s2-bg" data-layout-ignore="true"></div>
+
+    <video
+      id="v-montoya"
+      class="clip s2-video"
+      src="assets/footage/estacion-montoya.mp4"
+      data-start="0"
+      data-duration="6.6"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-san-nicolas"
+      class="clip s2-video"
+      src="assets/footage/iglesia-san-nicolas.mp4"
+      data-start="6.6"
+      data-duration="4.9"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s2-editorial-flash" class="editorial-flash" data-layout-ignore="true"></div>
+
+    <div id="s2-act-badge">ACTO I · EL RÍO Y EL RIEL</div>
+
+    <div id="s2-card-a" class="s2-card" data-layout-allow-caption-zone="true">
+      <div id="s2-meta-a" class="s2-meta">1871 · HIERRO FORJADO INGLÉS</div>
+      <h2 id="s2-title-a" class="s2-title">Estación Montoya</h2>
+      <div id="s2-rule-a" class="s2-rule" data-layout-ignore="true"></div>
+      <p id="s2-essay-a" class="s2-essay">
+        Por el riel entraron máquinas, tipografías y modas. Salió el café. Calló en 1940.
+      </p>
+    </div>
+
+    <div id="s2-card-b" class="s2-card" data-layout-allow-caption-zone="true">
+      <div id="s2-meta-b" class="s2-meta">FINALES DEL SIGLO XIX · BARRIO SAN NICOLÁS</div>
+      <h2 id="s2-title-b" class="s2-title">Iglesia de San Nicolás</h2>
+      <div id="s2-rule-b" class="s2-rule" data-layout-ignore="true"></div>
+      <p id="s2-essay-b" class="s2-essay">
+        Dos torres de reloj para un barrio de talleres y Carnaval.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Top Act I badge
+    tl.fromTo(
+      "#s2-act-badge",
+      { opacity: 0, y: -14 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s2-act-badge",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
+      11.12
+    );
+
+    // Shot A: Estación Montoya (0.0–6.6s)
+    tl.fromTo(
+      "#s2-card-a",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
+      0.24
+    );
+    tl.fromTo(
+      "#s2-essay-a",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      0.42
+    );
+    tl.fromTo(
+      "#s2-card-a",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.28, ease: "power2.in", immediateRender: false },
+      6.24
+    );
+
+    // Beat cut + subtle warm editorial flash at 6.6s
+    tl.fromTo(
+      "#s2-editorial-flash",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.06, ease: "power1.out" },
+      6.56
+    );
+    tl.fromTo(
+      "#s2-editorial-flash",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false },
+      6.62
+    );
+
+    // Shot B: Iglesia de San Nicolás (6.6–11.5s)
+    tl.fromTo(
+      "#s2-card-b",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      6.72
+    );
+    tl.fromTo(
+      "#s2-essay-b",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
+      6.88
+    );
+    tl.fromTo(
+      "#s2-card-b",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.28, ease: "power2.in", immediateRender: false },
+      11.12
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2-acto-i"] = tl;
+    tl.seek(0);
+  </script>
+</template>

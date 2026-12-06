@@ -1,0 +1,326 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      background: #0d1826;
+      z-index: 1;
+    }
+
+    .s5-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+
+    #v-prado { z-index: 2; }
+    #v-romelio { z-index: 3; }
+    #v-rex { z-index: 4; }
+
+    #s5-act-badge {
+      position: absolute;
+      left: 88px;
+      top: 230px;
+      background: rgba(18, 18, 28, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.34);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #f0be58;
+      z-index: 16;
+      opacity: 0;
+    }
+
+    .s5-card {
+      position: absolute;
+      left: 88px;
+      width: 892px;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 30px 36px 34px;
+      opacity: 0;
+    }
+
+    #s5-card-a { top: 1120px; z-index: 10; }
+    #s5-card-b { top: 1140px; z-index: 11; }
+    #s5-card-c { top: 1120px; z-index: 12; }
+
+    .s5-meta {
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.24;
+      color: #f0be58;
+    }
+
+    .s5-title {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #fff9ee;
+    }
+
+    #s5-title-a { font-size: 68px; }
+    #s5-title-b { font-size: 64px; }
+    #s5-title-c { font-size: 68px; }
+
+    .s5-rule {
+      width: 100%;
+      height: 1px;
+      margin: 16px 0;
+      background: rgba(240, 190, 88, 0.24);
+    }
+
+    .s5-essay {
+      font-family: "Jost", sans-serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #f3ead8;
+    }
+
+    #s5-curtain {
+      position: absolute;
+      inset: 0;
+      background: #f0be58;
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s5-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(246, 212, 140, 0.32);
+      z-index: 14;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-acto-iii-a" data-width="1080" data-height="1920">
+    <div id="s5-bg" data-layout-ignore="true"></div>
+
+    <video
+      id="v-prado"
+      class="clip s5-video"
+      src="assets/footage/hotel-el-prado.mp4"
+      data-start="0"
+      data-duration="5.6"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-romelio"
+      class="clip s5-video"
+      src="assets/footage/estadio-romelio-martinez.mp4"
+      data-start="5.6"
+      data-duration="3.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-rex"
+      class="clip s5-video"
+      src="assets/footage/cine-rex.mp4"
+      data-start="8.6"
+      data-duration="4.9"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s5-flash" data-layout-ignore="true"></div>
+
+    <div id="s5-act-badge">ACTO III · VÉRTIGO DÉCO</div>
+
+    <div id="s5-card-a" class="s5-card" data-layout-allow-caption-zone="true">
+      <div id="s5-meta-a" class="s5-meta">1930 · BURDETTE HIGGINS</div>
+      <h2 id="s5-title-a" class="s5-title">Hotel El Prado</h2>
+      <div id="s5-rule-a" class="s5-rule" data-layout-ignore="true"></div>
+      <p id="s5-essay-a" class="s5-essay">
+        Alas alrededor de la piscina. Contra el calor, sombra, aire y agua.
+      </p>
+    </div>
+
+    <div id="s5-card-b" class="s5-card" data-layout-allow-caption-zone="true">
+      <div id="s5-meta-b" class="s5-meta">1934 · ART DÉCO DEPORTIVO</div>
+      <h2 id="s5-title-b" class="s5-title">Estadio Romelio Martínez</h2>
+      <div id="s5-rule-b" class="s5-rule" data-layout-ignore="true"></div>
+      <p id="s5-essay-b" class="s5-essay">
+        Torres como proas para la multitud del domingo.
+      </p>
+    </div>
+
+    <div id="s5-card-c" class="s5-card" data-layout-allow-caption-zone="true">
+      <div id="s5-meta-c" class="s5-meta">7 DE FEBRERO DE 1935 · MANUEL CARRERÁ</div>
+      <h2 id="s5-title-c" class="s5-title">Teatro Rex</h2>
+      <div id="s5-rule-c" class="s5-rule" data-layout-ignore="true"></div>
+      <p id="s5-essay-c" class="s5-essay">
+        Esquina curva, aire refrigerado y cine sonoro en el centro.
+      </p>
+    </div>
+
+    <div id="s5-curtain" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Top Act III badge
+    tl.fromTo(
+      "#s5-act-badge",
+      { opacity: 0, y: -14 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s5-act-badge",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
+      13.14
+    );
+
+    // Shot A: Hotel El Prado (0.0–5.6s)
+    tl.fromTo(
+      "#s5-card-a",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
+      0.22
+    );
+    tl.fromTo(
+      "#s5-essay-a",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      0.38
+    );
+    tl.fromTo(
+      "#s5-card-a",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.22, ease: "power2.in", immediateRender: false },
+      5.18
+    );
+
+    // Editorial curtain wipe (5.45–5.85s) -> Shot B
+    tl.fromTo(
+      "#s5-curtain",
+      { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+      { opacity: 1, clipPath: "inset(0% 0% 100% 0%)", duration: 0.001, ease: "none" },
+      5.44
+    );
+    tl.fromTo(
+      "#s5-curtain",
+      { clipPath: "inset(0% 0% 100% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power3.in", immediateRender: false },
+      5.45
+    );
+    tl.fromTo(
+      "#s5-curtain",
+      { clipPath: "inset(0% 0% 0% 0%)" },
+      { clipPath: "inset(100% 0% 0% 0%)", duration: 0.2, ease: "power3.out", immediateRender: false },
+      5.65
+    );
+    tl.fromTo(
+      "#s5-curtain",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.001, ease: "none", immediateRender: false },
+      5.86
+    );
+
+    // Shot B: Estadio Romelio Martínez (5.6–8.6s)
+    tl.fromTo(
+      "#s5-card-b",
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
+      5.74
+    );
+    tl.fromTo(
+      "#s5-card-b",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.2, ease: "power2.in", immediateRender: false },
+      8.32
+    );
+
+    // Beat cut flash at 8.6s -> Shot C: Teatro Rex (8.6–13.5s)
+    tl.fromTo(
+      "#s5-flash",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.05, ease: "power1.out" },
+      8.57
+    );
+    tl.fromTo(
+      "#s5-flash",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false },
+      8.62
+    );
+
+    tl.fromTo(
+      "#s5-card-c",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      8.68
+    );
+    tl.fromTo(
+      "#s5-essay-c",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
+      8.82
+    );
+    tl.fromTo(
+      "#s5-card-c",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.26, ease: "power2.in", immediateRender: false },
+      13.12
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5-acto-iii-a"] = tl;
+    tl.seek(0);
+  </script>
+</template>

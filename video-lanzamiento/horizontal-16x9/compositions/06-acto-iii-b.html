@@ -1,0 +1,433 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d1826;
+    }
+
+    /* Shot A: Side-by-side widescreen diptych (0.0 - 5.5s) */
+    #v-scadta {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 958px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 73% 50%;
+      z-index: 1;
+    }
+
+    #v-intendencia {
+      position: absolute;
+      left: 962px;
+      top: 0;
+      width: 958px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 73% 50%;
+      z-index: 1;
+    }
+
+    #s6-diptych-divider {
+      position: absolute;
+      left: 958px;
+      top: 0;
+      width: 4px;
+      height: 1080px;
+      background: #f0be58;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Shot B & C: Full-bleed 1920x1080 */
+    #v-teatro-colon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    #v-garcia {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 3;
+    }
+
+    #s6-act-pill {
+      position: absolute;
+      left: 110px;
+      top: 88px;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-family: "Jost", sans-serif;
+      font-size: 28.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f0be58;
+      line-height: 1.2;
+      z-index: 14;
+    }
+
+    .s6-card {
+      position: absolute;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 26px 32px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #s6-card-scadta {
+      left: 110px;
+      bottom: 88px;
+      width: 780px;
+      z-index: 8;
+    }
+
+    #s6-card-intendencia {
+      left: 1030px;
+      bottom: 88px;
+      width: 780px;
+      z-index: 8;
+    }
+
+    #s6-card-colon {
+      left: 110px;
+      bottom: 96px;
+      width: 700px;
+      padding: 30px 36px 34px;
+      z-index: 9;
+    }
+
+    #s6-card-garcia {
+      left: 110px;
+      bottom: 96px;
+      width: 720px;
+      padding: 30px 36px 34px;
+      z-index: 10;
+    }
+
+    .s6-meta {
+      font-family: "Jost", sans-serif;
+      font-size: 28.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #f0be58;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .s6-title {
+      margin-top: 8px;
+      font-family: "Piazzolla", serif;
+      font-size: 58px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #fff9ee;
+    }
+
+    #s6-card-colon .s6-title,
+    #s6-card-garcia .s6-title {
+      font-size: 64px;
+      margin-top: 10px;
+    }
+
+    .s6-rule {
+      margin-top: 14px;
+      width: 104px;
+      height: 2px;
+      background: rgba(240, 190, 88, 0.55);
+    }
+
+    .s6-essay {
+      margin-top: 14px;
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 450;
+      line-height: 1.28;
+      color: #f4ecdc;
+    }
+
+    #s6-curtain {
+      position: absolute;
+      inset: 0;
+      background: #f0be58;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #s6-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 45%, rgba(255, 232, 178, 0.88), rgba(240, 190, 88, 0.45));
+      z-index: 18;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-acto-iii-b" data-width="1920" data-height="1080">
+    <!-- Shot A Diptych (0.0 - 5.5s) -->
+    <video
+      id="v-scadta"
+      class="clip"
+      src="assets/footage/edificio-scadta.mp4"
+      data-start="0"
+      data-duration="5.5"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-intendencia"
+      class="clip"
+      src="assets/footage/intendencia-fluvial.mp4"
+      data-start="0"
+      data-duration="5.5"
+      data-track-index="2"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s6-diptych-divider" data-layout-ignore="true"></div>
+
+    <!-- Shot B Full-Screen (5.5 - 8.5s) -->
+    <video
+      id="v-teatro-colon"
+      class="clip"
+      src="assets/footage/teatro-colon.mp4"
+      data-start="5.5"
+      data-duration="3.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <!-- Shot C Full-Screen Climax (8.5 - 13.5s) -->
+    <video
+      id="v-garcia"
+      class="clip"
+      src="assets/footage/edificio-garcia.mp4"
+      data-start="8.5"
+      data-duration="5.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s6-act-pill">ACTO III · VÉRTIGO DÉCO</div>
+
+    <div id="s6-card-scadta" class="s6-card" data-layout-allow-overlap="true">
+      <div class="s6-meta">1935 · STREAMLINE DÉCO</div>
+      <h2 class="s6-title">Edificio Scadta</h2>
+      <div class="s6-rule" data-layout-ignore="true"></div>
+      <p class="s6-essay">Esquinas curvas como fuselajes; desde 1919, el río fue pista.</p>
+    </div>
+
+    <div id="s6-card-intendencia" class="s6-card" data-layout-allow-overlap="true">
+      <div class="s6-meta">1935 · GALERÍAS AL RÍO</div>
+      <h2 class="s6-title">Intendencia Fluvial</h2>
+      <div class="s6-rule" data-layout-ignore="true"></div>
+      <p class="s6-essay">Registraba embarcaciones y atraques; hoy es sede de Cultura.</p>
+    </div>
+
+    <div id="s6-card-colon" class="s6-card" data-layout-allow-overlap="true">
+      <div class="s6-meta">DISEÑADO EN 1937 · MANUEL CARRERÁ</div>
+      <h2 class="s6-title">Teatro Colón</h2>
+      <div class="s6-rule" data-layout-ignore="true"></div>
+      <p class="s6-essay">Planos de carabela sobre el Paseo Bolívar.</p>
+    </div>
+
+    <div id="s6-card-garcia" class="s6-card" data-layout-allow-overlap="true">
+      <div class="s6-meta">C. 1939 · PASEO BOLÍVAR</div>
+      <h2 class="s6-title">Edificio García</h2>
+      <div class="s6-rule" data-layout-ignore="true"></div>
+      <p class="s6-essay">
+        Torre escalonada en la esquina del Paseo Bolívar. La ciudad la dibuja de memoria.
+      </p>
+    </div>
+
+    <div id="s6-flash" data-layout-ignore="true"></div>
+    <div id="s6-curtain" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states at t = 0
+    tl.fromTo("#s6-act-pill", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s6-diptych-divider",
+      { scaleY: 0, opacity: 1 },
+      { scaleY: 0, opacity: 1, duration: 0.001 },
+      0
+    );
+    tl.fromTo("#s6-card-scadta", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s6-card-intendencia",
+      { opacity: 0, y: 20 },
+      { opacity: 0, y: 20, duration: 0.001 },
+      0
+    );
+    tl.fromTo("#s6-card-colon", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
+    tl.fromTo("#s6-card-garcia", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
+    tl.fromTo("#s6-flash", { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s6-curtain",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 100% 0 0)", duration: 0.001 },
+      0
+    );
+
+    // Act pill & diptych center hairline
+    tl.fromTo(
+      "#s6-act-pill",
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", immediateRender: false },
+      0.08
+    );
+    tl.fromTo(
+      "#s6-diptych-divider",
+      { scaleY: 0, opacity: 1 },
+      { scaleY: 1, opacity: 1, duration: 0.36, ease: "power4.out", immediateRender: false },
+      0.04
+    );
+
+    // Shot A cards: Scadta (0.18s) & Intendencia Fluvial (0.55s) -> fade at 5.08s
+    tl.fromTo(
+      "#s6-card-scadta",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
+      0.18
+    );
+    tl.fromTo(
+      "#s6-card-intendencia",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
+      0.55
+    );
+    tl.fromTo(
+      "#s6-card-scadta",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", immediateRender: false },
+      5.06
+    );
+    tl.fromTo(
+      "#s6-card-intendencia",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", immediateRender: false },
+      5.06
+    );
+
+    // Horizontal curtain 5.35s -> 5.75s across 5.5s transition to full-screen Teatro Colón
+    tl.fromTo(
+      "#s6-curtain",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0%)", duration: 0.18, ease: "power3.in", immediateRender: false },
+      5.35
+    );
+    tl.fromTo(
+      "#s6-diptych-divider",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.02, ease: "none", immediateRender: false },
+      5.52
+    );
+    tl.fromTo(
+      "#s6-curtain",
+      { clipPath: "inset(0 0% 0 0%)" },
+      { clipPath: "inset(0 0% 0 100%)", duration: 0.2, ease: "power3.out", immediateRender: false },
+      5.55
+    );
+
+    // Shot B card: Teatro Colón (5.68s -> 8.42s)
+    tl.fromTo(
+      "#s6-card-colon",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false },
+      5.68
+    );
+    tl.fromTo(
+      "#s6-card-colon",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.22, ease: "power2.in", immediateRender: false },
+      8.22
+    );
+
+    // Beat cut + warm flash at 8.5s -> Shot C climax: Edificio García (8.5 -> 13.5s)
+    tl.fromTo(
+      "#s6-flash",
+      { opacity: 0 },
+      { opacity: 0.5, duration: 0.06, ease: "power2.out", immediateRender: false },
+      8.46
+    );
+    tl.fromTo(
+      "#s6-flash",
+      { opacity: 0.5 },
+      { opacity: 0, duration: 0.28, ease: "power3.out", immediateRender: false },
+      8.52
+    );
+
+    tl.fromTo(
+      "#s6-card-garcia",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.44, ease: "power3.out", immediateRender: false },
+      8.62
+    );
+    tl.fromTo(
+      "#s6-card-garcia",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
+      13.16
+    );
+    tl.fromTo(
+      "#s6-act-pill",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", immediateRender: false },
+      13.18
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s6-acto-iii-b"] = tl;
+    tl.seek(0);
+  </script>
+</template>

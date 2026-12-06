@@ -1,0 +1,201 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #120f14;
+    }
+
+    #v-montoya-alba {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #s1-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(18, 15, 20, 0.56) 0%,
+        rgba(18, 15, 20, 0.24) 44%,
+        rgba(18, 15, 20, 0) 68%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #s1-plaque {
+      position: absolute;
+      left: 110px;
+      top: 260px;
+      width: 760px;
+      background: rgba(18, 15, 20, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 44px 44px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      z-index: 5;
+    }
+
+    #s1-eyebrow {
+      font-family: "Jost", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f0be58;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    #s1-title {
+      margin-top: 18px;
+      font-family: "Piazzolla", serif;
+      font-size: 116px;
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #fff9ee;
+    }
+
+    #s1-rule {
+      margin-top: 28px;
+      width: 164px;
+      height: 2px;
+      background: rgba(240, 190, 88, 0.72);
+      transform-origin: left center;
+    }
+
+    #s1-subtitle {
+      margin-top: 24px;
+      font-family: "Piazzolla", serif;
+      font-style: italic;
+      font-size: 44px;
+      font-weight: 450;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: #f3e6d0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-obertura" data-width="1920" data-height="1080">
+    <video
+      id="v-montoya-alba"
+      class="clip"
+      src="assets/footage/estacion-montoya-alba.mp4"
+      data-start="0"
+      data-duration="8"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s1-scrim" data-layout-ignore="true"></div>
+
+    <div id="s1-plaque">
+      <div id="s1-eyebrow">ARQUITECTURA DEL TIEMPO · 1871–1961</div>
+      <h1 id="s1-title">Barranquilla</h1>
+      <div id="s1-rule" data-layout-ignore="true"></div>
+      <p id="s1-subtitle">Noventa años contados en fachadas.</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial hidden states at t = 0
+    tl.fromTo("#s1-plaque", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
+    tl.fromTo("#s1-eyebrow", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s1-title",
+      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16 },
+      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16, duration: 0.001 },
+      0
+    );
+    tl.fromTo("#s1-rule", { scaleX: 0, opacity: 0 }, { scaleX: 0, opacity: 0, duration: 0.001 }, 0);
+    tl.fromTo("#s1-subtitle", { opacity: 0, y: 14 }, { opacity: 0, y: 14, duration: 0.001 }, 0);
+
+    // Smooth monograph reveal 0.4s - 1.8s
+    tl.fromTo(
+      "#s1-plaque",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", immediateRender: false },
+      0.4
+    );
+    tl.fromTo(
+      "#s1-eyebrow",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false },
+      0.55
+    );
+    tl.fromTo(
+      "#s1-title",
+      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16 },
+      {
+        opacity: 1,
+        clipPath: "inset(0 0 0% 0)",
+        y: 0,
+        duration: 0.65,
+        ease: "power4.out",
+        immediateRender: false,
+      },
+      0.72
+    );
+    tl.fromTo(
+      "#s1-rule",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false },
+      1.15
+    );
+    tl.fromTo(
+      "#s1-subtitle",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.52, ease: "power3.out", immediateRender: false },
+      1.26
+    );
+
+    // Steady hold 1.8s -> 7.4s, clean fade out 7.4s -> 7.9s
+    tl.fromTo(
+      "#s1-plaque",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.5, ease: "power2.inOut", immediateRender: false },
+      7.4
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1-obertura"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,314 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b1522;
+    }
+
+    #v-caja-cierre {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #s9-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(11, 21, 34, 0.94) 0%,
+        rgba(11, 21, 34, 0.84) 58%,
+        rgba(11, 21, 34, 0.58) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #s9-monograph {
+      position: absolute;
+      left: 120px;
+      top: 152px;
+      max-width: 1460px;
+      background: rgba(11, 21, 34, 0.9);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 42px 52px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      z-index: 6;
+    }
+
+    #s9-thesis {
+      max-width: 980px;
+      font-family: "Piazzolla", serif;
+      font-style: italic;
+      font-size: 48px;
+      font-weight: 450;
+      line-height: 1.18;
+      letter-spacing: -0.014em;
+      color: #f5dfb0;
+    }
+
+    #s9-rule {
+      margin-top: 28px;
+      width: 180px;
+      height: 2px;
+      background: rgba(240, 190, 88, 0.65);
+      transform-origin: left center;
+    }
+
+    #s9-brand-row {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    #s9-logo {
+      width: 84px;
+      height: 84px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #s9-brand-divider {
+      width: 2px;
+      height: 118px;
+      background: rgba(240, 190, 88, 0.5);
+      flex-shrink: 0;
+      transform-origin: center top;
+    }
+
+    #s9-titles {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    #s9-title-main {
+      font-family: "Piazzolla", serif;
+      font-size: 96px;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.024em;
+      color: #fff9ee;
+    }
+
+    #s9-title-sub {
+      font-family: "Piazzolla", serif;
+      font-style: italic;
+      font-size: 50px;
+      font-weight: 450;
+      line-height: 1.12;
+      letter-spacing: -0.014em;
+      color: #e88a68;
+    }
+
+    #s9-credit {
+      margin-top: 28px;
+      font-family: "Jost", sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #e3d8c3;
+      line-height: 1.25;
+    }
+
+    #s9-cta {
+      margin-top: 24px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      border: 2px solid #f0be58;
+      background: #15283b;
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.012em;
+      color: #fff9ee;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    #s9-music {
+      margin-top: 24px;
+      font-family: "Jost", sans-serif;
+      font-size: 28.5px;
+      font-weight: 450;
+      letter-spacing: 0.01em;
+      color: #d8ceba;
+      line-height: 1.25;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s9-cierre" data-width="1920" data-height="1080">
+    <video
+      id="v-caja-cierre"
+      class="clip"
+      src="assets/footage/caja-agraria.mp4"
+      data-start="0"
+      data-media-start="6.0"
+      data-duration="5.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s9-scrim" data-layout-ignore="true"></div>
+
+    <div id="s9-monograph">
+      <p id="s9-thesis">«Noventa años: del hierro inglés al quiebrasol de concreto.»</p>
+      <div id="s9-rule" data-layout-ignore="true"></div>
+
+      <div id="s9-brand-row">
+        <img
+          id="s9-logo"
+          src="assets/logo-grupo-sentidos.svg"
+          width="84"
+          height="84"
+          alt="Grupo Sentidos"
+        />
+        <div id="s9-brand-divider" data-layout-ignore="true"></div>
+        <div id="s9-titles">
+          <div id="s9-title-main">Barranquilla</div>
+          <div id="s9-title-sub">Arquitectura del tiempo</div>
+        </div>
+      </div>
+
+      <div id="s9-credit">Un proyecto de Grupo Sentidos</div>
+
+      <div id="s9-cta">
+        <span id="s9-cta-prefix">Haz el recorrido · </span
+        ><span id="s9-cta-url" data-var-text="cta-url"
+          >nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo</span
+        >
+      </div>
+
+      <div id="s9-music">
+        Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states at t = 0
+    tl.fromTo("#s9-monograph", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
+    tl.fromTo("#s9-thesis", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
+    tl.fromTo("#s9-rule", { scaleX: 0, opacity: 0 }, { scaleX: 0, opacity: 0, duration: 0.001 }, 0);
+    tl.fromTo("#s9-logo", { opacity: 0, scale: 0.9 }, { opacity: 0, scale: 0.9, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s9-brand-divider",
+      { scaleY: 0, opacity: 0 },
+      { scaleY: 0, opacity: 0, duration: 0.001 },
+      0
+    );
+    tl.fromTo(
+      "#s9-titles",
+      { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+      { opacity: 0, clipPath: "inset(0 100% 0 0)", duration: 0.001 },
+      0
+    );
+    tl.fromTo("#s9-credit", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
+    tl.fromTo("#s9-cta", { opacity: 0, y: 14 }, { opacity: 0, y: 14, duration: 0.001 }, 0);
+    tl.fromTo("#s9-music", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+
+    // All monograph elements settle cleanly by t = 1.32s (< 1.4s) and hold 100% steady to 5.0s
+    tl.fromTo(
+      "#s9-monograph",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false },
+      0.06
+    );
+    tl.fromTo(
+      "#s9-thesis",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
+      0.14
+    );
+    tl.fromTo(
+      "#s9-rule",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.34, ease: "power3.out", immediateRender: false },
+      0.34
+    );
+    tl.fromTo(
+      "#s9-logo",
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false },
+      0.44
+    );
+    tl.fromTo(
+      "#s9-brand-divider",
+      { scaleY: 0, opacity: 0 },
+      { scaleY: 1, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false },
+      0.52
+    );
+    tl.fromTo(
+      "#s9-titles",
+      { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+      {
+        opacity: 1,
+        clipPath: "inset(0 0% 0 0)",
+        duration: 0.44,
+        ease: "power4.out",
+        immediateRender: false,
+      },
+      0.56
+    );
+    tl.fromTo(
+      "#s9-credit",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false },
+      0.82
+    );
+    tl.fromTo(
+      "#s9-cta",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", immediateRender: false },
+      0.92
+    );
+    tl.fromTo(
+      "#s9-music",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false },
+      1.02
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s9-cierre"] = tl;
+    tl.seek(0);
+  </script>
+</template>

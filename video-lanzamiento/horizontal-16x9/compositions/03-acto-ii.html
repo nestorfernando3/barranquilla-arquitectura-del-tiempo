@@ -1,0 +1,272 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d1826;
+    }
+
+    .s3-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+
+    #v-aduana {
+      z-index: 1;
+    }
+
+    #v-dugand {
+      z-index: 2;
+    }
+
+    #s3-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(12, 22, 35, 0.52) 0%,
+        rgba(12, 22, 35, 0.18) 42%,
+        rgba(12, 22, 35, 0) 66%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    #s3-act-pill {
+      position: absolute;
+      left: 110px;
+      top: 88px;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-family: "Jost", sans-serif;
+      font-size: 28.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f0be58;
+      line-height: 1.2;
+      z-index: 12;
+    }
+
+    .s3-card {
+      position: absolute;
+      left: 110px;
+      bottom: 96px;
+      width: 720px;
+      background: rgba(12, 22, 35, 0.92);
+      border: 1px solid rgba(240, 190, 88, 0.28);
+      border-radius: 6px;
+      padding: 30px 36px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #s3-card-a {
+      z-index: 8;
+    }
+
+    #s3-card-b {
+      z-index: 9;
+      width: 690px;
+    }
+
+    .s3-meta {
+      font-family: "Jost", sans-serif;
+      font-size: 28.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #f0be58;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .s3-title {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-size: 62px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #fff9ee;
+    }
+
+    .s3-rule {
+      margin-top: 16px;
+      width: 108px;
+      height: 2px;
+      background: rgba(240, 190, 88, 0.55);
+    }
+
+    .s3-essay {
+      margin-top: 16px;
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 450;
+      line-height: 1.3;
+      color: #f4ecdc;
+    }
+
+    #s3-curtain {
+      position: absolute;
+      inset: 0;
+      background: #f0be58;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-acto-ii" data-width="1920" data-height="1080">
+    <video
+      id="v-aduana"
+      class="clip s3-video"
+      src="assets/footage/antigua-aduana.mp4"
+      data-start="0"
+      data-duration="7.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-dugand"
+      class="clip s3-video"
+      src="assets/footage/banco-dugand.mp4"
+      data-start="7.0"
+      data-duration="4.5"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="s3-scrim" data-layout-ignore="true"></div>
+
+    <div id="s3-act-pill">ACTO II · LA PUERTA DEL ESTADO</div>
+
+    <div id="s3-card-a" class="s3-card" data-layout-allow-overlap="true">
+      <div class="s3-meta">1919–1921 · LESLIE O. ARBOUIN</div>
+      <h2 class="s3-title">Antigua Aduana</h2>
+      <div class="s3-rule" data-layout-ignore="true"></div>
+      <p class="s3-essay">
+        Aquí se pesaba, sellaba y tasaba lo que subía desde Bocas de Ceniza. Mostrador del Estado
+        frente al agua.
+      </p>
+    </div>
+
+    <div id="s3-card-b" class="s3-card" data-layout-allow-overlap="true">
+      <div class="s3-meta">1920–1922 · LESLIE ARBOUIN</div>
+      <h2 class="s3-title">Banco Dugand</h2>
+      <div class="s3-rule" data-layout-ignore="true"></div>
+      <p class="s3-essay">Columnas corintias para construir confianza. Se liquidó en 1925.</p>
+    </div>
+
+    <div id="s3-curtain" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states at t = 0
+    tl.fromTo("#s3-act-pill", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
+    tl.fromTo("#s3-card-a", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
+    tl.fromTo("#s3-card-b", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
+    tl.fromTo(
+      "#s3-curtain",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 100% 0 0)", duration: 0.001 },
+      0
+    );
+
+    // Act II pill
+    tl.fromTo(
+      "#s3-act-pill",
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false },
+      0.12
+    );
+
+    // Shot A card: Antigua Aduana (0.22s -> 6.82s)
+    tl.fromTo(
+      "#s3-card-a",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false },
+      0.22
+    );
+    tl.fromTo(
+      "#s3-card-a",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
+      6.56
+    );
+
+    // Left-to-right gold editorial curtain (6.85s -> 7.25s) across the 7.0s cut
+    tl.fromTo(
+      "#s3-curtain",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0%)", duration: 0.18, ease: "power3.in", immediateRender: false },
+      6.85
+    );
+    tl.fromTo(
+      "#s3-curtain",
+      { clipPath: "inset(0 0% 0 0%)" },
+      { clipPath: "inset(0 0% 0 100%)", duration: 0.2, ease: "power3.out", immediateRender: false },
+      7.05
+    );
+
+    // Shot B card: Banco Dugand (7.20s -> 11.40s)
+    tl.fromTo(
+      "#s3-card-b",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.44, ease: "power3.out", immediateRender: false },
+      7.2
+    );
+    tl.fromTo(
+      "#s3-card-b",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
+      11.14
+    );
+    tl.fromTo(
+      "#s3-act-pill",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
+      11.14
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3-acto-ii"] = tl;
+    tl.seek(0);
+  </script>
+</template>

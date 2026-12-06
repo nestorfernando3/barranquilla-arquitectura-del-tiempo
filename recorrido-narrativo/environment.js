@@ -298,13 +298,24 @@ const SKY_FRAG = /* glsl */ `
   uniform vec3 uSunDir;
   uniform float uSunStrength, uSunSize, uDisc;
   uniform float uWater, uCity, uPalms, uWindows, uStars, uSteps, uSpires, uStacks;
-  uniform sampler2D uCloudTex, uHorizonTex;
-  uniform float uCloudReady, uHorizonReady;
+  uniform sampler2D uCloudTex, uHorizonTex, uPalmsTex, uPalmsTexB;
+  uniform float uCloudReady, uHorizonReady, uPalmsReady, uPalmsBReady;
   uniform vec3 uHorizonN;  // normal del plano de horizonte visual
   uniform float uTime;
   varying vec3 vDir;
 
+  #define LS_PI          3.14159265359
+  #define LS_TAU         6.28318530718
+  #define LS_ASPECT      1.5      // 1536 / 1024 exacto (stretch = 1.00x)
+  #define LS_E0         -0.010    // base en radianes bajo el horizonte visual
+  #define LS_DE          0.165    // alto base de franja costera (rad)
+  #define LS_CLOUD_COVER 0.76
+  #define LS_RIM         0.0014   // grosor angular de contraluz solar (rad)
+
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float lsHash(float n) { return fract(sin(n * 127.1 + 311.7) * 43758.5453123); }
+  float lsWrap(float a) { return mod(a + LS_PI, LS_TAU) - LS_PI; }
+  float lsLuma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
   float vnoise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -312,6 +323,138 @@ const SKY_FRAG = /* glsl */ `
     float a = hash(i), b = hash(i + vec2(1.0, 0.0));
     float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
     return mix(mix(a, b, w.x), mix(c, d, w.x), w.y);
+  }
+
+  // Lámina esférica 3:2 sin deformación (stretch = 1.00x a cualquier elevación gracias a cos(el))
+  vec4 lsCard(sampler2D tex, float az, float el, float azC, float eB, float hE, float flip, out vec2 uv) {
+    float x = lsWrap(az - azC) * cos(el) / (LS_ASPECT * hE) + 0.5;
+    uv = vec2(mix(x, 1.0 - x, flip), (el - eB) / hE);
+    vec2 inside = step(vec2(0.002), uv) * step(uv, vec2(0.998));
+    vec4 s = texture2D(tex, clamp(uv, 0.0, 1.0));
+    s.a *= inside.x * inside.y;
+    return s;
+  }
+
+  vec3 lsCloudShade(vec4 c, vec2 uv, vec4 lt, vec3 sunC, vec3 haze, float far) {
+    float L = smoothstep(0.22, 0.90, lsLuma(c.rgb));
+    vec3 litDay = mix(uHorizon, vec3(1.0, 0.985, 0.955), 0.78);
+    vec3 litGold = mix(uHorizon, sunC, 0.55) * 1.06;
+    vec3 litNight = mix(uZenith, uHorizon, 0.58) + sunC * 0.10;
+    vec3 lit = mix(mix(litNight, litDay, lt.y), litGold, lt.z);
+
+    vec3 shdDay = mix(uZenith, uHorizon, 0.52);
+    vec3 shdGold = mix(uLow, uHorizon, 0.56);
+    vec3 shdNight = mix(uLow, uZenith, 0.52);
+    vec3 shd = mix(mix(shdNight, shdDay, lt.y), shdGold, lt.z);
+
+    float under = lt.z * (1.0 - smoothstep(0.0, 0.55, uv.y)) * (0.35 + 0.65 * lt.x);
+    vec3 cc = mix(shd, lit, clamp(L + 0.48 * under, 0.0, 1.0)) + sunC * under * 0.16;
+    float edge = clamp(4.0 * c.a * (1.0 - c.a), 0.0, 1.0);
+    cc += sunC * edge * pow(lt.x, 4.5) * (0.20 * lt.y + 0.68 * lt.z);
+    return mix(cc, haze, 0.28 * far);
+  }
+
+  vec3 lsCloudPlane(vec3 col, float az, float el, float N, float speed,
+                    float eB0, float eBJ, float h0, float hJ, float far, float seed,
+                    vec4 lt, vec3 sunC, vec3 haze) {
+    float P = LS_TAU / N;
+    float aL = lsWrap(az - uTime * speed);
+    float k0 = floor((aL + LS_PI) / P);
+    for (int i = -1; i <= 1; i++) {
+      float k = k0 + float(i);
+      float id = mod(k, N) + seed;
+      float r1 = lsHash(id), r2 = lsHash(id + 17.0), r3 = lsHash(id + 41.0);
+      float r4 = lsHash(id + 73.0), r5 = lsHash(id + 97.0);
+      float azC = -LS_PI + (k + 0.5) * P + (r1 - 0.5) * 0.44 * P;
+      float hE = h0 + hJ * r2;
+      float eB = eB0 + eBJ * r3;
+      float on = smoothstep(r4 - 0.08, r4 + 0.08, LS_CLOUD_COVER);
+      vec2 uv;
+      vec4 c = lsCard(uCloudTex, aL, el, azC, eB, hE, step(0.5, r5), uv);
+      float a = c.a * on * mix(0.86, 0.58, far) * mix(0.52, 0.88, clamp(lt.y + lt.z, 0.0, 1.0)) * uCloudReady;
+      col = mix(col, lsCloudShade(c, uv, lt, sunC, haze, far), a);
+    }
+    return col;
+  }
+
+  vec3 lsHorizon(vec3 col, float az, float el, vec4 lt, vec3 sunC, vec3 haze) {
+    const float N = 36.0;
+    float P = LS_TAU / N;
+    float k0 = floor((az + LS_PI) / P);
+    float city = clamp(uCity, 0.0, 1.0);
+    float water = clamp(uWater, 0.0, 1.0);
+    float base = smoothstep(LS_E0, LS_E0 + 0.016, el);
+    for (int i = -1; i <= 1; i++) {
+      float k = k0 + float(i);
+      float id = mod(k, N) + 211.0;
+      float r1 = lsHash(id), r2 = lsHash(id + 17.0), r3 = lsHash(id + 41.0), r4 = lsHash(id + 73.0);
+      float azC = -LS_PI + (k + 0.5) * P + (r1 - 0.5) * 0.14 * P;
+      float sec = smoothstep(1.35, 0.42, abs(lsWrap(azC - 0.35)));
+      float hE = LS_DE * mix(0.68, 0.96, city * sec) * mix(0.92, 1.0, r2);
+      float land = mix(1.0 - 0.58 * water, 1.0, sec);
+      float on = smoothstep(r3 - 0.10, r3 + 0.10, land);
+      vec2 uv;
+      vec4 c = lsCard(uHorizonTex, az, el, azC, LS_E0, hE, step(0.5, r4), uv);
+      float L = smoothstep(0.12, 0.85, lsLuma(c.rgb));
+      vec3 aer = mix(uLow, haze, 0.56);
+      vec3 hc = mix(aer * 0.84, mix(c.rgb, haze, 0.58), 0.45 + 0.35 * lt.y) * mix(0.88, 1.04, L);
+      hc += sunC * clamp(4.0 * c.a * (1.0 - c.a), 0.0, 1.0) * pow(lt.x, 5.0) * lt.z * 0.22;
+      float a = c.a * on * mix(0.32, 0.64, sec * mix(0.55, 1.0, city)) * base * uHorizonReady;
+      col = mix(col, hc, a);
+    }
+    return col;
+  }
+
+  vec3 lsPalms(vec3 col, float az, float el, vec4 lt, vec3 sunC, float sunAz, vec3 haze) {
+    const float N = 16.0;
+    float P = LS_TAU / N;
+    float k0 = floor((az + LS_PI) / P);
+    float dens = clamp(uPalms, 0.0, 1.0);
+    float base = smoothstep(LS_E0 - 0.002, LS_E0 + 0.018, el);
+    for (int i = -1; i <= 1; i++) {
+      float k = k0 + float(i);
+      float idx = mod(k, N);
+      float id = idx + 503.0;
+      float r1 = lsHash(id), r2 = lsHash(id + 17.0), r3 = lsHash(id + 41.0);
+      float r4 = lsHash(id + 73.0), r5 = lsHash(id + 97.0);
+      float azC = -LS_PI + (k + 0.5) * P + (r1 - 0.5) * 0.42 * P;
+      float hE = mix(0.145, 0.215, r2);                            // escala arquitectónica natural 1:1
+      float eB = -0.032 - 0.008 * r3;                              // nace justo desde la línea de bruma del horizonte
+      float flip = step(0.5, r4);
+      // Orden estratificado para que incluso con uPalms bajo (0.14–0.25) haya 2–4 grupos sólidos (nunca fantasmas semitransparentes)
+      float rank = fract(idx * 0.61803398875 + 0.11);
+      float th = 0.07 + 0.86 * rank;
+      float on = smoothstep(th - 0.025, th + 0.025, dens);
+      float useB = mod(idx, 2.0) * uPalmsBReady;                   // alternancia estricta A / B sin repetición contigua
+
+      vec2 uv;
+      vec4 c = (useB > 0.5)
+        ? lsCard(uPalmsTexB, az, el, azC, eB, hE, flip, uv)
+        : lsCard(uPalmsTex,  az, el, azC, eB, hE, flip, uv);
+
+      float sx = sign(lsWrap(sunAz - azC)) * (1.0 - 2.0 * flip);
+      vec2 dUV = vec2(sx * LS_RIM / (LS_ASPECT * hE), 0.55 * LS_RIM / hE);
+      float aS = (useB > 0.5)
+        ? texture2D(uPalmsTexB, clamp(uv + dUV, 0.0, 1.0)).a
+        : texture2D(uPalmsTex,  clamp(uv + dUV, 0.0, 1.0)).a;
+      float rim = clamp(c.a - aS, 0.0, 1.0) * step(0.06, uv.y);
+
+      vec3 calmRgb = mix(c.rgb, vec3(lsLuma(c.rgb)), 0.22);
+      vec3 botDay = mix(vec3(0.042, 0.075, 0.042), calmRgb, 0.74);
+      vec3 botGold = mix(vec3(0.058, 0.044, 0.032), calmRgb * 0.56, 0.42);
+      vec3 botNight = mix(vec3(0.015, 0.022, 0.038), calmRgb * 0.25, 0.30);
+      vec3 sil = mix(mix(botNight, botDay, lt.y), botGold, lt.z * (0.40 + 0.60 * lt.x));
+      // Luz rasante cálida del lado iluminado y filo dorado en contraluz
+      sil = mix(sil, calmRgb * mix(vec3(1.0), sunC, 0.45), (lt.y * 0.20 + lt.z * 0.38) * (1.0 - 0.65 * lt.x));
+      sil += sunC * rim * (0.26 * lt.y + 1.25 * lt.z * (0.35 + 0.65 * lt.x));
+      sil += mix(uHorizon, vec3(0.38, 0.46, 0.68), 0.5) * rim * lt.w * 0.22;
+      // Perspectiva aérea armónica para integrar las palmas lejanas con el cielo de cada época
+      float aerial = (0.18 + 0.24 * (1.0 - r2)) * (1.0 - 0.28 * lt.z);
+      sil = mix(sil, mix(haze, uLow, 0.32), aerial);
+
+      col = mix(col, sil, c.a * on * base * uPalmsReady);
+    }
+    return col;
   }
 
   void main() {
@@ -337,30 +480,35 @@ const SKY_FRAG = /* glsl */ `
     col += uSunColor * uSunStrength * (halo + glow + band + core) * (1.0 - below);
     col += uSunColor * smoothstep(0.99986, 0.99993, s) * uDisc * (1.0 - below);
 
-    // Nubes alisias del Caribe (capa de textura opcional + veladura procedural de respaldo)
-    float cloudV = clamp((e - 0.02) / (0.58 - 0.02), 0.0, 1.0);
-    float cloudBand = smoothstep(0.02, 0.075, e) * (1.0 - smoothstep(0.46, 0.58, e)) * (1.0 - below);
-    float dayFactor = clamp(1.0 - uStars * 0.78, 0.22, 1.0);
-    vec3 warmRidge = mix(vec3(1.0), uSunColor, 0.45) * (0.94 + 0.12 * s);
-    vec3 cloudTop = mix(uHorizon, warmRidge, 0.76);
-    vec3 cloudBelly = mix(uZenith, uHorizon, 0.55);
-    vec3 moonTop = mix(uZenith, uHorizon, 0.62) + uSunColor * 0.12 * (0.25 + 0.75 * s);
-    vec3 moonBelly = mix(uLow, uZenith, 0.55);
-    vec3 topCol = mix(moonTop, cloudTop, dayFactor);
-    vec3 bellyCol = mix(moonBelly, cloudBelly, dayFactor);
-    if (uCloudReady > 0.5) {
-      vec4 cSample = texture2D(uCloudTex, vec2(u + uTime * 0.0005, cloudV));
-      float cLuma = dot(cSample.rgb, vec3(0.299, 0.587, 0.114));
-      float cMask = cSample.a * cloudBand;
-      float litMix = clamp(mix(cloudV * 0.6, cLuma, 0.72) * (0.76 + 0.24 * s), 0.0, 1.0);
-      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.20, 0.86, litMix));
-      col = mix(col, cloudCol, cMask * mix(0.55, 0.72, dayFactor));
-    } else if (cloudBand > 0.001) {
-      vec2 cp = vec2((u + uTime * 0.0005) * 10.0, cloudV * 4.5);
-      float wisp = vnoise(cp) * 0.65 + vnoise(cp * 2.1 + vec2(3.7, 1.9)) * 0.35;
-      float pMask = smoothstep(0.52, 0.84, wisp) * cloudBand;
-      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.2, 0.85, cloudV * 0.7 + wisp * 0.3));
-      col = mix(col, cloudCol, pMask * mix(0.12, 0.28, dayFactor));
+    // Nubes alisias del Caribe: láminas 3:2 sin deformación en 2 planos de paralaje (respaldo procedural mientras cargan)
+    float az = atan(d.z, d.x);
+    float el = asin(clamp(e, -1.0, 1.0));
+    vec3 sDir = normalize(uSunDir);
+    float sunAz = atan(sDir.z, sDir.x);
+    float sunEl = asin(clamp(dot(sDir, uHorizonN), -1.0, 1.0));
+    float night = clamp(uStars, 0.0, 1.0);
+    float day = smoothstep(-0.08, 0.28, sunEl) * (1.0 - night * 0.85);
+    float golden = smoothstep(-0.12, 0.02, sunEl) * (1.0 - smoothstep(0.08, 0.36, sunEl)) * (1.0 - night * 0.75);
+    float toSun = 0.5 + 0.5 * cos(lsWrap(az - sunAz));
+    vec4 lt = vec4(toSun, day, golden, night);
+    vec3 hazeCol = mix(uHorizon, uLow, 0.26);
+
+    if (uCloudReady > 0.5 && el > -0.02 && el < 0.62) {
+      col = lsCloudPlane(col, az, el, 20.0, 0.0011, 0.020, 0.055, 0.125, 0.055, 1.0,  7.0, lt, uSunColor, hazeCol);
+      col = lsCloudPlane(col, az, el, 11.0, 0.0024, 0.055, 0.115, 0.210, 0.105, 0.0, 61.0, lt, uSunColor, hazeCol);
+    } else {
+      float cloudV = clamp((e - 0.02) / (0.58 - 0.02), 0.0, 1.0);
+      float cloudBand = smoothstep(0.02, 0.075, e) * (1.0 - smoothstep(0.46, 0.58, e)) * (1.0 - below);
+      if (cloudBand > 0.001) {
+        float dayFactor = clamp(1.0 - uStars * 0.78, 0.22, 1.0);
+        vec3 topCol = mix(mix(uZenith, uHorizon, 0.62), mix(uHorizon, vec3(1.0), 0.68), dayFactor);
+        vec3 bellyCol = mix(mix(uLow, uZenith, 0.55), mix(uZenith, uHorizon, 0.55), dayFactor);
+        vec2 cp = vec2((u + uTime * 0.0005) * 10.0, cloudV * 4.5);
+        float wisp = vnoise(cp) * 0.65 + vnoise(cp * 2.1 + vec2(3.7, 1.9)) * 0.35;
+        float pMask = smoothstep(0.52, 0.84, wisp) * cloudBand;
+        vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.2, 0.85, cloudV * 0.7 + wisp * 0.3));
+        col = mix(col, cloudCol, pMask * mix(0.12, 0.26, dayFactor));
+      }
     }
 
     // Agua del Magdalena: reflejo turquesa/dorado del cielo vivo + estela solar
@@ -378,16 +526,14 @@ const SKY_FRAG = /* glsl */ `
     float tightGlint = exp(-du * 42.0) * pow(max(shimmer, 0.0), 1.6) * 0.68;
     col += uSunColor * uSunStrength * uWater * waterBand * (broadGlint + tightGlint);
 
-    // Horizonte panorámico de Barranquilla (silueta vectorial atmosférica de 3 planos)
-    if (uHorizonReady > 0.5) {
-      float horV = clamp((e + 0.008) / (0.142 + 0.008), 0.0, 1.0);
-      float horBand = smoothstep(-0.008 - aa, -0.003, e) * (1.0 - smoothstep(0.130, 0.142, e));
-      vec4 hSample = texture2D(uHorizonTex, vec2(u, horV));
-      float hLuma = dot(hSample.rgb, vec3(0.299, 0.587, 0.114));
-      vec3 baseSil = mix(uLow, uHorizon, 0.36);
-      vec3 texSilCol = mix(baseSil * 0.80, mix(baseSil, uHorizon, 0.45), smoothstep(0.25, 0.90, hLuma));
-      float texFade = smoothstep(-0.008, 0.015, e);
-      col = mix(col, texSilCol, hSample.a * horBand * texFade * 0.62);
+    // Horizonte costero y palmas reales caribeñas proyectadas a escala esférica exacta 1:1 (cero estiramiento)
+    if (el > -0.03 && el < 0.28) {
+      if (uHorizonReady > 0.5) {
+        col = lsHorizon(col, az, el, lt, uSunColor, hazeCol);
+      }
+      if (uPalmsReady > 0.5 && uPalms > 0.01) {
+        col = lsPalms(col, az, el, lt, uSunColor, sunAz, hazeCol);
+      }
     }
 
     // Estrellas (sólo visibles al orbitar bajo)
@@ -560,6 +706,10 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
     uCloudReady: { value: 0 },
     uHorizonTex: { value: dummyTex },
     uHorizonReady: { value: 0 },
+    uPalmsTex: { value: dummyTex },
+    uPalmsReady: { value: 0 },
+    uPalmsTexB: { value: dummyTex },
+    uPalmsBReady: { value: 0 },
     uHorizonN: { value: new THREE.Vector3(0, 1, 0) },
     uTime: { value: 0 },
   };
@@ -571,8 +721,9 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
       url,
       (tex) => {
         if (disposed) { tex.dispose(); return; }
-        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.premultiplyAlpha = false;
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.generateMipmaps = true;
@@ -580,8 +731,8 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
           ? Math.min(8, renderer.capabilities.getMaxAnisotropy())
           : 1;
         tex.anisotropy = maxAniso;
-        if ("colorSpace" in tex && THREE.NoColorSpace !== undefined) {
-          tex.colorSpace = THREE.NoColorSpace;
+        if ("colorSpace" in tex && THREE.SRGBColorSpace !== undefined) {
+          tex.colorSpace = THREE.SRGBColorSpace;
         }
         tex.needsUpdate = true;
         loadedTextures.push(tex);
@@ -592,8 +743,10 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
       () => { /* capa opcional: el cielo procedural funciona sin textura */ }
     );
   }
-  loadOptionalLayer("./assets/caribbean-clouds.png?v=20261206d", skyUniforms.uCloudTex, skyUniforms.uCloudReady);
-  loadOptionalLayer("./assets/barranquilla-horizon.png?v=20261206d", skyUniforms.uHorizonTex, skyUniforms.uHorizonReady);
+  loadOptionalLayer("./assets/caribbean-clouds.png?v=20261206f", skyUniforms.uCloudTex, skyUniforms.uCloudReady);
+  loadOptionalLayer("./assets/barranquilla-horizon.png?v=20261206f", skyUniforms.uHorizonTex, skyUniforms.uHorizonReady);
+  loadOptionalLayer("./assets/barranquilla-palms.png?v=20261206f", skyUniforms.uPalmsTex, skyUniforms.uPalmsReady);
+  loadOptionalLayer("./assets/barranquilla-palms-b.png?v=20261206f", skyUniforms.uPalmsTexB, skyUniforms.uPalmsBReady);
   const skyGeo = new THREE.SphereGeometry(SKY_RADIUS, 48, 24);
   const skyMat = new THREE.ShaderMaterial({
     uniforms: skyUniforms,

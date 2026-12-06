@@ -5,14 +5,13 @@
     {"id":"color-ground","type":"color","label":"Fondo principal","default":"#0c1b29"},
     {"id":"color-ink","type":"color","label":"Tinta principal","default":"#fff9ee"},
     {"id":"color-accent","type":"color","label":"Acento dorado","default":"#f0be58"},
-    {"id":"headline-hook","type":"string","label":"Titular de apertura","default":"El riel ató a Barranquilla con el mar"},
-    {"id":"cta-url","type":"string","label":"URL de cierre","default":"nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo"}
+    {"id":"cta-url","type":"string","label":"URL del recorrido","default":"nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo"}
   ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, initial-scale=1.0" />
-    <title>Barranquilla · Arquitectura del tiempo (16:9)</title>
+    <title>Barranquilla · Arquitectura del tiempo (1871–1961) · 16:9</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       *,
@@ -48,16 +47,16 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="24"
+      data-duration="90"
       data-width="1920"
       data-height="1080"
     >
       <div
-        id="scene-hook"
-        data-composition-id="scene-hook"
-        data-composition-src="compositions/01-hook.html"
+        id="s1-obertura"
+        data-composition-id="s1-obertura"
+        data-composition-src="compositions/01-obertura.html"
         data-start="0"
-        data-duration="3.5"
+        data-duration="8"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -65,11 +64,11 @@
       ></div>
 
       <div
-        id="scene-actos"
-        data-composition-id="scene-actos"
-        data-composition-src="compositions/02-actos.html"
-        data-start="3.5"
-        data-duration="8.0"
+        id="s2-acto-i"
+        data-composition-id="s2-acto-i"
+        data-composition-src="compositions/02-acto-i.html"
+        data-start="8"
+        data-duration="11.5"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -77,11 +76,11 @@
       ></div>
 
       <div
-        id="scene-prueba"
-        data-composition-id="scene-prueba"
-        data-composition-src="compositions/03-prueba.html"
-        data-start="11.5"
-        data-duration="4.0"
+        id="s3-acto-ii"
+        data-composition-id="s3-acto-ii"
+        data-composition-src="compositions/03-acto-ii.html"
+        data-start="19.5"
+        data-duration="11.5"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -89,11 +88,12 @@
       ></div>
 
       <div
-        id="scene-climax"
-        data-composition-id="scene-climax"
-        data-composition-src="compositions/04-climax.html"
-        data-start="15.5"
-        data-duration="3.5"
+        id="s4-mapa"
+        data-composition-id="s4-mapa"
+        data-composition-src="compositions/04-mapa.html"
+        data-start="31"
+        data-duration="13"
+        data-hold="true"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -101,11 +101,59 @@
       ></div>
 
       <div
-        id="scene-cierre"
-        data-composition-id="scene-cierre"
-        data-composition-src="compositions/05-cierre.html"
-        data-start="19.0"
-        data-duration="5.0"
+        id="s5-acto-iii-a"
+        data-composition-id="s5-acto-iii-a"
+        data-composition-src="compositions/05-acto-iii-a.html"
+        data-start="44"
+        data-duration="13.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s6-acto-iii-b"
+        data-composition-id="s6-acto-iii-b"
+        data-composition-src="compositions/06-acto-iii-b.html"
+        data-start="57.5"
+        data-duration="13.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s7-interfaz"
+        data-composition-id="s7-interfaz"
+        data-composition-src="compositions/07-interfaz.html"
+        data-start="71"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s8-acto-iv"
+        data-composition-id="s8-acto-iv"
+        data-composition-src="compositions/08-acto-iv.html"
+        data-start="79"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s9-cierre"
+        data-composition-id="s9-cierre"
+        data-composition-src="compositions/09-cierre.html"
+        data-start="85"
+        data-duration="5"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -117,101 +165,164 @@
         class="clip"
         src="assets/audio/viva-el-carnaval-1929.mp3"
         data-start="0"
-        data-duration="24"
-        data-volume="0.88"
+        data-duration="90"
+        data-volume="0.90"
         data-fade-in="0.3"
-        data-fade-out="1.6"
+        data-fade-out="0.4"
         data-track-index="2"
       ></audio>
 
       <audio
-        id="sfx-hook-hit"
+        id="sfx-obertura-bass"
         class="clip"
         src="assets/audio/impact-bass-1.mp3"
-        data-start="0.03"
-        data-duration="1.2"
-        data-volume="0.38"
+        data-start="0.40"
+        data-duration="1.20"
+        data-volume="0.28"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-hook-cut"
+        id="sfx-acto1-enter"
         class="clip"
         src="assets/audio/whoosh-short.mp3"
-        data-start="1.53"
-        data-duration="0.57"
+        data-start="8.00"
+        data-duration="0.55"
+        data-volume="0.24"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-acto1-cut"
+        class="clip"
+        src="assets/audio/whoosh-short.mp3"
+        data-start="14.58"
+        data-duration="0.55"
+        data-volume="0.26"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-acto2-curtain"
+        class="clip"
+        src="assets/audio/whoosh.mp3"
+        data-start="26.35"
+        data-duration="0.55"
+        data-volume="0.28"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-mapa-enter"
+        class="clip"
+        src="assets/audio/whoosh.mp3"
+        data-start="31.00"
+        data-duration="0.55"
+        data-volume="0.28"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-mapa-prado-pop"
+        class="clip"
+        src="assets/audio/pop.mp3"
+        data-start="42.50"
+        data-duration="0.40"
+        data-volume="0.26"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-acto3-hit"
+        class="clip"
+        src="assets/audio/impact-bass-1.mp3"
+        data-start="44.00"
+        data-duration="1.20"
         data-volume="0.32"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-acto-1"
+        id="sfx-acto3a-curtain"
         class="clip"
         src="assets/audio/whoosh.mp3"
-        data-start="3.53"
-        data-duration="0.57"
-        data-volume="0.30"
+        data-start="49.45"
+        data-duration="0.55"
+        data-volume="0.28"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-acto-2"
+        id="sfx-acto3a-cut"
         class="clip"
         src="assets/audio/whoosh-short.mp3"
-        data-start="5.53"
-        data-duration="0.57"
-        data-volume="0.30"
+        data-start="52.58"
+        data-duration="0.55"
+        data-volume="0.26"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-acto-3"
+        id="sfx-acto3b-curtain"
         class="clip"
-        src="assets/audio/whoosh-cinematic.mp3"
-        data-start="7.53"
-        data-duration="1.0"
-        data-volume="0.34"
+        src="assets/audio/whoosh.mp3"
+        data-start="62.85"
+        data-duration="0.55"
+        data-volume="0.28"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-acto-4"
-        class="clip"
-        src="assets/audio/impact-bass-2.mp3"
-        data-start="9.53"
-        data-duration="1.1"
-        data-volume="0.36"
-        data-track-index="3"
-      ></audio>
-      <audio
-        id="sfx-ui-click"
-        class="clip"
-        src="assets/audio/click.mp3"
-        data-start="12.63"
-        data-duration="0.36"
-        data-volume="0.42"
-        data-track-index="3"
-      ></audio>
-      <audio
-        id="sfx-ui-pop"
-        class="clip"
-        src="assets/audio/pop.mp3"
-        data-start="13.43"
-        data-duration="0.4"
-        data-volume="0.36"
-        data-track-index="3"
-      ></audio>
-      <audio
-        id="sfx-climax-riser"
+        id="sfx-garcia-riser"
         class="clip"
         src="assets/audio/riser.mp3"
-        data-start="17.3"
-        data-duration="1.7"
+        data-start="64.45"
+        data-duration="1.60"
+        data-volume="0.26"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-garcia-hit"
+        class="clip"
+        src="assets/audio/impact-bass-1.mp3"
+        data-start="66.00"
+        data-duration="1.20"
+        data-volume="0.32"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-hud-click-1"
+        class="clip"
+        src="assets/audio/click.mp3"
+        data-start="72.00"
+        data-duration="0.35"
+        data-volume="0.32"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-hud-click-2"
+        class="clip"
+        src="assets/audio/click.mp3"
+        data-start="73.60"
+        data-duration="0.35"
+        data-volume="0.32"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-hud-dial-pop"
+        class="clip"
+        src="assets/audio/pop.mp3"
+        data-start="75.20"
+        data-duration="0.40"
         data-volume="0.30"
         data-track-index="3"
       ></audio>
       <audio
-        id="sfx-endcard-hit"
+        id="sfx-acto4-expand"
+        class="clip"
+        src="assets/audio/whoosh.mp3"
+        data-start="81.95"
+        data-duration="0.55"
+        data-volume="0.28"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cierre-bass"
         class="clip"
         src="assets/audio/impact-bass-1.mp3"
-        data-start="19.03"
-        data-duration="1.4"
-        data-volume="0.40"
+        data-start="85.02"
+        data-duration="1.30"
+        data-volume="0.30"
         data-track-index="3"
       ></audio>
     </div>
