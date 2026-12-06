@@ -16,7 +16,7 @@ LOOK:    Medio: afiche tipográfico editorial caribeño + maquetas 3D WebGL real
            - Añil Rex (1935):       #16205c (tinta #fff9ee, contraste 13.8:1)
            - Azul concreto (1961):  #173c61 (tinta #fff9ee, contraste 10.7:1)
            - Noche Caribe (cierre): #0c1b29 (tinta #fff9ee, secundaria #e3d8c3, contraste 15.8:1)
-         Acento único racionado: #f0be58 (solo en palabra clave «río», números de acto y borde CTA).
+         Acento único racionado: #f0be58 (números y etiquetas de acto, palabra destacada de la tesis y borde del CTA).
          Tipografía local (@font-face en cada escena):
            - Display: Piazzolla (normal + itálica, pesos 420–600, tracking -0.025em)
              · Años monumentales: 210 px (9:16) / 220 px (16:9)
@@ -27,36 +27,43 @@ LOOK:    Medio: afiche tipográfico editorial caribeño + maquetas 3D WebGL real
            - Todo texto, logotipo y UI crítica dentro de y = 185..1310 px (margen superior >= 185 px,
              zona inferior bajo 1330 px reservada a textura/metraje 3D; margen derecho >= 96 px).
 OBJECTS: 5 tomas 3D WebGL reales capturadas de edificio-garcia.html?modelo=<slug> a 30 fps
-         (Estación Montoya, Antigua Aduana, Hotel El Prado, Cine Rex, Caja Agraria), 2 placas UI
-         reales del recorrido (enfoque 3D + minimapa SVG del Magdalena), emblema vectorial puro de
-         9 mosaicos de Grupo Sentidos (logo-grupo-sentidos.svg).
+         (Estación Montoya, Antigua Aduana, Hotel El Prado, Teatro Rex, Caja Agraria), 2 placas UI
+         reales del recorrido (enfoque 3D + mapa cartográfico de Barranquilla con ruta por calles),
+         emblema vectorial puro de 9 mosaicos de Grupo Sentidos (logo-grupo-sentidos.svg).
 MOTION:  Curvas por rol (nunca el mismo ease en todo):
            - Entradas tipográficas: power4.out (10–14 frames), luego 100% quietas para lectura.
            - Cortes de campo/wipe:  power3.inOut (8–12 frames) o corte seco en pulso (0 frames).
            - Salidas:               power3.in (5–7 frames, 40–50% más cortas que las entradas).
            - Cámara 3D:             órbita continua real grabada en WebGL a 30 fps (sin drift falso).
 SHOTS:
-  01-hook   (f 0–105,   0.0–3.5s):  Cuadro 0 vivo: bloque coral #b84a32 con «1871» + «Barranquilla
-            nació de un muelle» (quieto 1.2s); corte seco al pulso a toma 3D real de Estación
-            Montoya en alba coral + etiqueta «ESTACIÓN MONTOYA · ACTO I». SFX: impact-bass-1 + whoosh-short.
+  01-hook   (f 0–105,   0.0–3.5s):  Cuadro 0 vivo: bloque coral #b84a32 con «1871» + «El riel ató a
+            Barranquilla con el mar» (quieto 1.5s); corte seco al pulso a toma 3D real de Estación
+            Montoya en alba coral + rótulo «Acto I · El río y el riel» / «Estación Montoya».
+            SFX: impact-bass-1 (0.03s) + whoosh-short (1.53s).
   02-actos  (f 105–345, 3.5–11.5s): Cuatro compases con 4 cielos y 4 composiciones distintas:
-            · 3.5–5.5s (1919): bloque turquesa #12516e → wipe horizontal a Antigua Aduana 3D.
-            · 5.5–7.5s (1930): bloque ámbar #7a4610 → corte vertical dividido a Hotel El Prado 3D.
-            · 7.5–9.5s (1935): bloque añil #16205c → flood diagonal a Cine Rex 3D.
-            · 9.5–11.5s (1961): bloque acero #173c61 → revelación ascendente a Caja Agraria 3D.
+            · 3.5–5.5s (1919): bloque turquesa #12516e · «Acto II · La puerta del Estado» → wipe
+              horizontal a Antigua Aduana 3D («1919–1921» / «Leslie O. Arbouin»).
+            · 5.5–7.5s (1930): bloque ámbar #7a4610 · «Acto III · Vértigo déco» → corte vertical
+              dividido a Hotel El Prado 3D (tramo final 3.5–4.95s; «Burdette Higgins»).
+            · 7.5–9.5s (1935): bloque añil #16205c · «Acto III · Vértigo déco» → flood diagonal a
+              Teatro Rex 3D («7 de febrero de 1935» / «Manuel Carrerá»).
+            · 9.5–11.5s (1961): bloque acero #173c61 · «Acto IV · La ciudad institucional» →
+              revelación ascendente a Caja Agraria 3D («Concurso premiado en 1961»).
             SFX alternados: whoosh / whoosh-short / whoosh-cinematic / impact-bass-2.
-  03-prueba (f 11.5–16.0s, f 345–480): Interfaz real del recorrido (ui-tour-focus.png) con pulso de
-            clic real → revelación del mapa cartográfico real de Barranquilla (ui-tour-map.png) +
-            datos reales: «13 edificios · 90 años · Mapa de Barranquilla y música de época». SFX: click + pop.
-  04-climax (f 16.0–20.0s, f 480–600): Toma 3D real a cuadro completo de Hotel El Prado en hora
-            dorada a velocidad natural + frase tesis en Piazzolla: «Un siglo de Barranquilla,
-            edificio por edificio» («Barranquilla» en #f0be58), placa limpia sin reborde lateral IA,
-            quieta >= 2.8s. SFX: riser hacia el cierre.
-  05-cierre (f 20.0–24.0s, f 600–720): Cierre construido sobre #0c1b29: entra el emblema real de
+  03-prueba (f 345–465, 11.5–15.5s): Interfaz real del recorrido (ui-tour-focus.png) con pulso de
+            clic real (1.10s) → revelación del mapa cartográfico de Barranquilla con ruta por calles
+            (ui-tour-map.png, 1.90s) + datos reales: «13 edificios, cuatro actos» / «Modelos 3D ·
+            ruta en el mapa · música de época». SFX: click (12.63s) + pop (13.43s).
+  04-climax (f 465–570, 15.5–19.0s): Toma 3D real a cuadro completo de Hotel El Prado (0–3.5s,
+            sin repetir fotogramas del acto) + frase tesis en Piazzolla: «Noventa años de
+            Barranquilla, edificio por edificio» («Barranquilla» en #f0be58), placa limpia sin
+            reborde lateral IA, quieta >= 3.1s. SFX: riser (17.3s, dur 1.7s) hacia el cierre.
+  05-cierre (f 570–720, 19.0–24.0s): Cierre construido sobre #0c1b29: entra el emblema real de
             Grupo Sentidos (logo-grupo-sentidos.svg), se descubre «Barranquilla / Arquitectura del
-            tiempo», atribución «Un proyecto de Grupo Sentidos» y píldora URL real
-            «nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo», quieta >= 2.6s.
-            SFX: impact-bass-1 al aterrizar la marca.
+            tiempo», atribución «Un proyecto de Grupo Sentidos», píldora «Haz el recorrido» con URL
+            «nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo» y crédito musical
+            «Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño»,
+            quieta >= 3.8s. SFX: impact-bass-1 (19.03s) al aterrizar la marca.
 BANNED:  - Cuadro 0 negro o vacío, o abrir solo con un logo.
          - Vacío negro/marino con tarjetas flotantes diminutas o UI inclinada en 3D.
          - Brillos neón, partículas decorativas, tarjetas de vidrio, gradientes púrpura/azul.

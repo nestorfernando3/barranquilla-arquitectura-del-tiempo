@@ -309,3 +309,137 @@ export const FOCUSES = Object.freeze({
     },
   ],
 });
+
+// 12 consecutive street-routed legs: index k routes STOPS[k] -> STOPS[k + 1] (k = 0..11)
+// Projected from FOSSGIS OSM pedestrian routing in EPSG:3857 onto SVG viewBox="0 0 560 360".
+export const MAP_ROUTE_LEGS = Object.freeze([
+  // Leg 0: estacion-montoya -> iglesia-san-nicolas (10 pts)
+  Object.freeze([
+    Object.freeze([151.4, 291.7]),
+    Object.freeze([154.5, 278.1]),
+    Object.freeze([176.6, 276.1]),
+    Object.freeze([177.4, 272.0]),
+    Object.freeze([191.3, 275.4]),
+    Object.freeze([228.3, 272.9]),
+    Object.freeze([234.5, 253.8]),
+    Object.freeze([243.4, 256.4]),
+    Object.freeze([249.6, 233.6]),
+    Object.freeze([252.9, 232.4]),
+  ]),
+  // Leg 1: iglesia-san-nicolas -> antigua-aduana (4 pts)
+  Object.freeze([
+    Object.freeze([252.9, 232.4]),
+    Object.freeze([244.9, 230.9]),
+    Object.freeze([238.0, 237.3]),
+    Object.freeze([206.9, 228.3]),
+  ]),
+  // Leg 2: antigua-aduana -> banco-dugand (7 pts)
+  Object.freeze([
+    Object.freeze([206.9, 228.3]),
+    Object.freeze([219.3, 232.0]),
+    Object.freeze([224.1, 215.2]),
+    Object.freeze([235.8, 197.0]),
+    Object.freeze([239.8, 200.8]),
+    Object.freeze([260.9, 179.3]),
+    Object.freeze([266.5, 185.5]),
+  ]),
+  // Leg 3: banco-dugand -> hotel-el-prado (17 pts)
+  Object.freeze([
+    Object.freeze([266.5, 185.5]),
+    Object.freeze([260.9, 179.3]),
+    Object.freeze([251.9, 188.3]),
+    Object.freeze([241.8, 178.8]),
+    Object.freeze([239.3, 174.5]),
+    Object.freeze([234.3, 177.5]),
+    Object.freeze([218.4, 166.6]),
+    Object.freeze([207.3, 160.9]),
+    Object.freeze([152.2, 138.3]),
+    Object.freeze([144.9, 133.2]),
+    Object.freeze([138.1, 125.9]),
+    Object.freeze([98.1, 71.3]),
+    Object.freeze([92.8, 72.1]),
+    Object.freeze([57.1, 58.9]),
+    Object.freeze([56.6, 55.4]),
+    Object.freeze([58.7, 50.1]),
+    Object.freeze([56.6, 50.4]),
+  ]),
+  // Leg 4: hotel-el-prado -> estadio-romelio-martinez (9 pts)
+  Object.freeze([
+    Object.freeze([56.6, 50.4]),
+    Object.freeze([58.7, 50.1]),
+    Object.freeze([56.6, 55.4]),
+    Object.freeze([57.1, 58.9]),
+    Object.freeze([92.8, 72.1]),
+    Object.freeze([98.1, 71.3]),
+    Object.freeze([143.3, 131.5]),
+    Object.freeze([174.0, 108.8]),
+    Object.freeze([171.7, 105.5]),
+  ]),
+  // Leg 5: estadio-romelio-martinez -> cine-rex (11 pts)
+  Object.freeze([
+    Object.freeze([171.7, 105.5]),
+    Object.freeze([187.2, 126.7]),
+    Object.freeze([196.5, 119.8]),
+    Object.freeze([197.8, 120.7]),
+    Object.freeze([199.9, 119.0]),
+    Object.freeze([226.5, 155.3]),
+    Object.freeze([236.8, 147.9]),
+    Object.freeze([238.6, 150.3]),
+    Object.freeze([248.3, 143.2]),
+    Object.freeze([261.1, 158.6]),
+    Object.freeze([272.0, 164.9]),
+  ]),
+  // Leg 6: cine-rex -> edificio-scadta (5 pts)
+  Object.freeze([
+    Object.freeze([272.0, 164.9]),
+    Object.freeze([284.0, 160.8]),
+    Object.freeze([287.1, 155.0]),
+    Object.freeze([305.7, 165.8]),
+    Object.freeze([307.4, 174.5]),
+  ]),
+  // Leg 7: edificio-scadta -> intendencia-fluvial (10 pts)
+  Object.freeze([
+    Object.freeze([307.4, 174.5]),
+    Object.freeze([282.3, 183.1]),
+    Object.freeze([275.0, 191.0]),
+    Object.freeze([272.6, 190.7]),
+    Object.freeze([260.9, 179.3]),
+    Object.freeze([251.9, 188.3]),
+    Object.freeze([241.8, 178.8]),
+    Object.freeze([239.3, 174.5]),
+    Object.freeze([196.2, 201.0]),
+    Object.freeze([185.2, 195.2]),
+  ]),
+  // Leg 8: intendencia-fluvial -> teatro-colon (10 pts)
+  Object.freeze([
+    Object.freeze([185.2, 195.2]),
+    Object.freeze([196.2, 201.0]),
+    Object.freeze([239.3, 174.5]),
+    Object.freeze([241.8, 178.8]),
+    Object.freeze([251.9, 188.3]),
+    Object.freeze([260.9, 179.3]),
+    Object.freeze([272.6, 190.7]),
+    Object.freeze([275.0, 191.0]),
+    Object.freeze([282.3, 183.1]),
+    Object.freeze([289.2, 171.7]),
+  ]),
+  // Leg 9: teatro-colon -> edificio-garcia (3 pts)
+  Object.freeze([
+    Object.freeze([289.2, 171.7]),
+    Object.freeze([305.7, 165.8]),
+    Object.freeze([283.9, 151.0]),
+  ]),
+  // Leg 10: edificio-garcia -> bellas-artes (4 pts)
+  Object.freeze([
+    Object.freeze([283.9, 151.0]),
+    Object.freeze([273.6, 143.3]),
+    Object.freeze([252.6, 112.9]),
+    Object.freeze([244.7, 120.0]),
+  ]),
+  // Leg 11: bellas-artes -> caja-agraria (3 pts)
+  Object.freeze([
+    Object.freeze([244.7, 120.0]),
+    Object.freeze([251.3, 113.1]),
+    Object.freeze([261.1, 111.7]),
+  ]),
+]);

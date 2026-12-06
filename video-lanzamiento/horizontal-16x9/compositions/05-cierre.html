@@ -119,6 +119,17 @@
       text-align: center;
       white-space: nowrap;
     }
+
+    #w-end-music {
+      margin-top: 30px;
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 450;
+      letter-spacing: 0.01em;
+      color: #e3d8c3;
+      line-height: 1.25;
+      text-align: center;
+    }
   </style>
 
   <div id="root" data-composition-id="scene-cierre" data-width="1920" data-height="1080">
@@ -138,8 +149,12 @@
 
       <div id="w-end-attrib">Un proyecto de Grupo Sentidos</div>
 
-      <div id="w-end-cta" data-var-text="cta-url">
-        Explora en 3D · nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo
+      <div id="w-end-cta">
+        <span id="w-end-cta-label">Haz el recorrido · </span><span id="w-end-cta-url" data-var-text="cta-url">nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo</span>
+      </div>
+
+      <div id="w-end-music">
+        Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño
       </div>
     </div>
   </div>
@@ -179,12 +194,20 @@
       0.52
     );
 
-    // CTA pill lands by 1.08s and holds 100% dead still for 2.92s
+    // CTA pill lands by 1.08s
     tl.fromTo(
       "#w-end-cta",
       { y: 18, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.36, ease: "power4.out" },
       0.72
+    );
+
+    // Music credit lands by 1.20s and holds 100% dead still for 3.80s
+    tl.fromTo(
+      "#w-end-music",
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.32, ease: "power4.out" },
+      0.88
     );
 
     window.__timelines = window.__timelines || {};

@@ -45,7 +45,7 @@
       position: absolute;
       left: 96px;
       top: 76px;
-      max-width: 1180px;
+      max-width: 1020px;
       background: var(--color-ground, #0c1b29);
       border: 1px solid rgba(255, 249, 238, 0.16);
       padding: 28px 44px;
@@ -73,7 +73,7 @@
       class="clip"
       src="assets/footage/hotel-el-prado.mp4"
       data-start="0"
-      data-duration="4.0"
+      data-duration="3.5"
       data-track-index="1"
       muted
       playsinline
@@ -81,7 +81,7 @@
 
     <div id="w-clx-plaque">
       <h2 id="w-clx-thesis">
-        Un siglo de <span class="w-clx-accent">Barranquilla</span>, edificio por edificio
+        Noventa años de <span class="w-clx-accent">Barranquilla</span>, edificio por edificio
       </h2>
     </div>
   </div>
@@ -89,7 +89,7 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Plaque arrives by 0.35s, then holds 100% dead still until 3.85s (3.50s readability hold)
+    // Plaque arrives by 0.35s, then holds 100% dead still until 3.35s (3.00s readability hold)
     tl.fromTo(
       "#w-clx-plaque",
       { clipPath: "inset(0 100% 0 0)", opacity: 0 },
@@ -101,7 +101,7 @@
       "#w-clx-plaque",
       { opacity: 1 },
       { opacity: 0, duration: 0.14, ease: "power3.in", immediateRender: false },
-      3.85
+      3.35
     );
 
     window.__timelines = window.__timelines || {};

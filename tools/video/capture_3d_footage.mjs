@@ -14,11 +14,14 @@ const REPO = "/Users/nestor/Documents/barranquilla-arquitectura-del-tiempo";
 const OUT_9x16 = path.join(REPO, "video-lanzamiento/vertical-9x16/assets/footage");
 const OUT_16x9 = path.join(REPO, "video-lanzamiento/horizontal-16x9/assets/footage");
 const TMP = "/Users/nestor/.gemini/antigravity/brain/00ee6837-0c77-4036-a94d-ce2fdaad5e4d/scratch/raw_frames";
+const PLATES_ONLY = process.argv.includes("--plates-only");
 
 fs.mkdirSync(OUT_9x16, { recursive: true });
 fs.mkdirSync(OUT_16x9, { recursive: true });
-fs.rmSync(TMP, { recursive: true, force: true });
-fs.mkdirSync(TMP, { recursive: true });
+if (!PLATES_ONLY) {
+  fs.rmSync(TMP, { recursive: true, force: true });
+  fs.mkdirSync(TMP, { recursive: true });
+}
 
 const CLIPS = [
   { slug: "estacion-montoya", frames: 90, dragPerFrame: 2.2, zoomSteps: 1 },
@@ -142,7 +145,11 @@ async function captureUIPlates() {
     await page.click("#btn-index");
     await page.waitForTimeout(300);
     await page.click("#btn-map-mobile");
-    await page.waitForTimeout(500);
+    await page.waitForSelector("#city-map.open");
+    await page.waitForFunction(() =>
+      (document.getElementById("map-trail-all")?.getAttribute("points") || "").includes(",")
+    );
+    await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(OUT_9x16, "ui-tour-map.png") });
     console.log("  ✓ 9:16 ui-tour-map.png");
     await ctx.close();
@@ -160,7 +167,11 @@ async function captureUIPlates() {
     console.log("  ✓ 16:9 ui-tour-focus.png");
 
     await page.click("#btn-map");
-    await page.waitForTimeout(500);
+    await page.waitForSelector("#city-map.open");
+    await page.waitForFunction(() =>
+      (document.getElementById("map-trail-all")?.getAttribute("points") || "").includes(",")
+    );
+    await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(OUT_16x9, "ui-tour-map.png") });
     console.log("  ✓ 16:9 ui-tour-map.png");
     await ctx.close();
@@ -168,11 +179,15 @@ async function captureUIPlates() {
 }
 
 try {
-  await capture3DSet("9x16", 1080, 1920, OUT_9x16);
-  await capture3DSet("16x9", 1920, 1080, OUT_16x9);
+  if (!PLATES_ONLY) {
+    await capture3DSet("9x16", 1080, 1920, OUT_9x16);
+    await capture3DSet("16x9", 1920, 1080, OUT_16x9);
+  }
   await captureUIPlates();
 } finally {
   await browser.close();
-  fs.rmSync(TMP, { recursive: true, force: true });
+  if (!PLATES_ONLY) {
+    fs.rmSync(TMP, { recursive: true, force: true });
+  }
 }
 console.log("ALL FOOTAGE CAPTURED CLEANLY.");

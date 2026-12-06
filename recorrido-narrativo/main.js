@@ -3,7 +3,7 @@
    Recorrido narrativo guiado · Three.js local (vendor/) · sin build
    ============================================================ */
 
-import { FOCUSES, STOPS_GEO } from "./highlights.js?v=20261206d";
+import { FOCUSES, STOPS_GEO, MAP_ROUTE_LEGS } from "./highlights.js?v=20261206e";
 
 /* Módulos Three.js se cargan dinámicamente (ver bootstrap al final):
    si falla WebGL o la carga, la parte narrativa sigue funcionando sin escena. */
@@ -614,18 +614,36 @@ function updateMapReadout(i) {
   if (coordsEl && geo) coordsEl.textContent = formatApproxCoords(geo);
 }
 
+function buildRoutePoints(legCount) {
+  if (legCount <= 0) return "";
+  const count = Math.min(legCount, MAP_ROUTE_LEGS.length);
+  const pts = [];
+  for (let k = 0; k < count; k++) {
+    const leg = MAP_ROUTE_LEGS[k];
+    if (!leg || leg.length === 0) continue;
+    const startIdx =
+      pts.length > 0 &&
+      pts[pts.length - 1][0] === leg[0][0] &&
+      pts[pts.length - 1][1] === leg[0][1]
+        ? 1
+        : 0;
+    for (let j = startIdx; j < leg.length; j++) {
+      pts.push(leg[j]);
+    }
+  }
+  return pts.map(([x, y]) => `${x},${y}`).join(" ");
+}
+
 function buildCityMap() {
   const stopsLayer = $("map-stops");
   const trailAll = $("map-trail-all");
   if (!stopsLayer) return;
   const svgNS = "http://www.w3.org/2000/svg";
   stopsLayer.innerHTML = "";
-  const allPts = [];
 
   STOPS.forEach((s, i) => {
     const geo = STOPS_GEO[s.slug];
     if (!geo) return;
-    allPts.push(`${geo.x},${geo.y}`);
 
     const g = document.createElementNS(svgNS, "g");
     g.setAttribute("class", "map-stop");
@@ -681,7 +699,7 @@ function buildCityMap() {
     stopsLayer.appendChild(g);
   });
 
-  if (trailAll) trailAll.setAttribute("points", allPts.join(" "));
+  if (trailAll) trailAll.setAttribute("points", buildRoutePoints(MAP_ROUTE_LEGS.length));
 }
 
 function syncCityMap() {
@@ -701,12 +719,7 @@ function syncCityMap() {
     });
   }
   if (trailDone) {
-    const donePts = [];
-    for (let i = 0; i <= cur; i++) {
-      const geo = STOPS_GEO[STOPS[i].slug];
-      if (geo) donePts.push(`${geo.x},${geo.y}`);
-    }
-    trailDone.setAttribute("points", donePts.join(" "));
+    trailDone.setAttribute("points", buildRoutePoints(cur));
   }
   updateMapReadout(cur);
 }
