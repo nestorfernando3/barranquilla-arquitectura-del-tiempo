@@ -3,6 +3,8 @@
    Recorrido narrativo guiado · Three.js local (vendor/) · sin build
    ============================================================ */
 
+import { FOCUSES, STOPS_GEO } from "./highlights.js?v=20261206c";
+
 /* Módulos Three.js se cargan dinámicamente (ver bootstrap al final):
    si falla WebGL o la carga, la parte narrativa sigue funcionando sin escena. */
 let THREE = null;
@@ -220,11 +222,15 @@ let travelDir = 1;         // 1 adelante, -1 atrás (dirección del paso de épo
 let swapTimer = null;      // temporizador de cambio de panel (interrumpible)
 let endcardTimer = null;   // temporizador de cierre suave del epílogo
 let indexSheetTimer = null;
+let cityMapTimer = null;
 let playTimer = null;
 let playElapsed = 0;       // milisegundos acumulados en la parada actual
 let playLastTick = 0;
 let panelHovering = false; // pausa el avance automático mientras se lee con el puntero
 let hasOrbited = false;    // registra el giro manual del modelo 3D
+let gestureHintDismissed = false;
+let activeFocusId = null;  // enfoque arquitectónico activo (highlights.js)
+let focusGoal = null;      // { pos: Vector3, target: Vector3, restoreAuto: boolean }
 const visited = readVisited();
 
 const $ = (id) => document.getElementById(id);
@@ -232,6 +238,7 @@ const panel = $("panel");
 const intro = $("intro");
 const endcard = $("endcard");
 const stopIndexEl = $("stop-index");
+const cityMapEl = $("city-map");
 const topBar = $("top-bar");
 const ui = $("ui");
 
@@ -248,6 +255,9 @@ function isEndcardOpen() {
 }
 function isStopIndexOpen() {
   return Boolean(stopIndexEl && !stopIndexEl.hidden && stopIndexEl.classList.contains("open"));
+}
+function isCityMapOpen() {
+  return Boolean(cityMapEl && !cityMapEl.hidden && cityMapEl.classList.contains("open"));
 }
 function syncModalInert() {
   const blocked = !intro.classList.contains("gone") || isEndcardOpen() || isStopIndexOpen();
@@ -311,14 +321,118 @@ function renderStop(i) {
     .map((p, idx) => `<p>${idx === 0 ? formatLeadIn(p) : p}</p>`)
     .join("");
   $("stop-chips").innerHTML = s.chips.map((c) => `<span>${c}</span>`).join("");
+  renderFocuses(s.slug);
   syncNavButtons(i);
+}
+
+/* ---------- Enfoques arquitectónicos 3D ---------- */
+function syncFocusButtons() {
+  const box = $("stop-focuses");
+  if (!box) return;
+  box.querySelectorAll(".focus-btn").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.focusId === activeFocusId));
+  });
+}
+
+function clearFocus(opts = {}) {
+  activeFocusId = null;
+  const noteEl = $("focus-note");
+  if (noteEl) {
+    noteEl.textContent = "";
+    noteEl.hidden = true;
+  }
+  syncFocusButtons();
+  if (opts.glide && camera && controls && webglOK && THREE) {
+    const defaultTarget = new THREE.Vector3(0, camGoal.targetY, 0);
+    const offset = new THREE.Vector3(5.4, 3.4, 7)
+      .normalize()
+      .multiplyScalar(camGoal.dist);
+    const defaultPos = defaultTarget.clone().add(offset);
+    if (REDUCED) {
+      focusGoal = null;
+      controls.target.copy(defaultTarget);
+      camera.position.copy(defaultPos);
+      controls.update();
+    } else {
+      focusGoal = { pos: defaultPos, target: defaultTarget, restoreAuto: !REDUCED };
+    }
+  } else {
+    focusGoal = null;
+  }
+}
+
+function toggleFocus(focus) {
+  if (activeFocusId === focus.id) {
+    clearFocus({ glide: true });
+    requestAnimationFrame(syncPanelOverflow);
+    return;
+  }
+  activeFocusId = focus.id;
+  syncFocusButtons();
+  const noteEl = $("focus-note");
+  if (noteEl) {
+    noteEl.textContent = focus.note;
+    noteEl.hidden = false;
+  }
+  requestAnimationFrame(syncPanelOverflow);
+  if (camera && controls && webglOK && THREE) {
+    clearTimeout(resumeTimer);
+    controls.autoRotate = false;
+    const goalPos = new THREE.Vector3(...focus.pos);
+    const goalTarget = new THREE.Vector3(...focus.target);
+    if (REDUCED) {
+      focusGoal = null;
+      controls.target.copy(goalTarget);
+      camera.position.copy(goalPos);
+      controls.update();
+    } else {
+      focusGoal = { pos: goalPos, target: goalTarget, restoreAuto: false };
+    }
+  }
+}
+
+function renderFocuses(slug) {
+  const box = $("stop-focuses");
+  if (!box) return;
+  clearFocus({ glide: false });
+  box.innerHTML = "";
+  const list = FOCUSES[slug] || [];
+  list.forEach((f) => {
+    const btn = document.createElement("button");
+    btn.className = "focus-btn";
+    btn.type = "button";
+    btn.dataset.focusId = f.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML =
+      `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>` +
+      `<span>${f.label}</span>`;
+    btn.addEventListener("click", () => {
+      toggleFocus(f);
+      unlockMusic();
+    });
+    box.appendChild(btn);
+  });
+}
+
+function syncGestureHint() {
+  const el = $("model-gesture-hint");
+  if (!el) return;
+  const modelReady = webglOK && document.body.dataset.modelReady !== "false";
+  const show =
+    modelReady &&
+    document.body.dataset.mobileMode === "model" &&
+    !hasOrbited &&
+    !gestureHintDismissed;
+  el.hidden = !show;
 }
 
 function syncRecenterVisibility() {
   const btn = $("btn-recenter");
-  if (!btn) return;
-  const modelReady = webglOK && document.body.dataset.modelReady !== "false";
-  btn.hidden = !(modelReady && hasOrbited);
+  if (btn) {
+    const modelReady = webglOK && document.body.dataset.modelReady !== "false";
+    btn.hidden = !(modelReady && hasOrbited);
+  }
+  syncGestureHint();
 }
 
 function setMobileMode(mode) {
@@ -451,6 +565,7 @@ function syncIndexOverflow() {
 function openStopIndex() {
   if (!stopIndexEl) return;
   stopPlay();
+  hideCityMap();
   clearTimeout(indexSheetTimer);
   syncStopIndex();
   stopIndexEl.hidden = false;
@@ -478,6 +593,156 @@ function hideStopIndex(opts = {}) {
   }, REDUCED ? 160 : 260);
 }
 
+/* ---------- Mapa cronológico de Barranquilla (SVG) ---------- */
+function formatApproxCoords(geo) {
+  const ns = geo.lat >= 0 ? "N" : "S";
+  const ew = geo.lon >= 0 ? "E" : "O";
+  return `Coord. aprox. ${Math.abs(geo.lat).toFixed(2)}° ${ns}, ${Math.abs(geo.lon).toFixed(2)}° ${ew}`;
+}
+
+function updateMapReadout(i) {
+  const s = STOPS[i];
+  if (!s) return;
+  const geo = STOPS_GEO[s.slug];
+  const nameEl = $("map-readout-name");
+  const yearEl = $("map-readout-year");
+  const zoneEl = $("map-readout-zone");
+  const coordsEl = $("map-readout-coords");
+  if (nameEl) nameEl.textContent = `${String(i + 1).padStart(2, "0")} · ${s.name}`;
+  if (yearEl) yearEl.textContent = s.short;
+  if (zoneEl && geo) zoneEl.textContent = geo.zone;
+  if (coordsEl && geo) coordsEl.textContent = formatApproxCoords(geo);
+}
+
+function buildCityMap() {
+  const stopsLayer = $("map-stops");
+  const trailAll = $("map-trail-all");
+  if (!stopsLayer) return;
+  const svgNS = "http://www.w3.org/2000/svg";
+  stopsLayer.innerHTML = "";
+  const allPts = [];
+
+  STOPS.forEach((s, i) => {
+    const geo = STOPS_GEO[s.slug];
+    if (!geo) return;
+    allPts.push(`${geo.x},${geo.y}`);
+
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("class", "map-stop");
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.dataset.index = String(i);
+    g.setAttribute("aria-label", `${i + 1}. ${s.name} (${s.short}), ${geo.zone}`);
+
+    const hit = document.createElementNS(svgNS, "circle");
+    hit.setAttribute("class", "map-hit");
+    hit.setAttribute("cx", String(geo.x));
+    hit.setAttribute("cy", String(geo.y));
+    hit.setAttribute("r", "10");
+    hit.setAttribute("fill", "transparent");
+
+    const ring = document.createElementNS(svgNS, "circle");
+    ring.setAttribute("class", "map-ring");
+    ring.setAttribute("cx", String(geo.x));
+    ring.setAttribute("cy", String(geo.y));
+    ring.setAttribute("r", "6.8");
+
+    const dot = document.createElementNS(svgNS, "circle");
+    dot.setAttribute("class", "map-dot");
+    dot.setAttribute("cx", String(geo.x));
+    dot.setAttribute("cy", String(geo.y));
+    dot.setAttribute("r", "3.6");
+
+    g.appendChild(hit);
+    g.appendChild(ring);
+    g.appendChild(dot);
+
+    const selectStop = () => {
+      hideCityMap();
+      go(i);
+      unlockMusic();
+    };
+    g.addEventListener("click", selectStop);
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectStop();
+      }
+    });
+    g.addEventListener("pointerenter", () => updateMapReadout(i));
+    g.addEventListener("focus", () => updateMapReadout(i));
+    g.addEventListener("pointerleave", () => {
+      if (index >= 0) updateMapReadout(index);
+    });
+    g.addEventListener("blur", () => {
+      if (index >= 0) updateMapReadout(index);
+    });
+
+    stopsLayer.appendChild(g);
+  });
+
+  if (trailAll) trailAll.setAttribute("points", allPts.join(" "));
+}
+
+function syncCityMap() {
+  const stopsLayer = $("map-stops");
+  const trailDone = $("map-trail-done");
+  const cur = index >= 0 ? index : 0;
+  if (stopsLayer) {
+    stopsLayer.querySelectorAll(".map-stop").forEach((g) => {
+      const i = Number(g.dataset.index);
+      const active = i === cur;
+      g.classList.toggle("active", active);
+      g.classList.toggle("done", i < cur);
+      if (active) g.setAttribute("aria-current", "location");
+      else g.removeAttribute("aria-current");
+    });
+  }
+  if (trailDone) {
+    const donePts = [];
+    for (let i = 0; i <= cur; i++) {
+      const geo = STOPS_GEO[STOPS[i].slug];
+      if (geo) donePts.push(`${geo.x},${geo.y}`);
+    }
+    trailDone.setAttribute("points", donePts.join(" "));
+  }
+  updateMapReadout(cur);
+}
+
+function openCityMap() {
+  if (!cityMapEl) return;
+  stopPlay();
+  hideStopIndex();
+  clearTimeout(cityMapTimer);
+  syncCityMap();
+  cityMapEl.hidden = false;
+  void cityMapEl.offsetWidth;
+  cityMapEl.classList.add("open");
+  if ($("btn-map")) $("btn-map").setAttribute("aria-expanded", "true");
+  if ($("btn-map-mobile")) $("btn-map-mobile").setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => {
+    const active = cityMapEl.querySelector(".map-stop.active");
+    (active || $("btn-map-close")).focus();
+  });
+}
+
+function hideCityMap(opts = {}) {
+  if (!cityMapEl || cityMapEl.hidden) return;
+  cityMapEl.classList.remove("open");
+  if ($("btn-map")) $("btn-map").setAttribute("aria-expanded", "false");
+  if ($("btn-map-mobile")) $("btn-map-mobile").setAttribute("aria-expanded", "false");
+  if (opts.restoreFocus) {
+    const deskBtn = $("btn-map");
+    if (deskBtn && deskBtn.offsetParent !== null) deskBtn.focus();
+    else if ($("btn-index")) $("btn-index").focus();
+  }
+  clearTimeout(cityMapTimer);
+  cityMapTimer = setTimeout(() => {
+    cityMapEl.hidden = true;
+    cityMapTimer = null;
+  }, REDUCED ? 140 : 220);
+}
+
 function syncTimeline() {
   const tl = $("timeline");
   [...tl.children].forEach((d, i) => {
@@ -497,6 +762,7 @@ function syncTimeline() {
       String(index + 1).padStart(2, "0") + " / " + String(STOPS.length).padStart(2, "0");
   }
   syncStopIndex();
+  syncCityMap();
 }
 
 /* ------------------------------------------------------------
@@ -518,6 +784,8 @@ function go(i, opts = {}) {
   else resetPlayProgress();
   hideEndcard();
   hideStopIndex();
+  hideCityMap();
+  clearFocus({ glide: false });
   syncModalInert();
   syncTimeline();
   syncNavButtons(i);
@@ -574,7 +842,7 @@ function go(i, opts = {}) {
    environment.js describe, por parada, la luz, el cielo y la paleta de su época.
    Es opcional: si falla, el recorrido conserva su noche neutra. */
 let eraModule = null;
-const eraReady = import("./environment.js?v=20261206b")
+const eraReady = import("./environment.js?v=20261206c")
   .then((m) => {
     eraModule = m;
     if (index >= 0) applyPalette(STOPS[index].slug);
@@ -606,7 +874,7 @@ function applyEra(slug, instant) {
    music.js + soundtrack.js: una pieza por parada, con fundido cruzado.
    La API de YouTube se pide en reposo y sólo suena tras un gesto. */
 let music = null;
-Promise.all([import("./music.js?v=20261206b"), import("./soundtrack.js?v=20261206b")])
+Promise.all([import("./music.js?v=20261206c"), import("./soundtrack.js?v=20261206c")])
   .then(([{ createMusic }, { SOUNDTRACK }]) => {
     music = createMusic({
       tracks: SOUNDTRACK,
@@ -685,6 +953,8 @@ function syncPlayLabel() {
     : panelHovering
       ? "Leyendo…"
       : "Pausar";
+  const shortEl = $("play-short");
+  if (shortEl) shortEl.textContent = "Pausa";
 }
 function startPlay() {
   if (playTimer) return;
@@ -701,6 +971,7 @@ function startPlay() {
       panelHovering ||
       !endcard.hidden ||
       isStopIndexOpen() ||
+      isCityMapOpen() ||
       $("about").open
     ) return;
     const duration = autoplayDurationFor(index);
@@ -722,6 +993,8 @@ function stopPlay() {
   $("btn-play").style.setProperty("--play-p", "0");
   $("btn-play").setAttribute("aria-pressed", "false");
   $("play-label").textContent = "Recorrido automático";
+  const shortEl = $("play-short");
+  if (shortEl) shortEl.textContent = "Auto";
 }
 function togglePlay() {
   if (playTimer) { stopPlay(); } else { hideEndcard(); startPlay(); }
@@ -730,6 +1003,7 @@ function togglePlay() {
 /* ---------- Tarjeta final ---------- */
 function showEndcard() {
   stopPlay();
+  hideCityMap();
   clearTimeout(endcardTimer);
   const colophon = $("end-colophon");
   if (colophon) {
@@ -763,6 +1037,7 @@ function hideEndcard(opts = {}) {
 }
 
 function openAbout() {
+  hideCityMap();
   const dlg = $("about");
   dlg.showModal();
   $("btn-about-close").focus();
@@ -788,10 +1063,39 @@ function dismissIntroToTour() {
 
 buildTimeline();
 buildStopIndex();
+buildCityMap();
 
 $("btn-prev").addEventListener("click", prev);
 $("btn-next").addEventListener("click", next);
 $("btn-play").addEventListener("click", togglePlay);
+if ($("btn-map")) {
+  $("btn-map").addEventListener("click", () => {
+    if (isCityMapOpen()) hideCityMap({ restoreFocus: true });
+    else openCityMap();
+  });
+}
+if ($("btn-map-mobile")) {
+  $("btn-map-mobile").addEventListener("click", () => {
+    openCityMap();
+  });
+}
+if ($("btn-map-close")) {
+  $("btn-map-close").addEventListener("click", () => hideCityMap({ restoreFocus: true }));
+}
+document.addEventListener("pointerdown", (e) => {
+  if (!isCityMapOpen()) return;
+  if (
+    cityMapEl.contains(e.target) ||
+    (e.target.closest && e.target.closest("#btn-map, #btn-map-mobile"))
+  ) return;
+  hideCityMap();
+});
+if ($("model-gesture-hint")) {
+  $("model-gesture-hint").addEventListener("click", () => {
+    gestureHintDismissed = true;
+    syncGestureHint();
+  });
+}
 $("btn-index").addEventListener("click", () => {
   if (isStopIndexOpen()) hideStopIndex({ restoreFocus: true });
   else openStopIndex();
@@ -804,6 +1108,7 @@ $("btn-mobile-mode").addEventListener("click", () => {
   setMobileMode(document.body.dataset.mobileMode === "model" ? "story" : "model");
 });
 $("btn-recenter").addEventListener("click", () => {
+  clearFocus({ glide: false });
   resetView();
   hasOrbited = false;
   syncRecenterVisibility();
@@ -859,6 +1164,7 @@ $("brand-home").addEventListener("click", (e) => {
   stopPlay();
   hideEndcard();
   hideStopIndex();
+  hideCityMap();
   intro.classList.remove("gone");
   const resumeBtn = $("btn-intro-resume");
   if (resumeBtn) {
@@ -895,6 +1201,7 @@ $("about").addEventListener("click", (e) => {
 });
 $("stage").addEventListener("dblclick", () => {
   if (intro.classList.contains("gone") && endcard.hidden && !isStopIndexOpen()) {
+    clearFocus({ glide: false });
     resetView();
     hasOrbited = false;
     syncRecenterVisibility();
@@ -931,6 +1238,7 @@ window.addEventListener("hashchange", () => {
 
 function orbitByKey(dTheta, dPhi, zoomFactor) {
   if (!camera || !controls || !webglOK) return;
+  clearFocus({ glide: false });
   controls.autoRotate = false;
   clearTimeout(resumeTimer);
   const offset = camera.position.clone().sub(controls.target);
@@ -949,6 +1257,14 @@ function orbitByKey(dTheta, dPhi, zoomFactor) {
 document.addEventListener("keydown", (e) => {
   if ($("about").open) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  if (isCityMapOpen()) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      hideCityMap({ restoreFocus: true });
+    }
+    return;
+  }
 
   if (isStopIndexOpen()) {
     if (e.key === "Escape") hideStopIndex({ restoreFocus: true });
@@ -1000,6 +1316,7 @@ document.addEventListener("keydown", (e) => {
     }
   }
   else if (e.key === "r" || e.key === "R") {
+    clearFocus({ glide: false });
     resetView();
     hasOrbited = false;
     syncRecenterVisibility();
@@ -1215,6 +1532,7 @@ function initScene() {
 
   controls.addEventListener("start", () => {
     userInteracting = true;
+    clearFocus({ glide: false });
     controls.autoRotate = false;
     clearTimeout(resumeTimer);
     syncPlayLabel();
@@ -1739,9 +2057,23 @@ function animate() {
     }
   }
 
-  // Llegada suave de cámara. Con movimiento reducido, resetView aplica la pose
-  // final de forma inmediata y este interpolador queda deshabilitado.
-  if (!REDUCED && !userInteracting) {
+  // Llegada suave de cámara: enfoque arquitectónico o encuadre por defecto.
+  // Con movimiento reducido, resetView y toggleFocus aplican la pose final al instante.
+  if (focusGoal && !userInteracting) {
+    const alpha = 1 - Math.exp(-5.5 * dt);
+    camera.position.lerp(focusGoal.pos, alpha);
+    controls.target.lerp(focusGoal.target, alpha);
+    if (
+      camera.position.distanceTo(focusGoal.pos) < 0.015 &&
+      controls.target.distanceTo(focusGoal.target) < 0.015
+    ) {
+      camera.position.copy(focusGoal.pos);
+      controls.target.copy(focusGoal.target);
+      const shouldRestore = focusGoal.restoreAuto;
+      focusGoal = null;
+      if (shouldRestore && !REDUCED) controls.autoRotate = true;
+    }
+  } else if (!REDUCED && !userInteracting && !activeFocusId) {
     const offset = camera.position.clone().sub(controls.target);
     const len = offset.length();
     const goalLen = camGoal.dist;

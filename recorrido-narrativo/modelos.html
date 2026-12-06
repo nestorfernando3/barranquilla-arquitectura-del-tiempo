@@ -1,1 +1,69 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelos 3D · Arquitectura de Barranquilla</title><style>*{box-sizing:border-box}body{margin:0;background:#eae7df;color:#203440;font:15px system-ui}header{padding:28px 32px 18px}h1{margin:0 0 6px;font-size:30px}p{margin:0}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 28px 28px}article{border:1px solid #cbc9c0;background:#f5f3ed;border-radius:10px;overflow:hidden}a{color:inherit;text-decoration:none;display:block}h2{margin:0;padding:14px 16px 0;font-size:17px}.view{height:240px;width:100%}.caption{padding:0 16px 14px;color:#576973;font-size:13px}#canvas{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}footer{padding:0 32px 24px;color:#576973;font-size:13px}@media(max-width:750px){main{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 18px;gap:10px}.view{height:200px}h2{font-size:14px}}@media(max-width:440px){main{grid-template-columns:1fr}}</style><header><h1>Arquitectura de Barranquilla</h1><p>Trece modelos arquitectónicos en 3D con texturas PBR · Selecciona un edificio para explorarlo</p></header><main id="models"></main><footer>Reconstrucciones aproximadas basadas en las referencias del proyecto.</footer><canvas id="canvas" aria-hidden="true"></canvas><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script type="module" src="modelos.js"></script></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de modelos 3D · Barranquilla · Arquitectura del tiempo</title>
+<meta name="description" content="Catálogo de los trece modelos arquitectónicos en 3D del recorrido Barranquilla · Arquitectura del tiempo (1871–1961).">
+<meta name="theme-color" content="#0c1b29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23e8a849'/%3E%3C/svg%3E">
+<link rel="preload" href="./vendor/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./gallery.css?v=20261206c">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="page-catalog">
+
+<canvas id="canvas" class="catalog-canvas" aria-hidden="true"></canvas>
+
+<header class="catalog-header">
+  <div class="catalog-topbar">
+    <a class="nav-pill" href="./">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Volver al recorrido</span>
+    </a>
+    <a class="brand-sentidos" href="https://revistasentidos.com/proyectos" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/logo-grupo-sentidos.svg" alt="" width="20" height="20">
+      <span>Un proyecto de <strong>Grupo Sentidos</strong></span>
+    </a>
+  </div>
+  <div class="catalog-intro">
+    <h1 class="catalog-title">Catálogo de modelos 3D</h1>
+    <p class="catalog-subtitle">
+      Trece maquetas interpretativas de la memoria arquitectónica de Barranquilla, del ferrocarril de 1871 al modernismo de 1961. Cada pieza conserva la luz y la atmósfera caribeña de su parada.
+    </p>
+  </div>
+</header>
+
+<main class="catalog-grid" id="models" aria-label="Trece modelos arquitectónicos en 3D"></main>
+
+<footer class="catalog-footer">
+  <p class="catalog-footer-note">
+    Maquetas interpretativas construidas a partir de documentación patrimonial y fotografía pública. Selecciona cualquier edificio para inspeccionarlo en 3D o abrirlo en su parada narrativa.
+  </p>
+  <div class="catalog-footer-links">
+    <a class="nav-pill" href="./">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Volver al recorrido</span>
+    </a>
+    <a class="brand-sentidos" href="https://revistasentidos.com/proyectos" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/logo-grupo-sentidos.svg" alt="" width="20" height="20">
+      <span>Un proyecto de <strong>Grupo Sentidos</strong></span>
+    </a>
+  </div>
+</footer>
+
+<script type="module" src="./modelos.js?v=20261206c"></script>
+</body>
+</html>

@@ -1,129 +1,474 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edificio García — Modelo 3D</title><style>body{margin:0;background:#eae7df;color:#203440;font:16px system-ui}canvas{display:block}header{position:absolute;top:32px;left:38px;pointer-events:none}h1{font-size:30px;margin:0 0 8px}p{margin:0;font-size:14px}footer{position:absolute;bottom:24px;left:38px;font-size:13px}a{color:inherit}#status{position:absolute;right:24px;top:28px}</style><header><h1>Edificio García</h1><p>Barranquilla · Modelo arquitectónico 3D</p></header><div id="status">Cargando…</div><footer>Arrastra para girar · Rueda para acercar · Reconstrucción aproximada<br><a href="models/edificio-garcia.glb" download>Descargar modelo GLB</a> · <a href="modelos.html">Ver todos los modelos</a></footer><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edificio García — Modelo 3D · Barranquilla</title>
+<meta name="description" content="Inspector 3D interactivo de la arquitectura histórica de Barranquilla con atmósfera Caribe vivo.">
+<meta name="theme-color" content="#1d101b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23e8a849'/%3E%3C/svg%3E">
+<link rel="preload" href="./vendor/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./gallery.css?v=20261206c">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="page-inspector">
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#eae7df');
+<canvas id="inspector-stage" class="inspector-stage" aria-label="Visor interactivo del modelo 3D"></canvas>
+<div class="inspector-scrim" aria-hidden="true"></div>
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+<header class="inspector-top">
+  <nav class="inspector-top-nav" aria-label="Navegación del inspector">
+    <a class="nav-pill" href="./modelos.html">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Catálogo</span>
+    </a>
+    <a class="nav-pill" id="tour-link" href="./#parada=edificio-garcia">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M7 17 17 7M9.5 7H17v7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Abrir en el recorrido</span>
+    </a>
+  </nav>
+  <div class="inspector-top-brand">
+    <a class="brand-sentidos" href="https://revistasentidos.com/proyectos" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/logo-grupo-sentidos.svg" alt="" width="20" height="20">
+      <span>Un proyecto de <strong>Grupo Sentidos</strong></span>
+    </a>
+  </div>
+</header>
+
+<section class="inspector-hero" aria-labelledby="model-title">
+  <p class="inspector-meta">
+    <span id="model-year">c. 1939</span>
+    <span aria-hidden="true">·</span>
+    <span id="model-act">Acto III · Vértigo déco</span>
+  </p>
+  <h1 class="inspector-title" id="model-title">Edificio García</h1>
+  <p class="inspector-mood" id="model-mood">Vértigo tropical al atardecer: púrpura, coral y mandarina</p>
+  <div class="inspector-status" id="status" role="status" aria-live="polite">Cargando modelo…</div>
+</section>
+
+<footer class="inspector-footer">
+  <div class="inspector-actions">
+    <a class="action-btn action-btn--primary" id="download-link" href="models/edificio-garcia.glb" download>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Descargar modelo GLB</span>
+    </a>
+    <button class="action-btn" id="btn-reset" type="button" title="Restablecer vista (R)">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>Restablecer vista</span>
+    </button>
+  </div>
+  <p class="inspector-hint">Arrastra para girar · Rueda para acercar · Tecla R para centrar · Maqueta interpretativa</p>
+</footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { ERAS, createEnvironment, paletteFor, scrimFor } from "./environment.js";
+
+const ACTS = Object.freeze({
+  rio: "Acto I · El río y el riel",
+  estado: "Acto II · La puerta del Estado",
+  deco: "Acto III · Vértigo déco",
+  institucional: "Acto IV · La ciudad institucional",
+});
+
+const STOPS = Object.freeze({
+  "estacion-montoya": { name: "Estación Montoya", year: "1871", act: ACTS.rio },
+  "iglesia-san-nicolas": { name: "Iglesia de San Nicolás", year: "Finales del siglo XIX", act: ACTS.rio },
+  "antigua-aduana": { name: "Antigua Aduana", year: "1919 – 1921", act: ACTS.estado },
+  "banco-dugand": { name: "Edificio Banco Dugand", year: "1920 – 1922", act: ACTS.estado },
+  "hotel-el-prado": { name: "Hotel El Prado", year: "1930", act: ACTS.deco },
+  "estadio-romelio-martinez": { name: "Estadio Romelio Martínez", year: "1934", act: ACTS.deco },
+  "cine-rex": { name: "Teatro Rex", year: "1935", act: ACTS.deco },
+  "edificio-scadta": { name: "Edificio Scadta", year: "1935", act: ACTS.deco },
+  "intendencia-fluvial": { name: "Intendencia Fluvial", year: "1935", act: ACTS.deco },
+  "teatro-colon": { name: "Teatro Colón", year: "1937 – c. 1942", act: ACTS.deco },
+  "edificio-garcia": { name: "Edificio García", year: "c. 1939", act: ACTS.deco },
+  "bellas-artes": { name: "Palacio de Bellas Artes", year: "Mediados del siglo XX", act: ACTS.institucional },
+  "caja-agraria": { name: "Edificio de la Caja Agraria", year: "1961", act: ACTS.institucional },
+});
+
+const MODEL_VERSIONS = Object.freeze({
+  "antigua-aduana": "e8e2d487",
+  "banco-dugand": "0c13e569",
+  "bellas-artes": "43869936",
+  "caja-agraria": "9c404dc5",
+  "cine-rex": "2bb17018",
+  "edificio-garcia": "d5a1a18c",
+  "edificio-scadta": "7808151b",
+  "estacion-montoya": "f1ee285c",
+  "estadio-romelio-martinez": "c7663755",
+  "hotel-el-prado": "3cec38da",
+  "iglesia-san-nicolas": "f2830827",
+  "intendencia-fluvial": "6d2d0e3b",
+  "teatro-colon": "5b569ff3",
+});
+
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TARGET_SIZE = 3.2;
+
+const requested = new URLSearchParams(location.search).get("modelo");
+const slug = Object.hasOwn(STOPS, requested) ? requested : "edificio-garcia";
+const stop = STOPS[slug];
+const era = ERAS[slug];
+
+document.title = `${stop.name} — Modelo 3D · Barranquilla`;
+document.querySelector("#model-title").textContent = stop.name;
+document.querySelector("#model-year").textContent = stop.year;
+document.querySelector("#model-act").textContent = stop.act;
+document.querySelector("#model-mood").textContent = era ? era.mood : "";
+document.querySelector("#tour-link").href = `./#parada=${slug}`;
+
+const downloadLink = document.querySelector("footer a");
+downloadLink.href = `models/${slug}.glb`;
+downloadLink.setAttribute("download", `${slug}.glb`);
+
+const palette = paletteFor(slug);
+const scrim = scrimFor(slug);
+if (palette) {
+  document.documentElement.style.setProperty("--accent", palette.accent);
+  document.documentElement.style.setProperty("--terra", palette.terra);
+}
+if (scrim) {
+  document.documentElement.style.setProperty("--scrim-tint", scrim);
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", scrim);
+}
+
+const statusEl = document.querySelector("#status");
+const canvas = document.querySelector("#inspector-stage");
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (err) {
+  statusEl.textContent = "WebGL no disponible en este navegador";
+  statusEl.dataset.state = "error";
+  throw err;
+}
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.04;
-document.body.append(renderer.domElement);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x10151c);
+scene.fog = new THREE.Fog(0x10151c, 11, 26);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.45;
+scene.environmentIntensity = 0.5;
 pmrem.dispose();
 const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 300);
-camera.position.set(28, 20, 32);
+const camera = new THREE.PerspectiveCamera(
+  38,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+camera.position.set(5.4, 3.4, 7);
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 7, 0);
-controls.enableDamping = true;
-controls.minDistance = 14;
-controls.maxDistance = 85;
-controls.maxPolarAngle = Math.PI / 2 - 0.03;
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = !REDUCED;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 1.1, 0);
+controls.minDistance = 2.4;
+controls.maxDistance = 16;
+controls.maxPolarAngle = Math.PI * 0.52;
+controls.enablePan = false;
+controls.autoRotate = !REDUCED;
+controls.autoRotateSpeed = REDUCED ? 0 : 0.45;
 
-const hemi = new THREE.HemisphereLight('#e5eff8', '#9d9589', 1.3);
+let resumeTimer = null;
+controls.addEventListener("start", () => {
+  controls.autoRotate = false;
+  clearTimeout(resumeTimer);
+});
+controls.addEventListener("end", () => {
+  clearTimeout(resumeTimer);
+  if (REDUCED) return;
+  resumeTimer = setTimeout(() => {
+    controls.autoRotate = true;
+  }, 4000);
+});
+
+// Luces calibradas para environment.js
+const hemi = new THREE.HemisphereLight(0xcbe0f2, 0x352b24, 0.72);
 scene.add(hemi);
 
-const sun = new THREE.DirectionalLight('#fff2dc', 2.7);
-sun.position.set(22, 32, 24);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { near: 5, far: 100, left: -18, right: 18, top: 20, bottom: -16 });
-sun.shadow.bias = -0.00025;
-sun.shadow.normalBias = 0.035;
-sun.shadow.radius = 2.6;
-scene.add(sun);
+const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.85);
+keyLight.position.set(5.5, 8.2, 4.8);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+Object.assign(keyLight.shadow.camera, {
+  near: 1.0,
+  far: 26,
+  left: -3.8,
+  right: 3.8,
+  top: 4.2,
+  bottom: -2.8,
+});
+keyLight.shadow.bias = -0.00025;
+keyLight.shadow.normalBias = 0.018;
+keyLight.shadow.radius = 2.6;
+scene.add(keyLight);
 
-const rim = new THREE.DirectionalLight('#ffd09e', 0.9);
-rim.position.set(-24, 16, -20);
-scene.add(rim);
+const rimLight = new THREE.DirectionalLight(0xffb574, 1.35);
+rimLight.position.set(-6.5, 4.5, -5.5);
+scene.add(rimLight);
 
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(240, 240),
-  new THREE.MeshStandardMaterial({ color: '#e6e2d8', roughness: 0.96, metalness: 0 })
-);
+const fillLight = new THREE.DirectionalLight(0x88acd4, 0.58);
+fillLight.position.set(-4.5, 3.0, 5.5);
+scene.add(fillLight);
+
+// Pedestal de piedra coralina/terrazo caribeño + anillos
+const floorTexCanvas = document.createElement("canvas");
+floorTexCanvas.width = 512;
+floorTexCanvas.height = 512;
+const fctx = floorTexCanvas.getContext("2d");
+if (fctx) {
+  const grad = fctx.createRadialGradient(256, 256, 12, 256, 256, 256);
+  grad.addColorStop(0.0, "#dcd5c8");
+  grad.addColorStop(0.32, "#cfc7b8");
+  grad.addColorStop(0.68, "#b7afa0");
+  grad.addColorStop(1.0, "#8f8a80");
+  fctx.fillStyle = grad;
+  fctx.fillRect(0, 0, 512, 512);
+}
+const floorTex = new THREE.CanvasTexture(floorTexCanvas);
+floorTex.colorSpace = THREE.SRGBColorSpace;
+const groundMat = new THREE.MeshStandardMaterial({
+  map: floorTex,
+  roughness: 0.88,
+  metalness: 0.04,
+});
+const ground = new THREE.Mesh(new THREE.CircleGeometry(4.6, 72), groundMat);
 ground.rotation.x = -Math.PI / 2;
-ground.position.y = -0.04;
 ground.receiveShadow = true;
 scene.add(ground);
 
-const names = {
-  'estacion-montoya': 'Estación Montoya',
-  'antigua-aduana': 'Antigua Aduana',
-  'banco-dugand': 'Banco Dugand',
-  'intendencia-fluvial': 'Intendencia Fluvial',
-  'edificio-scadta': 'Edificio SCADTA',
-  'cine-rex': 'Teatro Rex',
-  'teatro-colon': 'Teatro Colón',
-  'hotel-el-prado': 'Hotel El Prado',
-  'bellas-artes': 'Palacio de Bellas Artes',
-  'iglesia-san-nicolas': 'Iglesia de San Nicolás',
-  'estadio-romelio-martinez': 'Estadio Romelio Martínez',
-  'caja-agraria': 'Caja Agraria',
-  'edificio-garcia': 'Edificio García',
-};
-const requested = new URLSearchParams(location.search).get('modelo');
-const slug = Object.hasOwn(names, requested) ? requested : 'edificio-garcia';
-document.querySelector('h1').textContent = names[slug];
-document.title = names[slug] + ' — Modelo 3D';
-document.querySelector('footer a').href = 'models/' + slug + '.glb';
-
-new GLTFLoader().load(
-  'models/' + slug + '.glb?v=20261204-pbr',
-  (g) => {
-    const bounds = new THREE.Box3();
-    g.scene.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-        const mats = Array.isArray(o.material) ? o.material : [o.material];
-        for (const m of mats) {
-          if (!m) continue;
-          for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) {
-            if (m[k]) m[k].anisotropy = maxAniso;
-          }
-        }
-        if (o.userData.role === 'building') bounds.expandByObject(o);
-      }
-    });
-    const size = bounds.getSize(new THREE.Vector3());
-    const center = bounds.getCenter(new THREE.Vector3());
-    const scale = 20 / Math.max(size.x, size.y, size.z);
-    g.scene.scale.setScalar(scale);
-    g.scene.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
-    const midY = size.y * scale * 0.46;
-    controls.target.set(0, midY, 0);
-    camera.position.set(24, Math.max(14, midY + 10), 28);
-    scene.add(g.scene);
-    document.querySelector('#status').textContent = '';
-    window.modelLoaded = true;
+new THREE.TextureLoader().load(
+  "./assets/pedestal-stone.png?v=20261206b",
+  (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    tex.needsUpdate = true;
+    groundMat.map = tex;
+    groundMat.needsUpdate = true;
+    floorTex.dispose();
   },
   undefined,
-  () => {
-    document.querySelector('#status').textContent = 'No se pudo cargar el modelo';
-  }
+  () => {}
 );
 
-function resize() {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(2.76, 2.8, 128),
+  new THREE.MeshBasicMaterial({ color: 0x4b5868, transparent: true, opacity: 0.85 })
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.005;
+scene.add(ring);
+
+const ringAccent = new THREE.Mesh(
+  new THREE.RingGeometry(2.84, 2.86, 128),
+  new THREE.MeshBasicMaterial({ color: 0x8a6d43, transparent: true, opacity: 0.48 })
+);
+ringAccent.rotation.x = -Math.PI / 2;
+ringAccent.position.y = 0.005;
+scene.add(ringAccent);
+
+const ring2 = new THREE.Mesh(
+  new THREE.RingGeometry(3.82, 3.85, 128),
+  new THREE.MeshBasicMaterial({ color: 0x273240, transparent: true, opacity: 0.72 })
+);
+ring2.rotation.x = -Math.PI / 2;
+ring2.position.y = 0.005;
+scene.add(ring2);
+
+const rings = [ring, ringAccent, ring2];
+
+const env = createEnvironment({
+  THREE,
+  scene,
+  renderer,
+  camera,
+  lights: { hemi, key: keyLight, rim: rimLight, fill: fillLight },
+  ground,
+  rings,
+  reduced: REDUCED,
+});
+env.setStop(slug, { instant: true });
+
+const defaultCam = { dist: 6.8, targetY: 1.05 };
+let lastScaledHeight = 1.6;
+
+function computeDefaultDistance(scaledHeight) {
+  defaultCam.targetY = Math.max(0.65, scaledHeight * 0.44);
+  let dist = TARGET_SIZE * 1.95 + scaledHeight * 0.25;
+  if (camera.aspect < 1) {
+    const halfVFov = THREE.MathUtils.degToRad(camera.fov / 2);
+    const halfHFov = Math.atan(Math.tan(halfVFov) * camera.aspect);
+    dist = Math.max(dist, (TARGET_SIZE * 0.76) / Math.tan(halfHFov));
+  }
+  defaultCam.dist = Math.max(4.6, Math.min(13.5, dist));
+  scene.fog.near = defaultCam.dist + 4;
+  scene.fog.far = defaultCam.dist + 19;
 }
-addEventListener('resize', resize);
-renderer.setAnimationLoop(() => {
+
+function resetView() {
+  clearTimeout(resumeTimer);
+  controls.autoRotate = false;
+  controls.enableDamping = false;
   controls.update();
+
+  const offset = new THREE.Vector3(5.4, 3.3, 6.8)
+    .normalize()
+    .multiplyScalar(defaultCam.dist);
+  controls.target.set(0, defaultCam.targetY, 0);
+  camera.position.copy(controls.target).add(offset);
+  controls.update();
+
+  controls.enableDamping = !REDUCED;
+  controls.autoRotate = !REDUCED;
+}
+
+document.querySelector("#btn-reset").addEventListener("click", resetView);
+canvas.addEventListener("dblclick", resetView);
+window.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "r" || e.key === "R") {
+    resetView();
+  }
+});
+
+function getBuildingBounds(obj) {
+  const box = new THREE.Box3();
+  obj.updateMatrixWorld(true);
+  obj.traverse((node) => {
+    if (node.isMesh && node.userData.role !== "context") {
+      box.union(new THREE.Box3().setFromObject(node));
+    }
+  });
+  return box.isEmpty() ? new THREE.Box3().setFromObject(obj) : box;
+}
+
+async function loadModel() {
+  let meshopt = null;
+  try {
+    const mod = await import("three/addons/libs/meshopt_decoder.module.js");
+    await mod.MeshoptDecoder.ready;
+    meshopt = mod.MeshoptDecoder;
+  } catch {
+    // Usar GLB canónico sin decodificador meshopt
+  }
+
+  const v = MODEL_VERSIONS[slug];
+  const qs = v ? `?v=${v}` : "";
+  const urls = meshopt
+    ? [`./models/web/${slug}.glb${qs}`, `./models/${slug}.glb${qs}`]
+    : [`./models/${slug}.glb${qs}`];
+
+  let gltf = null;
+  for (const url of urls) {
+    try {
+      const loader = new GLTFLoader();
+      if (meshopt) loader.setMeshoptDecoder(meshopt);
+      gltf = await loader.loadAsync(url);
+      break;
+    } catch {
+      // Probar respaldo canónico
+    }
+  }
+
+  if (!gltf) {
+    statusEl.textContent = "No se pudo cargar el modelo";
+    statusEl.dataset.state = "error";
+    return;
+  }
+
+  const obj = gltf.scene;
+  obj.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (!m) continue;
+        for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap"]) {
+          if (m[k]) {
+            m[k].anisotropy = maxAniso;
+            m[k].needsUpdate = true;
+          }
+        }
+      }
+    }
+  });
+
+  const bounds = getBuildingBounds(obj);
+  const size = bounds.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const scale = TARGET_SIZE / maxDim;
+  obj.scale.setScalar(scale);
+
+  const scaledBounds = getBuildingBounds(obj);
+  const center = scaledBounds.getCenter(new THREE.Vector3());
+  obj.position.x -= center.x;
+  obj.position.z -= center.z;
+  obj.position.y -= scaledBounds.min.y;
+
+  const scaledHeight = scaledBounds.getSize(new THREE.Vector3()).y;
+  lastScaledHeight = scaledHeight;
+  scene.add(obj);
+
+  computeDefaultDistance(scaledHeight);
+  resetView();
+
+  statusEl.textContent = "";
+  window.modelLoaded = true;
+}
+
+loadModel();
+
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  computeDefaultDistance(lastScaledHeight);
+}
+window.addEventListener("resize", onResize);
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  if (document.hidden) return;
+  const dt = Math.min(clock.getDelta(), 0.1);
+  controls.update();
+  env.update(dt, clock.elapsedTime);
   renderer.render(scene, camera);
 });
-</script></html>
+</script>
+</body>
+</html>

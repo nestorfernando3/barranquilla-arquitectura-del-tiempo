@@ -343,3 +343,62 @@ test("about modal close button avoids static autofocus inside closed dialog", ()
   const openFn = functionSource("openAbout");
   assert.match(openFn, /dlg\.showModal\(\);[\s\S]*\$\("btn-about-close"\)\.focus\(\);/);
 });
+
+/* ---------- Enfoques 3D, mapa esquemático, marca y páginas secundarias ---------- */
+
+test("highlights.js covers all 13 stops with geo coordinates and 2 camera focuses each", async () => {
+  const { STOPS_GEO, FOCUSES } = await import("../highlights.js");
+  assert.deepEqual(Object.keys(STOPS_GEO), stopSlugs);
+  assert.deepEqual(Object.keys(FOCUSES), stopSlugs);
+  for (const slug of stopSlugs) {
+    const g = STOPS_GEO[slug];
+    assert.equal(typeof g.lat, "number", `${slug}.lat`);
+    assert.equal(typeof g.lon, "number", `${slug}.lon`);
+    assert.equal(typeof g.x, "number", `${slug}.x`);
+    assert.equal(typeof g.y, "number", `${slug}.y`);
+    assert.ok(g.zone && typeof g.zone === "string", `${slug}.zone`);
+
+    const list = FOCUSES[slug];
+    assert.equal(list.length, 2, `${slug} must define 2 architectural focuses`);
+    for (const f of list) {
+      assert.ok(f.id && f.label && f.note, `${slug} focus metadata`);
+      assert.equal(f.pos.length, 3, `${slug}.${f.id}.pos`);
+      assert.equal(f.target.length, 3, `${slug}.${f.id}.target`);
+      assert.ok(f.pos.every((n) => typeof n === "number" && Number.isFinite(n)), `${slug}.${f.id}.pos finite`);
+      assert.ok(f.target.every((n) => typeof n === "number" && Number.isFinite(n)), `${slug}.${f.id}.target finite`);
+      assert.ok(f.pos[1] >= 0.45, `${slug}.${f.id}.pos[1] above pedestal`);
+    }
+  }
+});
+
+test("index.html declares architectural focuses, Barranquilla mini-map, gesture hint, and Grupo Sentidos attribution", () => {
+  assert.match(html, /id="focus-wrap"/);
+  assert.match(html, /id="stop-focuses"/);
+  assert.match(html, /id="focus-note"/);
+  assert.match(html, /id="btn-map"[^>]*aria-controls="city-map"/);
+  assert.match(html, /id="city-map"/);
+  assert.match(html, /id="city-map-svg"/);
+  assert.match(html, /id="model-gesture-hint"/);
+  assert.match(html, /href="https:\/\/revistasentidos\.com\/proyectos"/);
+  assert.match(html, /src="\.\/assets\/logo-grupo-sentidos\.svg"/);
+});
+
+test("Grupo Sentidos emblem SVG is shipped, lightweight, and pure vector", () => {
+  const svgUrl = new URL("../assets/logo-grupo-sentidos.svg", import.meta.url);
+  assert.ok(existsSync(svgUrl), "assets/logo-grupo-sentidos.svg must exist");
+  const svgBytes = readFileSync(svgUrl);
+  assert.ok(svgBytes.byteLength < 3072, `logo-grupo-sentidos.svg must be < 3072 bytes (got ${svgBytes.byteLength})`);
+  const svgText = svgBytes.toString("utf8");
+  assert.doesNotMatch(svgText, /data:image/i);
+  assert.doesNotMatch(svgText, /<text\b/i);
+});
+
+test("secondary pages use gallery.css, Grupo Sentidos emblem, and load no third-party assets", () => {
+  for (const page of ["modelos.html", "edificio-garcia.html"]) {
+    const source = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /<(script|link)\b[^>]*(src|href)="https?:\/\//, page);
+    assert.doesNotMatch(source, /url\(["']?https?:/, page);
+    assert.match(source, /href="\.\/gallery\.css\b/, `${page} must reference gallery.css`);
+    assert.match(source, /logo-grupo-sentidos\.svg/, `${page} must reference logo-grupo-sentidos.svg`);
+  }
+});
