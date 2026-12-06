@@ -1,6 +1,7 @@
 /* ============================================================
-   Enfoques arquitectónicos 3D y geografía esquemática de paradas
-   Coordenadas aproximadas (WGS84) proyectadas en viewBox 280×180
+   Enfoques arquitectónicos 3D y geografía real de paradas
+   Coordenadas aproximadas (WGS84) proyectadas en Web Mercator
+   (EPSG:3857) sobre viewBox 560×360 (recorrido-narrativo/assets/barranquilla-map.webp)
    y puntos de cámara en espacio normalizado Three.js (TARGET_SIZE = 3.2).
    ============================================================ */
 
@@ -9,92 +10,92 @@ export const STOPS_GEO = Object.freeze({
     lat: 10.9875,
     lon: -74.8010,
     zone: "Zona Portuaria",
-    x: 108,
-    y: 148,
+    x: 151.4,
+    y: 291.7,
   },
   "iglesia-san-nicolas": {
     lat: 10.9918,
     lon: -74.7935,
     zone: "San Nicolás",
-    x: 182,
-    y: 130,
+    x: 252.9,
+    y: 232.4,
   },
   "antigua-aduana": {
     lat: 10.9921,
     lon: -74.7969,
     zone: "Zona Portuaria",
-    x: 144,
-    y: 124,
+    x: 206.9,
+    y: 228.3,
   },
   "banco-dugand": {
     lat: 10.9952,
     lon: -74.7925,
     zone: "Centro Histórico",
-    x: 172,
-    y: 108,
+    x: 266.5,
+    y: 185.5,
   },
   "hotel-el-prado": {
     lat: 11.0050,
     lon: -74.8080,
     zone: "El Prado",
-    x: 44,
-    y: 34,
+    x: 56.6,
+    y: 50.4,
   },
   "estadio-romelio-martinez": {
     lat: 11.0010,
     lon: -74.7995,
     zone: "El Prado",
-    x: 104,
-    y: 56,
+    x: 171.7,
+    y: 105.5,
   },
   "cine-rex": {
     lat: 10.9968,
     lon: -74.7920,
     zone: "Paseo Bolívar",
-    x: 164,
-    y: 88,
+    x: 272.0,
+    y: 164.9,
   },
   "edificio-scadta": {
     lat: 10.9960,
     lon: -74.7895,
     zone: "Centro Histórico",
-    x: 212,
-    y: 84,
+    x: 307.4,
+    y: 174.5,
   },
   "intendencia-fluvial": {
     lat: 10.9945,
     lon: -74.7985,
     zone: "Zona Portuaria",
-    x: 124,
-    y: 104,
+    x: 185.2,
+    y: 195.2,
   },
   "teatro-colon": {
     lat: 10.9962,
     lon: -74.7908,
     zone: "Paseo Bolívar",
-    x: 194,
-    y: 96,
+    x: 289.2,
+    y: 171.7,
   },
   "edificio-garcia": {
     lat: 10.9976,
     lon: -74.7913,
     zone: "Paseo Bolívar",
-    x: 184,
-    y: 78,
+    x: 283.9,
+    y: 151.0,
   },
   "bellas-artes": {
     lat: 11.0000,
     lon: -74.7940,
     zone: "El Prado",
-    x: 148,
-    y: 60,
+    x: 244.7,
+    y: 120.0,
   },
   "caja-agraria": {
     lat: 11.0005,
     lon: -74.7930,
     zone: "Paseo Bolívar",
-    x: 176,
-    y: 54,
+    x: 261.1,
+    y: 111.7,
   },
 });
 

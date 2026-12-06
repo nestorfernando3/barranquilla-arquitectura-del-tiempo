@@ -1,0 +1,243 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #pr-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--color-ground, #0c1b29);
+      z-index: 1;
+    }
+
+    #pr-grid-line-v1 {
+      position: absolute;
+      left: 126px;
+      top: 0;
+      width: 1px;
+      height: 1920px;
+      background: rgba(255, 249, 238, 0.08);
+      z-index: 2;
+    }
+    #pr-grid-line-v2 {
+      position: absolute;
+      right: 160px;
+      top: 0;
+      width: 1px;
+      height: 1920px;
+      background: rgba(255, 249, 238, 0.08);
+      z-index: 2;
+    }
+    #pr-grid-line-h1 {
+      position: absolute;
+      left: 0;
+      top: 1320px;
+      width: 1080px;
+      height: 1px;
+      background: rgba(255, 249, 238, 0.08);
+      z-index: 2;
+    }
+
+    #pr-header {
+      position: absolute;
+      left: 126px;
+      right: 160px;
+      top: 312px;
+      z-index: 4;
+    }
+
+    #pr-title {
+      font-family: "Piazzolla", serif;
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #fff9ee);
+    }
+
+    #pr-title-accent {
+      color: var(--color-accent, #f0be58);
+    }
+
+    #pr-sub {
+      margin-top: 12px;
+      font-family: "Jost", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: 0.005em;
+      color: #e3d8c3;
+    }
+
+    /* Upright 9:16 mobile frame strictly inside y=488..1292px */
+    #pr-phone-shell {
+      position: absolute;
+      left: 314px;
+      top: 488px;
+      width: 452px;
+      height: 804px;
+      border-radius: 32px;
+      border: 3px solid rgba(240, 190, 88, 0.55);
+      background: #08131d;
+      overflow: hidden;
+      z-index: 5;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    #pr-ui-focus {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #pr-ui-map {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    /* Animated tap indicator hitting top-left BARRANQUILLA map trigger */
+    #pr-tap-cursor {
+      position: absolute;
+      left: 38px;
+      top: 4px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid var(--color-accent, #f0be58);
+      background: rgba(240, 190, 88, 0.26);
+      z-index: 6;
+      opacity: 0;
+    }
+
+    #pr-tap-ripple {
+      position: absolute;
+      left: 38px;
+      top: 4px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid var(--color-accent, #f0be58);
+      z-index: 5;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-prueba" data-width="1080" data-height="1920">
+    <div id="pr-bg" data-layout-ignore="true"></div>
+    <div id="pr-grid-line-v1" data-layout-ignore="true"></div>
+    <div id="pr-grid-line-v2" data-layout-ignore="true"></div>
+    <div id="pr-grid-line-h1" data-layout-ignore="true"></div>
+
+    <div id="pr-header">
+      <h2 id="pr-title">13 edificios en <span id="pr-title-accent">3D</span></h2>
+      <div id="pr-sub">90 años · Mapa de Barranquilla · Música de época</div>
+    </div>
+
+    <div id="pr-phone-shell">
+      <img
+        id="pr-ui-focus"
+        src="assets/footage/ui-tour-focus.png"
+        alt="Recorrido interactivo 3D Hotel El Prado"
+      />
+      <img
+        id="pr-ui-map"
+        src="assets/footage/ui-tour-map.png"
+        alt="Mapa interactivo de Barranquilla y El Prado"
+      />
+      <div id="pr-tap-ripple" data-layout-ignore="true"></div>
+      <div id="pr-tap-cursor" data-layout-ignore="true"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Clean header entrance then 100% still for readability
+    tl.fromTo(
+      "#pr-header",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" },
+      0.0
+    );
+
+    // Phone shell settles crisply into frame
+    tl.fromTo(
+      "#pr-phone-shell",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" },
+      0.04
+    );
+
+    // Tap ring glides to top-left BARRANQUILLA map trigger and taps at t = 1.10s (synced with click SFX at 12.63s)
+    tl.fromTo(
+      "#pr-tap-cursor",
+      { opacity: 0, x: 168, y: 196, scale: 1.15 },
+      { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.inOut" },
+      0.55
+    );
+    tl.fromTo(
+      "#pr-tap-cursor",
+      { scale: 1, opacity: 1 },
+      { scale: 0.72, opacity: 1, duration: 0.1, ease: "power2.in", immediateRender: false },
+      1.08
+    );
+    tl.fromTo(
+      "#pr-tap-cursor",
+      { scale: 0.72, opacity: 1 },
+      { scale: 1.15, opacity: 0, duration: 0.24, ease: "power3.out", immediateRender: false },
+      1.18
+    );
+    tl.fromTo(
+      "#pr-tap-ripple",
+      { scale: 0.65, opacity: 0.95 },
+      { scale: 2.1, opacity: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
+      1.12
+    );
+
+    // Interactive Barranquilla mini-map bottom sheet snaps cleanly up at t = 1.90s (synced with pop SFX at 13.43s)
+    tl.fromTo(
+      "#pr-ui-map",
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.28, ease: "power4.out" },
+      1.9
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-prueba"] = tl;
+    tl.seek(0);
+  </script>
+</template>

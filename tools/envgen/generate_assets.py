@@ -1,14 +1,20 @@
 #!/usr/bin/python3
-"""Generate the three narrative environment maps, in shader channel order."""
+"""Build the three Barranquilla environment textures in shader channel order."""
+from math import cos, pi, sin
 from pathlib import Path
-from math import sin, cos, pi
 import random
+import shutil
+import subprocess
+import tempfile
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / 'recorrido-narrativo/assets'
-TAU = 2 * pi
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+PLAYWRIGHT = '/Users/nestor/.gemini/antigravity/brain/00ee6837-0c77-4036-a94d-ce2fdaad5e4d/scratch/pw/node_modules/playwright-core'
+W = 4096
+TAU = 2*pi
 
 
 def smooth(t):
@@ -17,231 +23,220 @@ def smooth(t):
 
 
 def noise(x, y, nx, ny, seed):
-    """Bicubic-smoothed lattice values with an exactly periodic x lattice."""
-    grid = np.random.default_rng(seed).uniform(-1, 1, (ny+1, nx))
-    u, v = x*nx, np.clip(y*ny, 0, ny-1e-7)
-    i, j = np.floor(u).astype(int), v.astype(int)
-    a, b = smooth(u-i), smooth(v-j)
-    left = grid[j, i % nx]*(1-b) + grid[j+1, i % nx]*b
-    right = grid[j, (i+1) % nx]*(1-b) + grid[j+1, (i+1) % nx]*b
+    grid = np.random.default_rng(seed).uniform(-1, 1, (ny, nx)).astype('f')
+    u, v = x*nx, y*ny
+    i, j = np.floor(u).astype('i'), np.floor(v).astype('i')
+
+    def quintic(t):
+        return t**3*(10+t*(6*t-15))
+
+    a, b = quintic(u-i.astype(u.dtype)), quintic(v-j.astype(v.dtype))
+    left = grid[j%ny, i%nx]*(1-b) + grid[(j+1)%ny, i%nx]*b
+    right = grid[j%ny, (i+1)%nx]*(1-b) + grid[(j+1)%ny, (i+1)%nx]*b
     return left*(1-a) + right*a
 
 
+def fbm(x, y, nx, ny, seed, octaves=5):
+    return sum(.52**k*noise(x,y,nx*2**k,ny*2**k,seed+k)
+               for k in range(octaves))
+
+
 def clouds():
-    y, x = np.ogrid[:512, :2048]
-    x, y = x/2048, y/511
-    warp = noise(x,y,12,5,13)
-    u = x + .009*warp
-    v = y + .044*noise(x,y,19,7,28)
-    grain = sum(2**(-i-1)*noise(u,v,18*2**i,6*2**i,51+i) for i in range(6))
-    u = u + .009*grain
-    v = v + .051*grain
-    rng = random.Random(804)
-    density = np.zeros((512,2048))
-    tone = np.zeros_like(density)
-    for count,level,scale in [(9,.65,.62),(7,.84,1)]:
-        for bank in range(count):
-            center = (bank+rng.uniform(-.3,.3))/count
-            base = level+rng.uniform(-.045,.045)
-            for j in range(10):
-                cx = center+rng.uniform(-.05,.05)*scale
-                width = rng.uniform(.013,.038)*scale
-                height = width*rng.uniform(1.8,3.2)
-                cy = base+rng.uniform(-.055,.035)*scale
-                if j == 0:
-                    cx, cy = center, base+.023*scale
-                    width, height = .073*scale, .065*scale
-                dx = ((u-cx+.5)%1-.5)/width
-                dy = (v-cy)/height
-                dome = 1-dx**2-np.where(dy<0,dy**2,2*dy**2)
-                puff = smooth((dome+.22)/.94)
-                light = smooth(.64-.68*dy-.20*dx+.20*grain)
-                tone = tone*(1-puff)+light*puff
-                density += (1-density)*puff
-    sweep = y+.052*np.sin(TAU*(2*x+.55*y))+.068*warp+.036*grain
-    veil = smooth(.35+.8*noise(u,sweep,7,51,29))*np.exp(-((y-.27)/.13)**2)
-    veil *= .30*smooth(.55+noise(x,y,7,4,91))
-    alpha = (density+(1-density)*veil)*smooth(y*511/40)*smooth((1-y)*511/41)
-    grad = sum((density-np.roll(density,dy,axis=0))/3 for dy in (4,14,28))
-    light = np.clip(.83*tone+.17+.22*grad+.08*grain,0,1)
-    light = density*light+(1-density)*.94
-    palette = [(143,157,183),(219,216,209),(255,247,228)]
-    rgb = [np.interp(light,[0,.55,1],channel) for channel in zip(*palette)]
-    pixels = np.stack([*(np.rint(c/2)*2 for c in rgb),np.rint(alpha*85)*3],-1)
-    pixels[pixels[:,:,3]==0] = 0
-    return Image.fromarray(np.clip(pixels,0,255).astype('uint8'))
+    pixels = np.zeros((1024, W, 4), dtype='uint8')
+    x = np.arange(W, dtype='f')[None, :] / W
+
+    def plume(u, center, radius):
+        return np.exp(-(np.sin(pi*(u-center))/(pi*radius))**2)
+
+    for start in range(64, 960, 64):
+        # Include upstream samples for the two directional shadow lengths.
+        y = np.arange(start-24, start+64, dtype='f')[:, None] / 1024
+        macro = fbm(x, y, 7, 3, 151, 3)
+        u = x + .011*macro + .032*(y-.73)
+        v = y + .019*noise(x, y, 17, 6, 93)
+        deck = (1.05*plume(u, .29, .078) + .57*plume(u, .38, .052)
+                + .81*plume(u, .635, .044) + .71*plume(u, .91, .055)
+                + .39*plume(u, .73, .021))
+        puff = fbm(u, v, 35, 9, 57, 5)
+        base = .761 + .007*macro
+        # Signed distance in height units. The weaker shoulders condense
+        # only near the base, then break up into isolated scraps.
+        depth = (.285*deck - .048 + .076*puff + .019*macro
+                 - np.maximum(base-y, 0) - 5*np.maximum(y-base, 0))
+        bank = smooth(depth/.044)
+        near = np.roll(depth[16:-8], 12, axis=1)
+        far = np.roll(depth[:-24], 30, axis=1)
+        yy = y[24:]
+        height = smooth((base[24:]-yy)/.19)
+        light = smooth(.51 + .23*height + .16*puff[24:]
+                       + 5*(depth[24:]-near) + 2*(depth[24:]-far))
+        front = bank[24:]*(.88+.09*height)
+
+        haze = fbm(x+.008*macro[24:], yy, 19, 16, 84, 4)
+        distant = .36*smooth((.73*deck[24:]+.42*haze+.16
+                               - abs(yy-.768)/.078)/.74)
+        drift = .024*noise(x, yy, 7, 3, 220)
+        silk = fbm(x+.12*yy, yy+drift, 12, 20, 206, 4)
+        cirrus = (.32*(plume(x,.13,.075)+plume(x,.54,.09)+plume(x,.84,.058))
+                  * smooth((silk+.24)/1.28)
+                  * np.exp(-((yy-.28-drift)/.069)**2))
+        back = distant*(1-front)
+        high = cirrus*(1-front-back)
+        alpha = front+back+high
+        light = (front*light + .74*back + .96*high)/np.maximum(alpha, 1e-8)
+        rows = pixels[start:start+64]
+        for c, (shade, sun) in enumerate(zip((160,174,194), (255,251,242))):
+            rows[:,:,c] = np.rint(shade+(sun-shade)*light)
+        rows[:,:,3] = np.rint(255*alpha*smooth((1024*yy-80)/64)*smooth((920-1024*yy)/80))
+    pixels[pixels[:,:,3] == 0] = 0
+    pixels[:,-1] = pixels[:,0]
+    return Image.fromarray(pixels)
+
+
+def coast(level, terms):
+    def height(x):
+        return level+sum(a*sin(TAU*k*x/W+p) for a,k,p in terms)
+    points = ' '.join(f'{x},{height(x):.3f}' for x in range(0,W+1,4))
+    return f'<polygon points="{points} 4096,512 0,512"/>'
+
+
+def wrapped(x, geometry):
+    return ''.join(f'<g transform="translate({x+d} 0)">{geometry}</g>'
+                   for d in (-W,0,W))
+
+
+def palm(base, crown, lean, rng):
+    scale = (base-crown)/219
+    coconut = abs(lean)>17
+    path = [f'<path d="M-4.5 {base} C-2 {base-42} {lean-6} {crown+65} {lean-1.5} {crown+8} '
+            f'l.4 -10h2l.6 10 C{lean-2} {crown+67} 4 {base-32} 4.5 {base}Z"/>']
+    for j in range(14):
+        side = (-1)**j
+        if j<4:
+            reach = side*rng.uniform(8,18)*(1+j*.22)
+            lift = rng.uniform(49,65)
+            end = -lift+rng.uniform(1,10)
+            control = side*rng.uniform(3,10)
+        elif j<10:
+            reach = side*rng.uniform(44,79)*(1.12 if coconut else 1)
+            lift = rng.uniform(32,65)
+            end = rng.uniform(-18,14)
+            control = reach*.54
+        else:
+            reach = side*rng.uniform(25,54)
+            lift = rng.uniform(5,22)
+            end = rng.uniform(22,47)
+            control = reach*.83
+        cx,cy,ex,ey = (n*scale for n in (control,-lift,reach,end))
+        path.append(f'<path d="M{lean-1} {crown}q{cx} {cy-1} {ex+1} {ey} '
+                    f'Q{lean+cx} {crown+cy+1} {lean+1} {crown}Z"/>')
+        for k in range(28):
+            t = (k+rng.uniform(.3,.9))/29
+            x = lean+2*t*(1-t)*cx+t*t*ex
+            y = crown+2*t*(1-t)*cy+t*t*ey
+            tx,ty = (1-2*t)*cx+t*ex,(1-2*t)*cy+t*ey
+            norm = (tx*tx+ty*ty)**.5
+            tx,ty = tx/norm,ty/norm
+            spread = (-1)**k*(1 if j<4 else .53)
+            length = scale*(2+14*sin(pi*t)**.85)*rng.uniform(.82,1.16)
+            dx = length*(.41*tx-spread*ty)
+            dy = length*(.35*ty+spread*tx+(.40 if j<4 else .97))
+            ax,ay = x+dx*.63,y+dy*.28-length*.16
+            n = max(1,(dx*dx+dy*dy)**.5)
+            wx,wy = 1.25*dy/n,-1.25*dx/n
+            path.append(f'<path d="M{x:.2f} {y:.2f} Q{ax+wx:.2f} {ay+wy:.2f} '
+                        f'{x+dx:.2f} {y+dy:.2f} Q{ax-wx:.2f} {ay-wy:.2f} {x:.2f} {y:.2f}Z"/>')
+    return ''.join(path)
+
+
+def skyline_svg():
+    far = coast(384,[(3,2,pi/2),(2.5,5,-pi/2),(1.5,9,pi/2)])
+    mid = coast(424,[(2,3,pi/2),(1.3,7,-pi/2),(.7,12,pi/2)])
+    roofs = [
+        (460,'M0 430v-27h6v-4h38v4h10v-7l18-8 18 8v5h8v-39h2l3-18v-5h-2v-1h2v-3h1v3h2v1h-2v5l4 18h2v23l14-16 14 16v-23h2l4-18v-5h-2v-1h2v-3h1v3h2v1h-2v5l3 18h2v68Z'),
+        (1175,'M0 431v-26l17-9h16v-4l8-4h36l9 4v4h24l16 9 17-9h18v-5l9-4h42l9 4v5h19l17 9v26Z'),
+        (1970,'M0 430v-30l12-9h27l12 9h9l12-10h21l13 10h9v-25h8v-12h7v-10h7v-9h3v-13h2v13h4v9h7v10h7v12h9v23h23v32Z'),
+        (2760,'M0 427v-8h9v-19H4v-4l19-8h41l13-7 14 7h42l19 8v4h-5v27Z '
+         + ' '.join(f'M{x} 400v19h11v-19Z' for x in range(16,139,17))),
+        (3360,'M0 430v-28h39v-4h24v-70h3v-5h20v5h4v69h28v6h30v27Z')]
+    for x, outline in roofs:
+        mid += wrapped(x,f'<path d="{outline}"/>')
+    rng = random.Random(361)
+    palms = []
+    for x, stems in [(250,[(-26,279),(20,247)]),(960,[(0,263),(44,251),(78,303)]),
+                     (1740,[(0,244),(53,294)]),(2520,[(0,298),(43,253),(82,270)]),
+                     (3820,[(0,252),(55,285)])]:
+        for dx, crown in stems:
+            palms.append(wrapped(x+dx,palm(rng.randrange(459,483),crown,rng.uniform(-30,33),rng)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="512" viewBox="0 0 4096 512">'
+            f'<g fill="#d7dade" opacity=".40">{far}</g><g fill="#91969e" opacity=".66">{mid}</g>'
+            f'<g fill="#5a6068" opacity=".82">{"".join(palms)}</g></svg>')
 
 
 def horizon():
-    rng = random.Random(71)
-    im = Image.new('RGBA',(4096,512))
-    d = ImageDraw.Draw(im)
-    def poly(points,color):
-        for offset in (-2048,0,2048):
-            d.polygon([(round(2*(x+offset)),round(2*y)) for x,y in points],fill=color)
-    def box(x,y,w,h,c):
-        poly([(x,y),(x+w,y),(x+w,y+h),(x,y+h)],c)
-    far, mid, trim, front = '#8fb0a4','#4d5c66','#64747e','#222c32'
-    depth = '#3f4c55'
-    def stroke(points,color,width=1):
-        for offset in (-2048,0,2048):
-            d.line([(round(2*(x+offset)),round(2*y)) for x,y in points],
-                   fill=color,width=max(1,round(2*width)))
-    for level,color,seed in [(182,far,35),(194,'#76978d',41)]:
-        xs = np.arange(2049)
-        heights = level+sum(amp*noise(xs/2048,.5,n,1,seed+n)
-                            for n,amp in [(11,7),(31,4),(82,2),(290,1.1)])
-        poly(list(zip(xs,heights))+[(2048,256),(0,256)],color)
-        if color==far:
-            for k in range(1,10):
-                mist = (143+k,176+k//2,164+k)
-                poly(list(zip(xs,heights+k))+[(2048,256),(0,256)],mist)
-    for x,y in [(304,186),(1910,188)]:
-        hull = '#829d98'
-        poly([(x-25,y-2),(x+25,y-2),(x+18,y+3),(x-19,y+3)],hull)
-        box(x-17,y-8,33,6,hull)
-        for dx in (-8,4):
-            box(x+dx,y-17,2,10,hull)
-            for j in range(15):
-                px = x+dx+j*1.35
-                py = y-17-2.3*np.sqrt(j)+1.4*sin(j*.5)
-                poly([(px-2,py),(px,py-1.5),(px+4,py-1),(px+2,py+1)],
-                     (145,166,159,110-6*j))
-    box(0,211,2048,45,mid)
-    for start,end,stories in [(10,275,2),(393,581,3),(626,925,4),(992,1270,3),
-                               (1310,1502,2),(1590,1840,2),(1980,2040,2)]:
-        x = start
-        while x<end:
-            w = rng.randrange(12,29)
-            y = 202-5*rng.randint(1,stories)-rng.randrange(5)
-            box(x,y,w,213-y,mid)
-            if rng.random()<.45:
-                poly([(x-1,y),(x+w*.38,y-6),(x+w+1,y)],depth)
-            else:
-                box(x-1,y-2,w+2,2,trim)
-            for wx in range(x+3,x+w-2,5):
-                box(wx,y+4,2,4,depth)
-            x += w+rng.randrange(1,5)
-    for x in (91,1382,1462):
-        stroke([(x-3,173),(x,145),(x+3,173)],depth)
-        stroke([(x,151),(x+31,134),(x,145)],mid,1.5)
-        stroke([(x+30,135),(x+30,147)],trim,.6)
-    for x in (409,1292):
-        stroke([(x-5,200),(x-3,178),(x+3,178),(x+5,200)],mid,1.5)
-        box(x-6,172,12,8,mid)
-        poly([(x-7,172),(x,168),(x+7,172)],depth)
-    # Rail and customs sheds with raised ventilation monitors.
-    for x in (64,122,180,238,1330,1388,1446):
-        poly([(x,212),(x,180),(x+28,165),(x+57,180),(x+57,212)],mid)
-        box(x+17,161,22,7,trim)
-        box(x+15,160,26,2,depth)
-        for j in range(4):
-            bay = x+8+12*j
-            poly([(bay-3,199),(bay-3,189),(bay-2,186),(bay,185),
-                  (bay+2,186),(bay+3,189),(bay+3,199)],depth)
-    # San Nicolás, paired belfries flanking the nave.
-    for x in (464,515):
-        box(x,149,15,60,mid)
-        box(x-2,146,19,5,trim)
-        poly([(x-1,146),(x+7,119),(x+16,146)],mid)
-        box(x+7,114,1,7,mid)
-        box(x+5,116,5,1,mid)
-        box(x,162,15,2,trim)
-        box(x+5,154,5,10,trim)
-    poly([(477,209),(477,169),(497,149),(517,169),(517,209)],mid)
-    # García setbacks, Rex fin, Caja Agraria and SCADTA ribbon windows.
-    for x,y,w in [(697,158,70),(705,145,54),(714,134,36),(724,124,16),
-                  (817,176,76),(832,148,17),(838,138,5),(1054,133,66),
-                  (1070,124,28),(1144,178,108)]:
-        box(x,y,w,210-y,mid)
-    box(816,181,66,4,trim)
-    box(835,152,2,26,trim)
-    for y in range(141,201,8):
-        box(1058,y,57,2,trim)
-    for x in range(711,759,8):
-        box(x,161,2,39,trim)
-    for y in (183,190,197):
-        box(1149,y,97,2,trim)
-    for x in range(1630,1780,47):
-        box(x,180,49,30,mid)
-        poly([(x-3,181),(x+6,172),(x+41,172),(x+52,181)],trim)
-        for j in range(5):
-            box(x+5+j*9,187,3,10,trim)
-    for x in (46,338,388,606,931,1300,1518,1813,1972):
-        for offset in rng.choice([(0,),(-11,9),(-15,0,13)]):
-            h = rng.uniform(43,74)
-            bend = rng.uniform(-10,10)
-            def trunk(t):
-                return x+offset+bend*t+2*sin(TAU*t),229-h*t
-            poly([(trunk(t)[0]+side*(2.2-1.5*t),trunk(t)[1]) for side in (-1,1)
-                  for t in (np.linspace(0,1,16) if side<0 else np.linspace(1,0,16))],front)
-            cx,cy = trunk(1)
-            for j in range(14):
-                side = (-1)**j
-                angle = np.deg2rad(77-(j//2)*15+rng.uniform(-5,5))
-                length = rng.uniform(15,25)
-                reach = side*length*cos(angle)
-                def leaf(t):
-                    return cx+reach*t+2*t*t,cy-length*sin(angle)*t-5*sin(pi*t)+3*t*t
-                stroke([leaf(t) for t in np.linspace(0,1,16)],front,1)
-                for t in np.linspace(.12,.94,13):
-                    px,py = leaf(t)
-                    blade = 3.5*sin(pi*t)
-                    stroke([(px,py),(px+side*blade,py+blade*1.25)],front,.65)
-    for x in (2032,274,641,973,1260,1583,1880):
-        top = rng.uniform(180,198)
-        fork = x+rng.uniform(-6,6)
-        stroke([(x,227),(x-1,214),(fork,top+9)],front,3.5)
-        for j in range(7):
-            dx = rng.uniform(-26,26)
-            cy = top+rng.uniform(-6,6)
-            stroke([(fork,top+12),(fork+dx*.65,cy+6),(fork+dx,cy)],front,1.7)
-            for k in range(4):
-                cx = fork+dx+rng.uniform(-7,7)
-                py = cy+rng.uniform(-2,2)
-                w = rng.uniform(4,11)
-                poly([(cx+w*cos(t)*rng.uniform(.85,1.15),py+3.4*sin(t)*rng.uniform(.7,1.3))
-                      for t in np.arange(12)*TAU/12],front if j%3 else '#2d3940')
-    poly([(x,225+3*sin(TAU*x/512)) for x in range(0,2049,4)]+[(2048,256),(0,256)],front)
-    return im.resize((2048,256),Image.Resampling.LANCZOS)
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        html, png = root/'art.html', root/'shot.png'
+        html.write_text('<style>*{margin:0;background:transparent;overflow:hidden}svg{display:block}</style>'+skyline_svg())
+        node = shutil.which('node')
+        captured = False
+        if node and Path(PLAYWRIGHT).is_dir():
+            script = """
+const [modulePath, executablePath, url, path] = process.argv.slice(1);
+(async () => {
+  const browser = await require(modulePath).chromium.launch({executablePath});
+  try {
+    const page = await browser.newPage({viewport:{width:4096,height:512},deviceScaleFactor:1});
+    await page.goto(url);
+    await page.screenshot({path,omitBackground:true});
+  } finally { await browser.close(); }
+})().catch(e => {console.error(e);process.exitCode=1;});
+"""
+            result = subprocess.run([node,'-e',script,PLAYWRIGHT,CHROME,html.as_uri(),str(png)])
+            captured = result.returncode == 0 and png.is_file()
+        if not captured:
+            subprocess.run([CHROME,'--headless=new','--default-background-color=00000000',
+                            '--window-size=4096,512','--force-device-scale-factor=1','--hide-scrollbars',
+                            f'--user-data-dir={root}/profile',f'--screenshot={png}',html.as_uri()],check=True)
+        pixels = np.array(Image.open(png).convert('RGBA'))
+    assert pixels.shape == (512,W,4)
+    pixels[:,:,3] = np.rint(pixels[:,:,3]*smooth((511-np.arange(512)[:,None])/81))
+    pixels[pixels[:,:,3]==0] = 0
+    return Image.fromarray(pixels)
 
 
 def stone():
-    y,x = np.mgrid[:1024,:1024]/1024
-    radius = np.hypot(x-.5,y-.5)*1024
-    warp = noise(x,y,7,9,7)
-    grain = noise(x+.035*warp,y,25,33,22)
-    vein = np.exp(-abs(grain+.42*warp)*17)
-    tone = (12-25*smooth(radius/540)**3+3*warp+2*grain-2.8*vein
-            +1.7*noise(x,y,159,170,31))
-    field = Image.fromarray(np.uint8(np.clip(213+tone,0,255)))
-    d = ImageDraw.Draw(field)
+    y,x = np.ogrid[:2048,:2048]
+    x,y = (x+.5)/2048,(y+.5)/2048
+    r = np.hypot(x-.5,y-.5)*2048
+    warp = noise(x,y,8,7,28)
+    flow = noise(x+.025*warp,y+.019*np.sin(TAU*x),13,63,41)
+    tone = (226-12*smooth(r/1400)+1.3*warp+1.65*flow+
+            1.55*noise(x,y,180,192,55)-1.4*np.exp(-12*abs(flow+.2*warp)))
+    field = Image.fromarray(np.rint(tone).astype('uint8'))
+    pen = ImageDraw.Draw(field)
     rng = random.Random(198)
-    for _ in range(13500):
-        a,b = rng.randrange(1024),rng.randrange(1024)
-        value = field.getpixel((a,b))+rng.choice([-10,-7,5,7,10])
-        d.polygon([(a,b),(a+rng.randrange(1,5),b-1),(a+1,b+rng.randrange(1,4))],fill=value)
-    # Supersampled engraving mask in quarter-tone relief.
-    mask = Image.new('L',(2048,2048))
-    pen = ImageDraw.Draw(mask)
-    def polar(r,a):
-        return (1024+2*r*cos(a),1024+2*r*sin(a))
-    for r in (60,84,110,168,248,345,445):
-        pen.ellipse((1024-2*r,1024-2*r,1024+2*r,1024+2*r),outline=19,width=2)
-        for i in range(120 if r<120 else 72):
-            a = TAU*i/(120 if r<120 else 72)
-            pen.line([polar(r,a),polar(r-(5 if i%5==0 else 2),a)],fill=18,width=2)
-    for i in range(8):
-        a = TAU*i/8
-        pen.line([polar(40,a),polar(730,a)],fill=10,width=2)
-        tip = polar(51 if i%2==0 else 35,a)
-        for side,value in [(-1,21),(1,9)]:
-            pen.polygon([(1024,1024),polar(9,a+side*pi/4),tip],fill=value)
-    intensity = np.asarray(field,dtype=float)-np.asarray(mask.resize(field.size,Image.Resampling.LANCZOS))
-    return Image.fromarray(np.stack([intensity+6,intensity,intensity-12],-1).astype('uint8'))
+    for _ in range(12000):
+        a,b = rng.randrange(2048),rng.randrange(2048)
+        pen.polygon([(a,b),(a+rng.randrange(1,5),b-1),(a+1,b+2)],
+                    fill=field.getpixel((a,b))+rng.choice([-4,-3,3,4]))
+    tone = np.asarray(field).astype('f')
+    # Blend the outermost grain across the repeat boundary.
+    margin = 8
+    correction = (tone[:,0]-tone[:,-1])[:,None]*.5
+    weight = smooth(1-np.arange(margin)/margin)
+    tone[:,:margin] -= correction*weight
+    tone[:,-margin:] += correction*weight[::-1]
+    theta = np.arctan2(y-.5,x-.5)
+    for radius in (146,158,475,846,858):
+        tone -= 11*np.maximum(0,1-abs(r-radius)/1.15)
+        tone += 2.5*np.maximum(0,1-abs(r-radius-1.45))
+    tick = (theta*72/TAU+.5)%1-.5
+    length = np.where(np.rint(theta*72/TAU).astype(int)%9==0,21,7)
+    tone -= 11*smooth((846-r))*smooth(r-846+length)*np.maximum(0,1-abs(tick)*TAU*r/72)
+    return Image.fromarray(np.rint(np.stack((tone+3,tone-3,tone-17),-1)).astype('uint8'))
 
 
 if __name__ == '__main__':
-    OUT.mkdir(parents=True,exist_ok=True)
-    for name, build in [('caribbean-clouds',clouds),('barranquilla-horizon',horizon),('pedestal-stone',stone)]:
-        build().save(OUT / (name+'.png'),optimize=True,compress_level=9)
+    for name, build in [('caribbean-clouds',clouds),('pedestal-stone',stone),('barranquilla-horizon',horizon)]:
+        build().save(OUT/(name+'.png'),optimize=True,compress_level=9)

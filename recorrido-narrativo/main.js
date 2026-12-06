@@ -3,7 +3,7 @@
    Recorrido narrativo guiado · Three.js local (vendor/) · sin build
    ============================================================ */
 
-import { FOCUSES, STOPS_GEO } from "./highlights.js?v=20261206c";
+import { FOCUSES, STOPS_GEO } from "./highlights.js?v=20261206d";
 
 /* Módulos Three.js se cargan dinámicamente (ver bootstrap al final):
    si falla WebGL o la carga, la parte narrativa sigue funcionando sin escena. */
@@ -638,20 +638,20 @@ function buildCityMap() {
     hit.setAttribute("class", "map-hit");
     hit.setAttribute("cx", String(geo.x));
     hit.setAttribute("cy", String(geo.y));
-    hit.setAttribute("r", "10");
+    hit.setAttribute("r", "18");
     hit.setAttribute("fill", "transparent");
 
     const ring = document.createElementNS(svgNS, "circle");
     ring.setAttribute("class", "map-ring");
     ring.setAttribute("cx", String(geo.x));
     ring.setAttribute("cy", String(geo.y));
-    ring.setAttribute("r", "6.8");
+    ring.setAttribute("r", "12");
 
     const dot = document.createElementNS(svgNS, "circle");
     dot.setAttribute("class", "map-dot");
     dot.setAttribute("cx", String(geo.x));
     dot.setAttribute("cy", String(geo.y));
-    dot.setAttribute("r", "3.6");
+    dot.setAttribute("r", "5.5");
 
     g.appendChild(hit);
     g.appendChild(ring);
@@ -694,6 +694,8 @@ function syncCityMap() {
       const active = i === cur;
       g.classList.toggle("active", active);
       g.classList.toggle("done", i < cur);
+      const dot = g.querySelector(".map-dot");
+      if (dot) dot.setAttribute("r", active ? "7" : "5.5");
       if (active) g.setAttribute("aria-current", "location");
       else g.removeAttribute("aria-current");
     });
@@ -842,7 +844,7 @@ function go(i, opts = {}) {
    environment.js describe, por parada, la luz, el cielo y la paleta de su época.
    Es opcional: si falla, el recorrido conserva su noche neutra. */
 let eraModule = null;
-const eraReady = import("./environment.js?v=20261206c")
+const eraReady = import("./environment.js?v=20261206d")
   .then((m) => {
     eraModule = m;
     if (index >= 0) applyPalette(STOPS[index].slug);
@@ -874,7 +876,7 @@ function applyEra(slug, instant) {
    music.js + soundtrack.js: una pieza por parada, con fundido cruzado.
    La API de YouTube se pide en reposo y sólo suena tras un gesto. */
 let music = null;
-Promise.all([import("./music.js?v=20261206c"), import("./soundtrack.js?v=20261206c")])
+Promise.all([import("./music.js?v=20261206d"), import("./soundtrack.js?v=20261206d")])
   .then(([{ createMusic }, { SOUNDTRACK }]) => {
     music = createMusic({
       tracks: SOUNDTRACK,

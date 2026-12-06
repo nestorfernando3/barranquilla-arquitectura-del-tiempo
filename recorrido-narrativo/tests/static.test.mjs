@@ -356,6 +356,8 @@ test("highlights.js covers all 13 stops with geo coordinates and 2 camera focuse
     assert.equal(typeof g.lon, "number", `${slug}.lon`);
     assert.equal(typeof g.x, "number", `${slug}.x`);
     assert.equal(typeof g.y, "number", `${slug}.y`);
+    assert.ok(g.x > 0 && g.x < 560, `${slug}.x inside 560x360 viewBox (got ${g.x})`);
+    assert.ok(g.y > 0 && g.y < 360, `${slug}.y inside 560x360 viewBox (got ${g.y})`);
     assert.ok(g.zone && typeof g.zone === "string", `${slug}.zone`);
 
     const list = FOCUSES[slug];
@@ -400,5 +402,26 @@ test("secondary pages use gallery.css, Grupo Sentidos emblem, and load no third-
     assert.doesNotMatch(source, /url\(["']?https?:/, page);
     assert.match(source, /href="\.\/gallery\.css\b/, `${page} must reference gallery.css`);
     assert.match(source, /logo-grupo-sentidos\.svg/, `${page} must reference logo-grupo-sentidos.svg`);
+  }
+});
+
+test("real Barranquilla cartographic map is self-hosted, lightweight, and projected to 560x360", () => {
+  const mapUrl = new URL("../assets/barranquilla-map.webp", import.meta.url);
+  assert.ok(existsSync(mapUrl), "assets/barranquilla-map.webp must exist");
+  const mapBytes = readFileSync(mapUrl);
+  assert.ok(
+    mapBytes.byteLength > 5000 && mapBytes.byteLength < 200 * 1024,
+    `barranquilla-map.webp must be > 5 KB and < 200 KB (got ${mapBytes.byteLength} bytes)`
+  );
+  assert.match(html, /id="city-map-svg"[^>]*viewBox="0 0 560 360"/);
+  assert.match(html, /<image[^>]*href="\.\/assets\/barranquilla-map\.webp(?:\?[^"]*)?"/);
+  assert.doesNotMatch(html, /class="map-cano"|class="map-water"/);
+});
+
+test("focus-note uses sober editorial rule instead of border-left accent stripe", () => {
+  const focusNoteRules = [...css.matchAll(/\.focus-note\s*\{([^}]*)\}/g)];
+  assert.ok(focusNoteRules.length > 0, "expected .focus-note rule in styles.css");
+  for (const match of focusNoteRules) {
+    assert.doesNotMatch(match[1], /border-left\s*:/i, ".focus-note must not use border-left accent stripe");
   }
 });

@@ -733,16 +733,13 @@ body.on-intro #top-bar {
 .focus-btn[aria-pressed="true"] .ico { color: var(--accent); }
 
 .focus-note {
-  margin-top: 0.55rem;
-  padding-left: 0.65rem;
-  border-left: 2px solid var(--accent);
-  font-family: var(--serif);
-  font-weight: 380;
-  font-optical-sizing: auto;
-  font-size: 0.88rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(245, 235, 214, 0.14);
+  color: var(--ink-dim);
+  font-size: 0.875rem;
   line-height: 1.48;
-  color: var(--ink);
-  max-width: 56ch;
+  max-width: 58ch;
   text-wrap: pretty;
 }
 .focus-note[hidden] { display: none; }
@@ -1466,38 +1463,45 @@ body[data-model-ready="false"] #btn-recenter {
   height: 2.35rem;
 }
 .city-map-canvas {
-  padding: 0.7rem 0.85rem 0.55rem;
+  padding: 0.65rem 0.75rem 0.65rem;
 }
 #city-map-svg {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  padding: 0.75rem;
-  background: #0d1d2b;
-  border-radius: 8px;
-  border: 1px solid rgba(243, 236, 222, 0.14);
+}
+.map-frame {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  pointer-events: none;
 }
 .map-label {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
+  fill: #e8decb;
+  paint-order: stroke;
+  stroke: #0c1b29;
+  stroke-width: 4px;
+  stroke-linejoin: round;
   pointer-events: none;
   user-select: none;
 }
 .map-trail-all {
-  stroke: rgba(216, 204, 182, 0.28);
-  stroke-width: 1.2;
-  stroke-dasharray: 2.5 3;
+  stroke: rgba(232, 222, 203, 0.34);
+  stroke-width: 2.2;
+  stroke-dasharray: 4 5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .map-trail-done {
   stroke: var(--accent);
-  stroke-width: 1.85;
-  stroke-opacity: 0.92;
+  stroke-width: 3.0;
+  stroke-opacity: 0.95;
   stroke-linejoin: round;
   stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(9, 20, 31, 0.92));
 }
 .map-stop {
   cursor: pointer;
@@ -1506,19 +1510,19 @@ body[data-model-ready="false"] #btn-recenter {
 .map-ring {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 1.4;
+  stroke-width: 2.2;
   opacity: 0;
   transition: opacity .2s ease;
 }
 .map-dot {
-  fill: #d8ccb6;
-  stroke: #0d1d2b;
-  stroke-width: 1.3;
-  transition: fill .2s ease;
+  fill: #e8decb;
+  stroke: #0c1b29;
+  stroke-width: 2.2;
+  transition: fill .2s ease, r .2s ease;
 }
 .map-stop.done .map-dot {
   fill: var(--accent);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 .map-stop:hover .map-dot,
 .map-stop:focus-visible .map-dot {
@@ -1532,7 +1536,7 @@ body[data-model-ready="false"] #btn-recenter {
   fill: var(--accent);
 }
 .map-stop.active .map-ring {
-  opacity: 0.92;
+  opacity: 0.94;
 }
 .city-map-readout {
   padding: 0.55rem 1rem 0.78rem;
@@ -1558,12 +1562,25 @@ body[data-model-ready="false"] #btn-recenter {
   font-variant-numeric: tabular-nums;
   flex: none;
 }
+.city-map-foot {
+  margin-top: 0.28rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
 .city-map-meta {
-  margin-top: 0.22rem;
   font-size: 0.75rem;
   color: var(--ink-dim);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
+}
+.city-map-attrib {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* ---------- Modal metodología y botón cerrar compartido ---------- */

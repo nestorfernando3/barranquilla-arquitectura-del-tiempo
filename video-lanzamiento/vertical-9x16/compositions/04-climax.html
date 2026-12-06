@@ -1,0 +1,101 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #clx-vid-prado {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #clx-banner {
+      position: absolute;
+      left: 88px;
+      right: 160px;
+      top: 290px;
+      background: #0c1b29;
+      border: 1px solid rgba(255, 249, 238, 0.16);
+      padding: 30px 38px;
+      z-index: 4;
+    }
+
+    #clx-thesis {
+      font-family: "Piazzolla", serif;
+      font-size: 62px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #fff9ee);
+    }
+
+    #clx-accent {
+      color: var(--color-accent, #f0be58);
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-climax" data-width="1080" data-height="1920">
+    <video
+      id="clx-vid-prado"
+      class="clip"
+      src="assets/footage/hotel-el-prado.mp4"
+      data-start="0"
+      data-duration="4.0"
+      data-track-index="1"
+      muted
+      playsinline
+    ></video>
+
+    <div id="clx-banner">
+      <p id="clx-thesis">
+        Un siglo de <span id="clx-accent">Barranquilla</span>, edificio por edificio
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Clean wipe reveal landing by 0.35s, then 100% dead still until 3.85s
+    tl.fromTo(
+      "#clx-banner",
+      { clipPath: "inset(0 100% 0 0)", opacity: 1 },
+      { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 0.33, ease: "power4.out" },
+      0.02
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-climax"] = tl;
+    tl.seek(0);
+  </script>
+</template>

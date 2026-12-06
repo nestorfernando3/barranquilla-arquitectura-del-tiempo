@@ -6,5 +6,10 @@
 interactive-3d-temporal-map/dist/
 .herenow/
 .impeccable/review/
+video-lanzamiento/renders/
+video-lanzamiento/*/.hyperframes/
+video-lanzamiento/*/assets/footage/
+video-lanzamiento/*/assets/audio/viva-el-carnaval-1929.mp3
+video-lanzamiento/shared-audio/
 *.log
 *.blend1

@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23d9a441'/%3E%3C/svg%3E">
 <link rel="preload" href="./vendor/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./vendor/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=20261206c">
+<link rel="stylesheet" href="./styles.css?v=20261206d">
 <script type="importmap">
 {
   "imports": {
@@ -182,31 +182,31 @@
     </button>
   </div>
   <div class="city-map-canvas">
-    <svg id="city-map-svg" viewBox="0 0 280 180" role="img" aria-label="Mapa esquemático de las 13 paradas arquitectónicas de Barranquilla">
-      <rect x="0" y="0" width="280" height="180" fill="#0d1d2b" rx="8"/>
-      <g class="map-streets" stroke="rgba(216, 204, 182, 0.14)" stroke-width="0.9" fill="none">
-        <path d="M18 26 L132 52 M14 44 L128 70 M24 62 L122 86"/>
-        <path d="M36 16 L24 72 M68 20 L54 80 M100 28 L86 88"/>
-        <path d="M126 56 L222 82 M132 84 L218 108 M142 114 L210 132"/>
-        <path d="M154 44 L142 142 M182 48 L172 146 M206 58 L196 142"/>
+    <svg id="city-map-svg" class="city-map-svg" viewBox="0 0 560 360" role="img" aria-label="Mapa cartográfico de las 13 paradas arquitectónicas de Barranquilla">
+      <defs>
+        <clipPath id="city-map-clip">
+          <rect x="0" y="0" width="560" height="360" rx="14" ry="14"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#city-map-clip)">
+        <rect x="0" y="0" width="560" height="360" fill="#0f1f2e"/>
+        <image href="./assets/barranquilla-map.webp?v=20261206d" x="0" y="0" width="560" height="360" preserveAspectRatio="xMidYMid slice"/>
+        <text class="map-label" x="96" y="42">EL PRADO</text>
+        <text class="map-label" x="324" y="148">PASEO BOLÍVAR</text>
+        <text class="map-label" x="248" y="266">CENTRO</text>
+        <polyline id="map-trail-all" class="map-trail-all" fill="none" points=""/>
+        <polyline id="map-trail-done" class="map-trail-done" fill="none" points=""/>
+        <g id="map-stops"></g>
       </g>
-      <path class="map-water" d="M234 0 C228 42, 238 92, 232 138 C229 156, 224 168, 220 180 L280 180 L280 0 Z" fill="#143245"/>
-      <path class="map-shore" d="M234 0 C228 42, 238 92, 232 138 C229 156, 224 168, 220 180" fill="none" stroke="#6ec4bf" stroke-opacity="0.48" stroke-width="1.2"/>
-      <path class="map-cano" d="M232 140 C206 149, 174 159, 134 162 C116 163, 98 164, 82 162" fill="none" stroke="#1b465d" stroke-width="9" stroke-linecap="round"/>
-      <path class="map-cano-line" d="M232 140 C206 149, 174 159, 134 162 C116 163, 98 164, 82 162" fill="none" stroke="#6ec4bf" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
-      <text class="map-label" x="20" y="19" fill="#d8ccb6">El Prado</text>
-      <text class="map-label" x="148" y="34" fill="#d8ccb6">Paseo Bolívar</text>
-      <text class="map-label" x="176" y="148" fill="#d8ccb6">Centro</text>
-      <text class="map-label map-label-water" x="128" y="174" fill="#8fd4cf">Caño</text>
-      <text class="map-label map-label-water" x="258" y="92" fill="#8fd4cf" text-anchor="middle" transform="rotate(-90 258 92)">Río Magdalena</text>
-      <polyline id="map-trail-all" class="map-trail-all" fill="none" points=""/>
-      <polyline id="map-trail-done" class="map-trail-done" fill="none" points=""/>
-      <g id="map-stops"></g>
+      <rect class="map-frame" x="0.75" y="0.75" width="558.5" height="358.5" rx="14" ry="14" fill="none"/>
     </svg>
   </div>
   <div class="city-map-readout" id="city-map-readout" aria-live="polite">
     <p class="city-map-stop"><strong id="map-readout-name"></strong> <span id="map-readout-year"></span></p>
-    <p class="city-map-meta"><span id="map-readout-zone"></span> · <span id="map-readout-coords"></span></p>
+    <div class="city-map-foot">
+      <p class="city-map-meta"><span id="map-readout-zone"></span> · <span id="map-readout-coords"></span></p>
+      <p class="city-map-attrib">© OpenStreetMap · Esri</p>
+    </div>
   </div>
 </section>
 
@@ -338,6 +338,6 @@
   </p>
 </noscript>
 
-<script type="module" src="./main.js?v=20261206c"></script>
+<script type="module" src="./main.js?v=20261206d"></script>
 </body>
 </html>

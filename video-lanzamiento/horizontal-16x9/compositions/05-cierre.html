@@ -1,0 +1,194 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #0c1b29);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px;
+    }
+
+    #w-end-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1680px;
+    }
+
+    #w-end-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    #w-end-logo {
+      width: 120px;
+      height: 120px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #w-end-divider {
+      width: 2px;
+      height: 158px;
+      background: rgba(240, 190, 88, 0.55);
+      flex-shrink: 0;
+      transform-origin: center top;
+    }
+
+    #w-end-titles {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    #w-end-title-main {
+      font-family: "Piazzolla", serif;
+      font-size: 112px;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--color-ink, #fff9ee);
+    }
+
+    #w-end-title-sub {
+      font-family: "Piazzolla", serif;
+      font-size: 62px;
+      font-weight: 450;
+      font-style: italic;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: #e88a68;
+    }
+
+    #w-end-attrib {
+      margin-top: 56px;
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #e3d8c3;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    #w-end-cta {
+      margin-top: 38px;
+      padding: 20px 48px;
+      border-radius: 999px;
+      border: 2px solid var(--color-accent, #f0be58);
+      background: #162a3d;
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--color-ink, #fff9ee);
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-cierre" data-width="1920" data-height="1080">
+    <div id="w-end-stack">
+      <div id="w-end-lockup">
+        <img
+          id="w-end-logo"
+          src="assets/logo-grupo-sentidos.svg"
+          alt="Emblema Grupo Sentidos"
+        />
+        <div id="w-end-divider" data-layout-ignore="true"></div>
+        <div id="w-end-titles">
+          <div id="w-end-title-main">Barranquilla</div>
+          <div id="w-end-title-sub">Arquitectura del tiempo</div>
+        </div>
+      </div>
+
+      <div id="w-end-attrib">Un proyecto de Grupo Sentidos</div>
+
+      <div id="w-end-cta" data-var-text="cta-url">
+        Explora en 3D · nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Brand emblem enters crisply right on frame 0
+    tl.fromTo(
+      "#w-end-logo",
+      { scale: 0.88, opacity: 0.35 },
+      { scale: 1, opacity: 1, duration: 0.4, ease: "power4.out" },
+      0.0
+    );
+
+    // Architectural divider draws down
+    tl.fromTo(
+      "#w-end-divider",
+      { scaleY: 0, opacity: 0 },
+      { scaleY: 1, opacity: 1, duration: 0.34, ease: "power4.out" },
+      0.14
+    );
+
+    // Title lockup reveals horizontally beside the emblem
+    tl.fromTo(
+      "#w-end-titles",
+      { clipPath: "inset(0 100% 0 0)", opacity: 0 },
+      { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 0.44, ease: "power4.out" },
+      0.18
+    );
+
+    // Attribution lands cleanly
+    tl.fromTo(
+      "#w-end-attrib",
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.32, ease: "power4.out" },
+      0.52
+    );
+
+    // CTA pill lands by 1.08s and holds 100% dead still for 2.92s
+    tl.fromTo(
+      "#w-end-cta",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.36, ease: "power4.out" },
+      0.72
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-cierre"] = tl;
+    tl.seek(0);
+  </script>
+</template>

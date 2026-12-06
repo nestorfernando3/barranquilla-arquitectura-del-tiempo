@@ -1,0 +1,500 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #12516e;
+    }
+
+    .w-act-beat {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #w-act-b1 {
+      z-index: 10;
+      background: #12516e;
+    }
+
+    #w-act-b2 {
+      z-index: 20;
+      background: #7a4610;
+    }
+
+    #w-act-b3 {
+      z-index: 30;
+      background: #16205c;
+    }
+
+    #w-act-b4 {
+      z-index: 40;
+      background: #173c61;
+    }
+
+    /* Beat 1: Left 38% turquoise poster (730px) + Right 62% Antigua Aduana video (1190px) */
+    #w-act-v1 {
+      position: absolute;
+      left: 730px;
+      top: 0;
+      width: 1190px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 64% 50%;
+      z-index: 1;
+    }
+
+    #w-act-curtain1 {
+      position: absolute;
+      left: 730px;
+      top: 0;
+      width: 1190px;
+      height: 1080px;
+      background: #12516e;
+      z-index: 2;
+    }
+
+    #w-act-col1 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 730px;
+      height: 1080px;
+      background: #12516e;
+      padding: 110px 56px 110px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      z-index: 3;
+    }
+
+    /* Beat 2: Left 64% Hotel El Prado video (1228px) + Right 36% amber poster (692px) */
+    #w-act-v2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1228px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 68% 50%;
+      z-index: 1;
+    }
+
+    #w-act-curtain2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1228px;
+      height: 1080px;
+      background: #7a4610;
+      z-index: 2;
+    }
+
+    #w-act-col2 {
+      position: absolute;
+      left: 1228px;
+      top: 0;
+      width: 692px;
+      height: 1080px;
+      background: #7a4610;
+      padding: 110px 96px 110px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      z-index: 3;
+    }
+
+    /* Beat 3: Full-bleed indigo 1935 hit -> diagonal flood reveal to full-bleed Cine Rex */
+    #w-act-v3 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    #w-act-rex-band {
+      position: absolute;
+      left: 96px;
+      bottom: 96px;
+      background: var(--color-ground, #0c1b29);
+      border: 1px solid rgba(255, 249, 238, 0.16);
+      padding: 28px 46px 32px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    #w-act-rex-kicker {
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-accent, #f0be58);
+      line-height: 1.2;
+    }
+
+    #w-act-rex-title {
+      font-family: "Piazzolla", serif;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #fff9ee);
+      line-height: 1.08;
+    }
+
+    #w-act-indigo-cover {
+      position: absolute;
+      inset: 0;
+      background: #16205c;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 96px;
+    }
+
+    #w-act-indigo-year {
+      font-family: "Piazzolla", serif;
+      font-size: 270px;
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--color-ink, #fff9ee);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    #w-act-indigo-sub {
+      font-family: "Jost", sans-serif;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent, #f0be58);
+      line-height: 1.2;
+    }
+
+    /* Beat 4: Left 38% coastal steel poster (730px) + Right 62% Caja Agraria ascending (1190px) */
+    #w-act-v4 {
+      position: absolute;
+      left: 730px;
+      top: 0;
+      width: 1190px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 66% 50%;
+      z-index: 1;
+    }
+
+    #w-act-curtain4 {
+      position: absolute;
+      left: 730px;
+      top: 0;
+      width: 1190px;
+      height: 1080px;
+      background: #173c61;
+      z-index: 2;
+    }
+
+    #w-act-col4 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 730px;
+      height: 1080px;
+      background: #173c61;
+      padding: 110px 56px 110px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      z-index: 3;
+    }
+
+    /* Shared editorial poster typography */
+    .w-act-rule {
+      width: 72px;
+      height: 5px;
+      background: var(--color-accent, #f0be58);
+    }
+
+    .w-act-kicker {
+      font-family: "Jost", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-ink, #fff9ee);
+      line-height: 1.2;
+    }
+
+    .w-act-year {
+      font-family: "Piazzolla", serif;
+      font-size: 206px;
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--color-ink, #fff9ee);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .w-act-name {
+      font-family: "Piazzolla", serif;
+      font-size: 62px;
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #fff9ee);
+    }
+
+    .w-act-desc {
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 450;
+      letter-spacing: 0.02em;
+      color: var(--color-ink, #fff9ee);
+      line-height: 1.28;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-actos" data-width="1920" data-height="1080">
+    <!-- BEAT 1: 0.0 - 2.0s (1919 Antigua Aduana) -->
+    <div id="w-act-b1" class="w-act-beat">
+      <video
+        id="w-act-v1"
+        class="clip"
+        src="assets/footage/antigua-aduana.mp4"
+        data-start="0"
+        data-duration="2.0"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+      <div id="w-act-curtain1" data-layout-ignore="true"></div>
+      <div id="w-act-col1">
+        <div id="w-act-txt1">
+          <div class="w-act-rule" data-layout-ignore="true"></div>
+          <div class="w-act-kicker" style="margin-top: 22px;">Acto II · Puerto y Estado</div>
+          <div class="w-act-year" style="margin-top: 12px;">1919</div>
+          <div class="w-act-name" style="margin-top: 16px;">Antigua Aduana</div>
+          <div class="w-act-desc" style="margin-top: 12px;">La puerta del Estado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 2: 2.0 - 4.0s (1930 Hotel El Prado) -->
+    <div id="w-act-b2" class="w-act-beat">
+      <video
+        id="w-act-v2"
+        class="clip"
+        src="assets/footage/hotel-el-prado.mp4"
+        data-start="2.0"
+        data-duration="2.0"
+        data-media-start="0.5"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+      <div id="w-act-curtain2" data-layout-ignore="true"></div>
+      <div id="w-act-col2">
+        <div id="w-act-txt2">
+          <div class="w-act-rule" data-layout-ignore="true"></div>
+          <div class="w-act-kicker" style="margin-top: 22px;">Acto III · El Prado</div>
+          <div class="w-act-year" style="margin-top: 12px;">1930</div>
+          <div class="w-act-name" style="margin-top: 16px;">Hotel El Prado</div>
+          <div class="w-act-desc" style="margin-top: 12px;">Vértigo déco · El Prado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 3: 4.0 - 6.0s (1935 Teatro Rex) -->
+    <div id="w-act-b3" class="w-act-beat">
+      <video
+        id="w-act-v3"
+        class="clip"
+        src="assets/footage/cine-rex.mp4"
+        data-start="4.55"
+        data-duration="1.45"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+      <div id="w-act-rex-band">
+        <div id="w-act-rex-kicker">1935 · Noche de estreno</div>
+        <div id="w-act-rex-title">Teatro Rex</div>
+      </div>
+      <div id="w-act-indigo-cover">
+        <div id="w-act-indigo-year">1935</div>
+        <div class="w-act-rule" data-layout-ignore="true"></div>
+      </div>
+    </div>
+
+    <!-- BEAT 4: 6.0 - 8.0s (1961 Caja Agraria) -->
+    <div id="w-act-b4" class="w-act-beat">
+      <video
+        id="w-act-v4"
+        class="clip"
+        src="assets/footage/caja-agraria.mp4"
+        data-start="6.0"
+        data-duration="2.0"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+      <div id="w-act-curtain4" data-layout-ignore="true"></div>
+      <div id="w-act-col4">
+        <div id="w-act-txt4">
+          <div class="w-act-rule" data-layout-ignore="true"></div>
+          <div class="w-act-kicker" style="margin-top: 22px;">Acto IV · Modernidad</div>
+          <div class="w-act-year" style="margin-top: 12px;">1961</div>
+          <div class="w-act-name" style="margin-top: 16px;">Caja Agraria</div>
+          <div class="w-act-desc" style="margin-top: 12px;">Concreto moderno</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Initialize future beats hidden at t = 0 using fromTo
+    tl.fromTo("#w-act-b2", { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+    tl.fromTo("#w-act-b3", { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+    tl.fromTo("#w-act-b4", { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+
+    // ===== BEAT 1 (0.0 - 2.0s): Turquoise left column + Horizontal wipe reveal to Antigua Aduana =====
+    tl.fromTo(
+      "#w-act-txt1",
+      { x: -28, opacity: 1 },
+      { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" },
+      0.0
+    );
+    tl.fromTo(
+      "#w-act-curtain1",
+      { clipPath: "inset(0 0% 0 0%)" },
+      { clipPath: "inset(0 0% 0 100%)", duration: 0.38, ease: "power3.inOut" },
+      0.04
+    );
+    tl.fromTo(
+      "#w-act-b1",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.01, ease: "none", immediateRender: false },
+      1.99
+    );
+
+    // ===== BEAT 2 (2.0 - 4.0s): Flipped! Left Hotel El Prado + Right Amber column =====
+    tl.fromTo(
+      "#w-act-b2",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.01, ease: "none", immediateRender: false },
+      1.99
+    );
+    tl.fromTo(
+      "#w-act-txt2",
+      { x: 28, opacity: 1 },
+      { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" },
+      2.0
+    );
+    tl.fromTo(
+      "#w-act-curtain2",
+      { clipPath: "inset(0% 0 0% 0)" },
+      { clipPath: "inset(0% 0 100% 0)", duration: 0.36, ease: "power3.inOut" },
+      2.03
+    );
+    tl.fromTo(
+      "#w-act-b2",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.01, ease: "none", immediateRender: false },
+      3.99
+    );
+
+    // ===== BEAT 3 (4.0 - 6.0s): Indigo 1935 hit -> diagonal flood cut to full-bleed Cine Rex =====
+    tl.fromTo(
+      "#w-act-b3",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.01, ease: "none", immediateRender: false },
+      3.99
+    );
+    tl.fromTo(
+      "#w-act-indigo-year",
+      { scale: 1.07, opacity: 1 },
+      { scale: 1, opacity: 1, duration: 0.24, ease: "power4.out" },
+      4.0
+    );
+    tl.fromTo(
+      "#w-act-indigo-cover",
+      { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", opacity: 1 },
+      { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)", opacity: 0, duration: 0.28, ease: "power3.inOut", immediateRender: false },
+      4.55
+    );
+    tl.fromTo(
+      "#w-act-rex-band",
+      { clipPath: "inset(0 100% 0 0)", opacity: 0 },
+      { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 0.3, ease: "power4.out" },
+      4.68
+    );
+    tl.fromTo(
+      "#w-act-b3",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.01, ease: "none", immediateRender: false },
+      5.99
+    );
+
+    // ===== BEAT 4 (6.0 - 8.0s): Left Coastal Steel column + Ascending Caja Agraria reveal =====
+    tl.fromTo(
+      "#w-act-b4",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.01, ease: "none", immediateRender: false },
+      5.99
+    );
+    tl.fromTo(
+      "#w-act-txt4",
+      { y: 28, opacity: 1 },
+      { y: 0, opacity: 1, duration: 0.34, ease: "power4.out" },
+      6.0
+    );
+    tl.fromTo(
+      "#w-act-curtain4",
+      { clipPath: "inset(0% 0 0% 0)" },
+      { clipPath: "inset(0% 0 100% 0)", duration: 0.38, ease: "power3.inOut" },
+      6.04
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-actos"] = tl;
+    tl.seek(0);
+  </script>
+</template>

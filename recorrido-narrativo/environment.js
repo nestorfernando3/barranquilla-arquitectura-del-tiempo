@@ -338,24 +338,25 @@ const SKY_FRAG = /* glsl */ `
     col += uSunColor * smoothstep(0.99986, 0.99993, s) * uDisc * (1.0 - below);
 
     // Nubes alisias del Caribe (capa de textura opcional + veladura procedural de respaldo)
-    float cloudV = clamp((e - 0.01) / (0.38 - 0.01), 0.0, 1.0);
-    float cloudBand = smoothstep(0.01, 0.055, e) * (1.0 - smoothstep(0.28, 0.38, e)) * (1.0 - below);
+    float cloudV = clamp((e - 0.02) / (0.58 - 0.02), 0.0, 1.0);
+    float cloudBand = smoothstep(0.02, 0.075, e) * (1.0 - smoothstep(0.46, 0.58, e)) * (1.0 - below);
     float dayFactor = clamp(1.0 - uStars * 0.78, 0.22, 1.0);
-    vec3 cloudTop = mix(uHorizon, vec3(1.0), 0.45) + uSunColor * 0.35 * (0.3 + 0.7 * s);
+    vec3 warmRidge = mix(vec3(1.0), uSunColor, 0.45) * (0.94 + 0.12 * s);
+    vec3 cloudTop = mix(uHorizon, warmRidge, 0.76);
     vec3 cloudBelly = mix(uZenith, uHorizon, 0.55);
-    vec3 moonTop = mix(uZenith, uHorizon, 0.65) + uSunColor * 0.12 * (0.25 + 0.75 * s);
+    vec3 moonTop = mix(uZenith, uHorizon, 0.62) + uSunColor * 0.12 * (0.25 + 0.75 * s);
     vec3 moonBelly = mix(uLow, uZenith, 0.55);
     vec3 topCol = mix(moonTop, cloudTop, dayFactor);
     vec3 bellyCol = mix(moonBelly, cloudBelly, dayFactor);
     if (uCloudReady > 0.5) {
-      vec4 cSample = texture2D(uCloudTex, vec2(u + uTime * 0.0028, cloudV));
+      vec4 cSample = texture2D(uCloudTex, vec2(u + uTime * 0.0005, cloudV));
       float cLuma = dot(cSample.rgb, vec3(0.299, 0.587, 0.114));
-      float cMask = cSample.a * smoothstep(0.02, 0.14, cLuma) * cloudBand;
-      float litMix = clamp(mix(cloudV, cLuma, 0.6) * (0.72 + 0.28 * s), 0.0, 1.0);
-      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.18, 0.85, litMix));
-      col = mix(col, cloudCol, cMask * mix(0.32, 0.72, dayFactor));
+      float cMask = cSample.a * cloudBand;
+      float litMix = clamp(mix(cloudV * 0.6, cLuma, 0.72) * (0.76 + 0.24 * s), 0.0, 1.0);
+      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.20, 0.86, litMix));
+      col = mix(col, cloudCol, cMask * mix(0.55, 0.72, dayFactor));
     } else if (cloudBand > 0.001) {
-      vec2 cp = vec2((u + uTime * 0.0028) * 10.0, cloudV * 4.5);
+      vec2 cp = vec2((u + uTime * 0.0005) * 10.0, cloudV * 4.5);
       float wisp = vnoise(cp) * 0.65 + vnoise(cp * 2.1 + vec2(3.7, 1.9)) * 0.35;
       float pMask = smoothstep(0.52, 0.84, wisp) * cloudBand;
       vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.2, 0.85, cloudV * 0.7 + wisp * 0.3));
@@ -377,59 +378,17 @@ const SKY_FRAG = /* glsl */ `
     float tightGlint = exp(-du * 42.0) * pow(max(shimmer, 0.0), 1.6) * 0.68;
     col += uSunColor * uSunStrength * uWater * waterBand * (broadGlint + tightGlint);
 
-    // Horizonte panorámico de Barranquilla (capa de textura opcional tras las siluetas de época)
+    // Horizonte panorámico de Barranquilla (silueta vectorial atmosférica de 3 planos)
     if (uHorizonReady > 0.5) {
-      float horV = clamp((e + 0.004) / (0.075 + 0.004), 0.0, 1.0);
-      float horBand = smoothstep(-0.004 - aa, -0.002, e) * (1.0 - smoothstep(0.068, 0.075, e));
+      float horV = clamp((e + 0.008) / (0.142 + 0.008), 0.0, 1.0);
+      float horBand = smoothstep(-0.008 - aa, -0.003, e) * (1.0 - smoothstep(0.130, 0.142, e));
       vec4 hSample = texture2D(uHorizonTex, vec2(u, horV));
       float hLuma = dot(hSample.rgb, vec3(0.299, 0.587, 0.114));
-      vec3 texSilCol = mix(uLow, uHorizon, 0.32) * mix(0.88, 1.08, hLuma);
-      float texFade = mix(0.35, 1.0, smoothstep(-0.002, 0.016, e));
-      col = mix(col, texSilCol, hSample.a * horBand * texFade * 0.78);
+      vec3 baseSil = mix(uLow, uHorizon, 0.36);
+      vec3 texSilCol = mix(baseSil * 0.80, mix(baseSil, uHorizon, 0.45), smoothstep(0.25, 0.90, hLuma));
+      float texFade = smoothstep(-0.008, 0.015, e);
+      col = mix(col, texSilCol, hSample.a * horBand * texFade * 0.62);
     }
-
-    // Siluetas procedimentales de época: ciudad (bloques, torres, déco, campanarios) y palmas
-    vec3 silCol = mix(uLow, uHorizon, 0.22) * 0.82;
-    // densidad y torres crecen con uCity: pocas bodegas bajas (1871) → torres (1961)
-    float c = floor(u * 240.0);
-    float fx = abs(fract(u * 240.0) - 0.5);          // distancia al eje del bloque [0, 0.5]
-    float present = step(1.0 - (0.2 + 0.65 * uCity), hash(vec2(c * 1.3, 2.0)));
-    float hb = hash(vec2(c, 3.0));
-    float tower = step(0.9, hash(vec2(c, 5.5))) * hash(vec2(c, 1.7)) * 0.024 * uCity;
-    float bodyH = present * smoothstep(0.0, 0.15, uCity) * (0.005 + hb * hb * 0.013 + tower);
-    // perfiles de época: retranqueos déco, campanarios con aguja, chimeneas de vapor
-    float stepped = bodyH * (1.0 - floor(fx * 6.0) / 3.0 * 0.4);
-    float cityH = mix(bodyH, stepped, uSteps * step(0.35, hash(vec2(c, 11.0))));
-    float spireOn = step(1.0 - uSpires * 0.2, hash(vec2(c, 13.0)));
-    float spire = spireOn * step(fx, 0.12) * (max(bodyH, 0.006) + 0.008 + (0.12 - fx) / 0.12 * 0.014);
-    float stackOn = step(1.0 - uStacks * 0.3, hash(vec2(c, 17.0)));
-    float stack = stackOn * step(abs(fx - 0.22), 0.035) * (max(bodyH, 0.004) + 0.012 + hash(vec2(c, 19.0)) * 0.008);
-    cityH = max(cityH, max(spire, stack));
-    float base = smoothstep(-0.002 - aa, -0.002, e);
-    float cityMask = smoothstep(cityH + aa, cityH - aa, e) * base * step(0.0005, cityH);
-
-    float pc = floor(u * 90.0);
-    float palmOn = step(1.0 - uPalms * 0.55, hash(vec2(pc, 9.0)));
-    float dx = (fract(u * 90.0) - 0.5 + (hash(vec2(pc, 4.0)) - 0.5) * 0.4) * 0.0698; // radianes
-    float th = 0.018 + hash(vec2(pc, 6.0)) * 0.022;
-    float lean = (hash(vec2(pc, 8.0)) - 0.5) * 0.3;
-    float trunk = smoothstep(0.0013 + aa, 0.0013 - aa, abs(dx - lean * e)) * step(e, th);
-    vec2 cr = vec2(dx - lean * th, (e - th) * 1.5);
-    float ang = atan(cr.y, cr.x);
-    float rad = 0.0085 * (0.4 + 0.6 * pow(abs(sin(ang * 3.5 + pc)), 0.6));
-    float crown = smoothstep(rad + aa, rad - aa, length(cr));
-    float palmMask = palmOn * max(trunk, crown) * base * step(0.01, uPalms);
-
-    // perspectiva atmosférica: la base de las siluetas se pierde en la bruma
-    float sil = max(cityMask, palmMask) * mix(0.3, 1.0, smoothstep(0.0, 0.014, e));
-    col = mix(col, silCol, sil * 0.9);
-
-    // Ventanas encendidas dentro de los bloques
-    vec2 wg = vec2(u * 1680.0, e * 380.0);
-    vec2 wf = abs(fract(wg) - 0.5);
-    float lit = step(0.9, hash(floor(wg))) * step(wf.x, 0.3) * step(wf.y, 0.25);
-    float inside = step(0.003, e) * step(e, cityH - 0.003) * cityMask;
-    col += uWindowColor * lit * inside * uWindows * 0.3;
 
     // Estrellas (sólo visibles al orbitar bajo)
     vec2 sc = floor(vec2(u * 6000.0, d.y * 1000.0));
@@ -614,9 +573,13 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
         if (disposed) { tex.dispose(); return; }
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
-        tex.minFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
-        tex.generateMipmaps = false;
+        tex.generateMipmaps = true;
+        const maxAniso = renderer && renderer.capabilities && renderer.capabilities.getMaxAnisotropy
+          ? Math.min(8, renderer.capabilities.getMaxAnisotropy())
+          : 1;
+        tex.anisotropy = maxAniso;
         if ("colorSpace" in tex && THREE.NoColorSpace !== undefined) {
           tex.colorSpace = THREE.NoColorSpace;
         }
@@ -629,8 +592,8 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
       () => { /* capa opcional: el cielo procedural funciona sin textura */ }
     );
   }
-  loadOptionalLayer("./assets/caribbean-clouds.png", skyUniforms.uCloudTex, skyUniforms.uCloudReady);
-  loadOptionalLayer("./assets/barranquilla-horizon.png", skyUniforms.uHorizonTex, skyUniforms.uHorizonReady);
+  loadOptionalLayer("./assets/caribbean-clouds.png?v=20261206d", skyUniforms.uCloudTex, skyUniforms.uCloudReady);
+  loadOptionalLayer("./assets/barranquilla-horizon.png?v=20261206d", skyUniforms.uHorizonTex, skyUniforms.uHorizonReady);
   const skyGeo = new THREE.SphereGeometry(SKY_RADIUS, 48, 24);
   const skyMat = new THREE.ShaderMaterial({
     uniforms: skyUniforms,
