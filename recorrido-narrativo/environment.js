@@ -8,6 +8,7 @@
    Contrato (main.js):
      ERAS                 datos por parada (colores en hex sRGB)
      paletteFor(slug)  -> { accent, terra } para las variables CSS de :root
+     scrimFor(slug)    -> color de sombra profunda (#rrggbb) para los velos de interfaz
      createEnvironment({ THREE, scene, renderer, camera, lights, ground, rings, reduced })
                        -> { setStop(slug, { instant }), update(dt, elapsed), dispose() }
 
@@ -15,231 +16,250 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   DATOS DE ÉPOCA
-   sky.zenith/horizon: degradado; sky.low: bruma bajo el horizonte (= color de niebla).
+   DATOS DE ÉPOCA — Caribe vivo por hora del día
+   sky.zenith/horizon: degradado vivo; sky.low: bruma bajo el horizonte (= color de niebla).
    sun: resplandor en el cielo (az en grados desde +z hacia +x; el sobre el horizonte
         visual). El contraluz (rim) sale de ese mismo azimut.
+   scrim: tinte oscuro de sombra (luminancia < 0,035) para contraste > 7:1 en la interfaz.
    horizon: siluetas lejanas — agua, ciudad, palmas, ventanas encendidas y perfiles
             de época (steps: retranqueos déco, spires: campanarios, stacks: chimeneas).
    light: luces existentes de main.js [color, intensidad, (azimut, elevación)].
    particles: un único sistema de puntos; height = fracción de 6 m de altura.
-   palette: --accent y --terra (contraste ≥ 4,5:1 sobre #0e1319).
+   palette: --accent y --terra (contraste ≥ 4,5:1 sobre #0e1319 y sobre era.scrim).
    ------------------------------------------------------------ */
 
 export const ERAS = Object.freeze({
   "estacion-montoya": {
-    mood: "Alba de albúmina sobre el Magdalena, bruma de carbón",
-    sky: { zenith: "#1e2029", horizon: "#74533a", low: "#2a231e", stars: 0 },
-    sun: { color: "#ffb877", az: 222, el: -1, strength: 0.48, size: 7, disc: 0 },
-    horizon: { water: 0.75, city: 0.22, palms: 0.18, windows: 0, windowColor: "#ffc27a", steps: 0, spires: 0.15, stacks: 0.8 },
+    mood: "Alba coral y ámbar sobre el Magdalena",
+    sky: { zenith: "#2c5385", horizon: "#f29a63", low: "#593b37", stars: 0 },
+    sun: { color: "#ffe099", az: 222, el: 4, strength: 0.68, size: 6, disc: 0.35 },
+    scrim: "#1a1316",
+    horizon: { water: 0.85, city: 0.22, palms: 0.24, windows: 0, windowColor: "#ffc27a", steps: 0, spires: 0.15, stacks: 0.8 },
     light: {
-      exposure: 1.02,
-      hemi: ["#d9c3a4", "#3a2a1f", 0.64],
-      key: ["#ffe2bd", 2.7, 66, 40],
-      rim: ["#ffae6a", 1.45],
-      fill: ["#8e9fb5", 0.46],
+      exposure: 1.06,
+      hemi: ["#f2d6b6", "#4f3729", 0.76],
+      key: ["#ffe8c4", 2.9, 64, 40],
+      rim: ["#ffbb78", 1.55],
+      fill: ["#7ba8d4", 0.56],
     },
-    ground: "#f1dcc6",
-    particles: { color: "#cdb59a", density: 0.6, size: 18, opacity: 0.035, twinkle: 0, turbulence: 0.45, height: 0.8, drift: [0.22, 0.1, 0.06] },
-    palette: { accent: "#d8a868", terra: "#c98256" },
+    ground: "#f0dcc4",
+    particles: { color: "#f2cfa8", density: 0.55, size: 16, opacity: 0.04, twinkle: 0, turbulence: 0.45, height: 0.75, drift: [0.22, 0.1, 0.06] },
+    palette: { accent: "#f0b868", terra: "#e88a68" },
   },
   "iglesia-san-nicolas": {
-    mood: "Crepúsculo violeta de barrio, calor de vela y campanario",
-    sky: { zenith: "#16142a", horizon: "#5a3b5d", low: "#231b27", stars: 0.45 },
-    sun: { color: "#ff9a6a", az: 236, el: -3, strength: 0.45, size: 6, disc: 0 },
-    horizon: { water: 0, city: 0.45, palms: 0.32, windows: 0.4, windowColor: "#ffbf73", steps: 0, spires: 1, stacks: 0 },
+    mood: "Atardecer buganvilla y naranja de barrio",
+    sky: { zenith: "#3e2d78", horizon: "#e67b8f", low: "#3d223c", stars: 0.25 },
+    sun: { color: "#ffbe73", az: 236, el: 2, strength: 0.62, size: 6, disc: 0.2 },
+    scrim: "#191024",
+    horizon: { water: 0, city: 0.45, palms: 0.35, windows: 0.45, windowColor: "#ffc678", steps: 0, spires: 1, stacks: 0 },
     light: {
-      exposure: 1.02,
-      hemi: ["#b9a6d0", "#3a2826", 0.62],
-      key: ["#ffdcb6", 2.65, 54, 44],
-      rim: ["#ff9a68", 1.55],
-      fill: ["#8a86c8", 0.56],
+      exposure: 1.05,
+      hemi: ["#d9b4dc", "#472c32", 0.72],
+      key: ["#ffe0bc", 2.8, 54, 44],
+      rim: ["#ffa670", 1.65],
+      fill: ["#8f8cd8", 0.62],
     },
-    ground: "#e6d4dc",
-    particles: { color: "#ffc77a", density: 0.4, size: 1.5, opacity: 0.55, twinkle: 0.9, turbulence: 0.55, height: 0.55, drift: [0.03, 0.02, 0.02] },
-    palette: { accent: "#e2ab70", terra: "#c98aa8" },
+    ground: "#ebd4dc",
+    particles: { color: "#ffd085", density: 0.42, size: 1.5, opacity: 0.52, twinkle: 0.85, turbulence: 0.52, height: 0.55, drift: [0.03, 0.02, 0.02] },
+    palette: { accent: "#f2b878", terra: "#e394b4" },
   },
   "antigua-aduana": {
-    mood: "Mañana plateada sobre el agua, luz de peltre",
-    sky: { zenith: "#1c2632", horizon: "#545f6b", low: "#222a32", stars: 0 },
-    sun: { color: "#e6edf2", az: 205, el: 7, strength: 0.34, size: 4, disc: 0 },
-    horizon: { water: 1, city: 0.18, palms: 0.1, windows: 0, windowColor: "#ffd9a0", steps: 0, spires: 0.2, stacks: 0.45 },
+    mood: "Mañana turquesa en Bocas de Ceniza",
+    sky: { zenith: "#1b6b93", horizon: "#8ed3d6", low: "#295264", stars: 0 },
+    sun: { color: "#fff6dc", az: 205, el: 16, strength: 0.48, size: 4.5, disc: 0.15 },
+    scrim: "#0c1b24",
+    horizon: { water: 1, city: 0.2, palms: 0.18, windows: 0, windowColor: "#ffd9a0", steps: 0, spires: 0.2, stacks: 0.45 },
     light: {
-      exposure: 1.03,
-      hemi: ["#cfdbe6", "#2f2e2c", 0.78],
-      key: ["#f6f3ec", 2.65, 38, 46],
-      rim: ["#dfe7ee", 1.2],
-      fill: ["#97b0c8", 0.6],
+      exposure: 1.07,
+      hemi: ["#bfe8f0", "#3a403c", 0.86],
+      key: ["#fff8ea", 2.85, 38, 48],
+      rim: ["#d6f2f5", 1.3],
+      fill: ["#74c2d4", 0.68],
     },
-    ground: "#dfe4ea",
-    particles: { color: "#c9d6e0", density: 0.85, size: 26, opacity: 0.028, twinkle: 0, turbulence: 0.5, height: 0.32, drift: [0.24, 0, 0.08] },
-    palette: { accent: "#cdb98f", terra: "#a3b4c2" },
+    ground: "#dfe9eb",
+    particles: { color: "#d6f2f5", density: 0.75, size: 22, opacity: 0.032, twinkle: 0, turbulence: 0.48, height: 0.34, drift: [0.24, 0, 0.08] },
+    palette: { accent: "#e2ca8a", terra: "#85cbd4" },
   },
   "banco-dugand": {
-    mood: "Mediodía de piedra: sombras nítidas, luz contenida",
-    sky: { zenith: "#1a2a3b", horizon: "#56636f", low: "#232a31", stars: 0 },
-    sun: { color: "#fff4e0", az: 212, el: 26, strength: 0.26, size: 3, disc: 0 },
-    horizon: { water: 0, city: 0.6, palms: 0.14, windows: 0, windowColor: "#ffd9a0", steps: 0.3, spires: 0.2, stacks: 0 },
+    mood: "Mediodía azul Caribe y cal dorada",
+    sky: { zenith: "#1f5fa8", horizon: "#97c8e8", low: "#35536e", stars: 0 },
+    sun: { color: "#fff9e6", az: 212, el: 28, strength: 0.42, size: 4, disc: 0.1 },
+    scrim: "#0e1a29",
+    horizon: { water: 0, city: 0.6, palms: 0.16, windows: 0, windowColor: "#ffd9a0", steps: 0.3, spires: 0.2, stacks: 0 },
     light: {
-      exposure: 1.04,
-      hemi: ["#d6e4f2", "#3a3026", 0.76],
-      key: ["#fff6ea", 3.05, 44, 60],
-      rim: ["#ffe4bf", 1.1],
-      fill: ["#8fb0d0", 0.52],
+      exposure: 1.08,
+      hemi: ["#c8e4fc", "#4a3e30", 0.88],
+      key: ["#fffaf0", 3.15, 44, 60],
+      rim: ["#ffebb8", 1.2],
+      fill: ["#7db4e0", 0.64],
     },
-    ground: "#ece6dc",
-    particles: { color: "#fff0d2", density: 0.45, size: 0.9, opacity: 0.38, twinkle: 0.15, turbulence: 0.3, height: 0.7, drift: [0.03, 0.015, 0.02] },
-    palette: { accent: "#dcb35c", terra: "#cf8a5c" },
+    ground: "#f0e8da",
+    particles: { color: "#fff4d8", density: 0.4, size: 0.9, opacity: 0.34, twinkle: 0.12, turbulence: 0.28, height: 0.7, drift: [0.03, 0.015, 0.02] },
+    palette: { accent: "#ecc268", terra: "#e2986b" },
   },
   "hotel-el-prado": {
-    mood: "Hora dorada de jardín: palmas y reflejos turquesa",
-    sky: { zenith: "#1a2532", horizon: "#86593a", low: "#1f2724", stars: 0 },
-    sun: { color: "#ffb54d", az: 226, el: 1, strength: 0.6, size: 7, disc: 0.3 },
-    horizon: { water: 0.32, city: 0.08, palms: 1, windows: 0, windowColor: "#ffc27a", steps: 0.2, spires: 0, stacks: 0 },
+    mood: "Hora dorada de jardín: turquesa, palma y oro",
+    sky: { zenith: "#1f7a8c", horizon: "#f4b860", low: "#2c4e4a", stars: 0 },
+    sun: { color: "#ffdf85", az: 226, el: 7, strength: 0.72, size: 6.5, disc: 0.4 },
+    scrim: "#0d1d1c",
+    horizon: { water: 0.35, city: 0.08, palms: 1, windows: 0, windowColor: "#ffc27a", steps: 0.2, spires: 0, stacks: 0 },
     light: {
-      exposure: 1.04,
-      hemi: ["#bfe3da", "#3b3423", 0.66],
-      key: ["#ffe2b0", 2.9, 62, 40],
-      rim: ["#ffa64a", 1.7],
-      fill: ["#5fb8b0", 0.6],
+      exposure: 1.08,
+      hemi: ["#bfece2", "#473d28", 0.78],
+      key: ["#ffe8b8", 3.05, 62, 42],
+      rim: ["#ffc05c", 1.75],
+      fill: ["#5ec8be", 0.68],
     },
-    ground: "#e2ead8",
-    particles: { color: "#ffd27a", density: 0.55, size: 1.3, opacity: 0.42, twinkle: 0.55, turbulence: 0.5, height: 0.6, drift: [0.06, 0.03, 0.03] },
-    palette: { accent: "#e3b04b", terra: "#6cbcab" },
+    ground: "#eae9d4",
+    particles: { color: "#ffdc85", density: 0.55, size: 1.3, opacity: 0.42, twinkle: 0.5, turbulence: 0.48, height: 0.62, drift: [0.06, 0.03, 0.03] },
+    palette: { accent: "#f0be58", terra: "#72d1be" },
   },
   "estadio-romelio-martinez": {
-    mood: "Tarde larga de estadio: reflectores tibios, polvo de fiesta",
-    sky: { zenith: "#1c1f2c", horizon: "#784b34", low: "#2a221e", stars: 0 },
-    sun: { color: "#ff9c55", az: 244, el: 2, strength: 0.55, size: 6, disc: 0 },
-    horizon: { water: 0, city: 0.35, palms: 0.35, windows: 0.15, windowColor: "#ffd08a", steps: 0.3, spires: 0, stacks: 0.35 },
+    mood: "Tarde soleada de fútbol y brisa naranja",
+    sky: { zenith: "#2466a3", horizon: "#f2a55e", low: "#4d382c", stars: 0 },
+    sun: { color: "#ffd27a", az: 244, el: 9, strength: 0.65, size: 6, disc: 0.25 },
+    scrim: "#1a1412",
+    horizon: { water: 0, city: 0.35, palms: 0.38, windows: 0.12, windowColor: "#ffd08a", steps: 0.3, spires: 0, stacks: 0.35 },
     light: {
-      exposure: 1.04,
-      hemi: ["#e0cdb4", "#3c2c22", 0.68],
-      key: ["#ffe6c2", 2.9, 56, 45],
-      rim: ["#ffb067", 1.6],
-      fill: ["#9aa9c8", 0.5],
+      exposure: 1.07,
+      hemi: ["#ebd8bc", "#4a3628", 0.78],
+      key: ["#ffebd0", 3.05, 56, 46],
+      rim: ["#ffbd6e", 1.65],
+      fill: ["#82b0dc", 0.6],
     },
-    ground: "#efdcc8",
-    particles: { color: "#e8c38f", density: 0.85, size: 1.6, opacity: 0.24, twinkle: 0.1, turbulence: 0.55, height: 0.55, drift: [0.15, 0.08, 0.1] },
-    palette: { accent: "#e8a948", terra: "#d97a4e" },
+    ground: "#f2ddc4",
+    particles: { color: "#f2ce96", density: 0.8, size: 1.5, opacity: 0.26, twinkle: 0.1, turbulence: 0.55, height: 0.55, drift: [0.16, 0.08, 0.1] },
+    palette: { accent: "#f2b858", terra: "#e88a62" },
   },
   "cine-rex": {
-    mood: "Noche de estreno: marquesina roja y ámbar bajo cielo azul hondo",
-    sky: { zenith: "#0b1024", horizon: "#2e2340", low: "#161420", stars: 0.75 },
-    sun: { color: "#ff6a3d", az: 214, el: -4, strength: 0.5, size: 4, disc: 0 },
-    horizon: { water: 0, city: 0.7, palms: 0.2, windows: 0.85, windowColor: "#ffb067", steps: 0.8, spires: 0, stacks: 0 },
-    light: {
-      exposure: 1.0,
-      hemi: ["#7f93c9", "#3a2620", 0.56],
-      key: ["#ffd9b0", 2.6, 50, 42],
-      rim: ["#ff8a5c", 1.4],
-      fill: ["#6f86d6", 0.62],
-    },
-    ground: "#c3c3dc",
-    particles: { color: "#ff9a5a", density: 0.32, size: 2.1, opacity: 0.36, twinkle: 0.85, turbulence: 0.35, height: 0.6, drift: [0.02, 0.03, 0.01] },
-    palette: { accent: "#f0a35e", terra: "#e0675c" },
-  },
-  "edificio-scadta": {
-    mood: "Cielo alto y despejado: azul de aviación, contraluz frío y limpio",
-    sky: { zenith: "#142a45", horizon: "#4a6c8b", low: "#1c2733", stars: 0 },
-    sun: { color: "#f2f6ff", az: 202, el: 14, strength: 0.34, size: 4, disc: 0 },
-    horizon: { water: 0, city: 0.28, palms: 0.22, windows: 0, windowColor: "#ffd9a0", steps: 0.5, spires: 0, stacks: 0.2 },
-    light: {
-      exposure: 1.04,
-      hemi: ["#cfe6ff", "#2e3036", 0.78],
-      key: ["#f4f7ff", 3.0, 40, 56],
-      rim: ["#cfe2ff", 1.5],
-      fill: ["#9cc0ea", 0.6],
-    },
-    ground: "#dce6f0",
-    particles: { color: "#dceaff", density: 0.3, size: 0.9, opacity: 0.3, twinkle: 0, turbulence: 0.2, height: 0.9, drift: [0.9, 0.02, 0.2] },
-    palette: { accent: "#d7b26a", terra: "#7fb0d6" },
-  },
-  "intendencia-fluvial": {
-    mood: "Bruma de río: humedad verdeazul, luz suave y difusa",
-    sky: { zenith: "#17262b", horizon: "#405957", low: "#1d2a2a", stars: 0 },
-    sun: { color: "#d8efe6", az: 208, el: 8, strength: 0.25, size: 3, disc: 0 },
-    horizon: { water: 1, city: 0.14, palms: 0.26, windows: 0, windowColor: "#ffd9a0", steps: 0.3, spires: 0, stacks: 0.5 },
-    light: {
-      exposure: 1.03,
-      hemi: ["#c4e0da", "#2c302a", 0.86],
-      key: ["#eef6f2", 2.45, 46, 50],
-      rim: ["#cfe8e0", 1.15],
-      fill: ["#86b8b0", 0.62],
-    },
-    ground: "#d6e6e0",
-    particles: { color: "#b8d8d0", density: 0.95, size: 28, opacity: 0.032, twinkle: 0, turbulence: 0.6, height: 0.3, drift: [0.2, 0, 0.08] },
-    palette: { accent: "#cdb57c", terra: "#79b5a6" },
-  },
-  "teatro-colon": {
-    mood: "Noche de gala: oro cálido de sala contra cielo índigo",
-    sky: { zenith: "#0f1430", horizon: "#3a2c4a", low: "#1a1722", stars: 0.5 },
-    sun: { color: "#ffb24a", az: 220, el: -3, strength: 0.5, size: 5, disc: 0 },
-    horizon: { water: 0, city: 0.55, palms: 0.25, windows: 0.9, windowColor: "#ffc46e", steps: 0.5, spires: 0.3, stacks: 0 },
+    mood: "Noche eléctrica de estreno: añil, carmesí y ámbar",
+    sky: { zenith: "#16205c", horizon: "#8c335e", low: "#261633", stars: 0.7 },
+    sun: { color: "#ff7e52", az: 214, el: -2, strength: 0.58, size: 4.5, disc: 0 },
+    scrim: "#140e24",
+    horizon: { water: 0, city: 0.7, palms: 0.22, windows: 0.9, windowColor: "#ffb86c", steps: 0.8, spires: 0, stacks: 0 },
     light: {
       exposure: 1.02,
-      hemi: ["#8c9ad8", "#3d2c1f", 0.6],
-      key: ["#ffdcab", 2.75, 52, 44],
-      rim: ["#ffb04d", 1.6],
-      fill: ["#6a7fd0", 0.62],
+      hemi: ["#8fa4e0", "#42282c", 0.64],
+      key: ["#ffdfb8", 2.7, 50, 42],
+      rim: ["#ff8e66", 1.55],
+      fill: ["#7d92e6", 0.66],
     },
-    ground: "#d8cfd8",
-    particles: { color: "#ffd480", density: 0.5, size: 1.1, opacity: 0.5, twinkle: 1, turbulence: 0.25, height: 0.85, drift: [0.01, -0.12, 0.01] },
-    palette: { accent: "#e6b45a", terra: "#d98a7e" },
+    ground: "#c8c2de",
+    particles: { color: "#ffa866", density: 0.35, size: 2.0, opacity: 0.4, twinkle: 0.85, turbulence: 0.35, height: 0.6, drift: [0.02, 0.03, 0.01] },
+    palette: { accent: "#f5b06e", terra: "#eb7c74" },
+  },
+  "edificio-scadta": {
+    mood: "Cielo alto de aviación: azul cobalto y nubes blancas",
+    sky: { zenith: "#1657b0", horizon: "#88c9f2", low: "#2a4e73", stars: 0 },
+    sun: { color: "#ffffff", az: 202, el: 22, strength: 0.48, size: 4, disc: 0.15 },
+    scrim: "#0c1829",
+    horizon: { water: 0, city: 0.28, palms: 0.22, windows: 0, windowColor: "#ffd9a0", steps: 0.5, spires: 0, stacks: 0.2 },
+    light: {
+      exposure: 1.09,
+      hemi: ["#c8e6ff", "#383e48", 0.88],
+      key: ["#f7faff", 3.1, 40, 56],
+      rim: ["#d8ecff", 1.5],
+      fill: ["#88bcf2", 0.68],
+    },
+    ground: "#dde8f5",
+    particles: { color: "#e6f2ff", density: 0.32, size: 0.9, opacity: 0.32, twinkle: 0, turbulence: 0.2, height: 0.9, drift: [0.9, 0.02, 0.2] },
+    palette: { accent: "#e8c47a", terra: "#8bc2eb" },
+  },
+  "intendencia-fluvial": {
+    mood: "Brisa esmeralda y turquesa del Magdalena",
+    sky: { zenith: "#146e78", horizon: "#7fd4be", low: "#214f4c", stars: 0 },
+    sun: { color: "#e8fff4", az: 208, el: 14, strength: 0.44, size: 4.5, disc: 0.1 },
+    scrim: "#0b1c1b",
+    horizon: { water: 1, city: 0.14, palms: 0.3, windows: 0, windowColor: "#ffd9a0", steps: 0.3, spires: 0, stacks: 0.5 },
+    light: {
+      exposure: 1.07,
+      hemi: ["#c2ede2", "#35403a", 0.9],
+      key: ["#f4fcf8", 2.75, 46, 50],
+      rim: ["#d2f5ea", 1.25],
+      fill: ["#76cbbd", 0.68],
+    },
+    ground: "#d6ebe4",
+    particles: { color: "#c8efe4", density: 0.85, size: 24, opacity: 0.034, twinkle: 0, turbulence: 0.58, height: 0.32, drift: [0.2, 0, 0.08] },
+    palette: { accent: "#e0c888", terra: "#7fd6bf" },
+  },
+  "teatro-colon": {
+    mood: "Noche de gala en el Paseo: zafiro, orquídea y oro",
+    sky: { zenith: "#1c286b", horizon: "#7a4482", low: "#281b3d", stars: 0.55 },
+    sun: { color: "#ffc461", az: 220, el: -1, strength: 0.58, size: 5, disc: 0 },
+    scrim: "#141229",
+    horizon: { water: 0, city: 0.55, palms: 0.25, windows: 0.95, windowColor: "#ffcc75", steps: 0.5, spires: 0.3, stacks: 0 },
+    light: {
+      exposure: 1.03,
+      hemi: ["#9ea8e4", "#443028", 0.68],
+      key: ["#ffe2b8", 2.8, 52, 44],
+      rim: ["#ffc05c", 1.65],
+      fill: ["#788ee0", 0.66],
+    },
+    ground: "#dad0e2",
+    particles: { color: "#ffdc8c", density: 0.5, size: 1.1, opacity: 0.5, twinkle: 1, turbulence: 0.25, height: 0.85, drift: [0.01, -0.12, 0.01] },
+    palette: { accent: "#f0c068", terra: "#e69890" },
   },
   "edificio-garcia": {
-    mood: "Vértigo de atardecer en el Paseo Bolívar: magenta y ámbar",
-    sky: { zenith: "#1a1530", horizon: "#843d50", low: "#2a1b23", stars: 0.1 },
-    sun: { color: "#ff8a4a", az: 230, el: 0, strength: 0.72, size: 7, disc: 0.5 },
-    horizon: { water: 0, city: 0.8, palms: 0.4, windows: 0.2, windowColor: "#ffb067", steps: 1, spires: 0, stacks: 0 },
+    mood: "Vértigo tropical al atardecer: púrpura, coral y mandarina",
+    sky: { zenith: "#4c287a", horizon: "#f26b7a", low: "#4d2336", stars: 0.08 },
+    sun: { color: "#ffb84d", az: 230, el: 4, strength: 0.78, size: 6.5, disc: 0.45 },
+    scrim: "#1d101b",
+    horizon: { water: 0, city: 0.8, palms: 0.4, windows: 0.22, windowColor: "#ffb86c", steps: 1, spires: 0, stacks: 0 },
     light: {
-      exposure: 1.03,
-      hemi: ["#e0b8c8", "#3a2424", 0.66],
-      key: ["#ffd8b8", 2.85, 58, 42],
-      rim: ["#ff7a5c", 1.8],
-      fill: ["#8a86c8", 0.55],
+      exposure: 1.06,
+      hemi: ["#ecc0d4", "#4a2c2e", 0.74],
+      key: ["#ffe0c2", 2.95, 58, 42],
+      rim: ["#ff8a62", 1.85],
+      fill: ["#9c8ed8", 0.6],
     },
-    ground: "#ecd6da",
-    particles: { color: "#ffb27a", density: 0.5, size: 1.4, opacity: 0.22, twinkle: 0.2, turbulence: 0.35, height: 0.75, drift: [0.05, 0.25, 0.03] },
-    palette: { accent: "#eba25a", terra: "#de7f97" },
+    ground: "#f2d6d9",
+    particles: { color: "#ffbe85", density: 0.5, size: 1.4, opacity: 0.24, twinkle: 0.2, turbulence: 0.35, height: 0.75, drift: [0.05, 0.25, 0.03] },
+    palette: { accent: "#f5b068", terra: "#eb8da8" },
   },
   "bellas-artes": {
-    mood: "Tarde tropical amable: ocre y teja",
-    sky: { zenith: "#1d2430", horizon: "#765839", low: "#2a231c", stars: 0 },
-    sun: { color: "#ffd08a", az: 210, el: 8, strength: 0.45, size: 6, disc: 0 },
-    horizon: { water: 0, city: 0.45, palms: 0.6, windows: 0, windowColor: "#ffc27a", steps: 0.3, spires: 0.3, stacks: 0 },
+    mood: "Tarde soleada de El Prado: azul cálido, ocre y teja",
+    sky: { zenith: "#2d6e9e", horizon: "#efb978", low: "#4f3e2e", stars: 0 },
+    sun: { color: "#ffe19c", az: 210, el: 12, strength: 0.56, size: 5.5, disc: 0.2 },
+    scrim: "#1a1510",
+    horizon: { water: 0, city: 0.45, palms: 0.62, windows: 0, windowColor: "#ffc27a", steps: 0.3, spires: 0.3, stacks: 0 },
     light: {
-      exposure: 1.04,
-      hemi: ["#d8d0b8", "#3d2e22", 0.72],
-      key: ["#fff0d6", 2.95, 48, 50],
-      rim: ["#ffbf7a", 1.35],
-      fill: ["#8fb0c8", 0.55],
+      exposure: 1.07,
+      hemi: ["#e6dfc4", "#4a3828", 0.82],
+      key: ["#fff3dc", 3.05, 48, 50],
+      rim: ["#ffcc82", 1.45],
+      fill: ["#84b4d8", 0.62],
     },
-    ground: "#f0e2cc",
-    particles: { color: "#e6b874", density: 0.55, size: 1.3, opacity: 0.24, twinkle: 0.1, turbulence: 0.45, height: 0.6, drift: [0.1, 0.03, 0.06] },
-    palette: { accent: "#d9a24e", terra: "#d4825a" },
+    ground: "#f2e2c9",
+    particles: { color: "#f0c886", density: 0.52, size: 1.3, opacity: 0.26, twinkle: 0.1, turbulence: 0.45, height: 0.6, drift: [0.1, 0.03, 0.06] },
+    palette: { accent: "#e8b460", terra: "#e0926c" },
   },
   "caja-agraria": {
-    mood: "Hora azul Kodachrome: claridad fría de fluorescente",
-    sky: { zenith: "#0f1e3a", horizon: "#2f5276", low: "#172030", stars: 0.3 },
-    sun: { color: "#ffa66a", az: 240, el: -5, strength: 0.32, size: 8, disc: 0 },
-    horizon: { water: 0, city: 1, palms: 0.12, windows: 1, windowColor: "#e2ecff", steps: 0.2, spires: 0, stacks: 0 },
+    mood: "Claridad modernista Kodachrome: azul cerúleo y sol dorado",
+    sky: { zenith: "#1b4e96", horizon: "#6fb3d9", low: "#263f5c", stars: 0.1 },
+    sun: { color: "#ffd08a", az: 240, el: 8, strength: 0.5, size: 6, disc: 0.15 },
+    scrim: "#0d1726",
+    horizon: { water: 0, city: 1, palms: 0.14, windows: 0.55, windowColor: "#e6f0ff", steps: 0.2, spires: 0, stacks: 0 },
     light: {
-      exposure: 1.03,
-      hemi: ["#a8c4f0", "#2a2c34", 0.72],
-      key: ["#eef3ff", 2.7, 42, 52],
-      rim: ["#ffb27a", 1.25],
-      fill: ["#7fa6e8", 0.7],
+      exposure: 1.08,
+      hemi: ["#bad8fc", "#343a48", 0.84],
+      key: ["#f4f8ff", 2.95, 42, 52],
+      rim: ["#ffc484", 1.35],
+      fill: ["#7db2f0", 0.72],
     },
-    ground: "#d2dcee",
-    particles: { color: "#cfe0ff", density: 0.25, size: 0.9, opacity: 0.32, twinkle: 0.3, turbulence: 0.2, height: 0.8, drift: [0.02, 0.01, 0.015] },
-    palette: { accent: "#d2b47c", terra: "#6fb4cf" },
+    ground: "#d8e4f2",
+    particles: { color: "#d8e8ff", density: 0.28, size: 0.9, opacity: 0.32, twinkle: 0.25, turbulence: 0.2, height: 0.8, drift: [0.02, 0.01, 0.015] },
+    palette: { accent: "#e2c488", terra: "#7cc2de" },
   },
 });
 
 export function paletteFor(slug) {
   const era = ERAS[slug];
   return era ? { ...era.palette } : null;
+}
+
+export function scrimFor(slug) {
+  const era = ERAS[slug];
+  return era ? era.scrim : null;
 }
 
 /* ------------------------------------------------------------
@@ -249,7 +269,7 @@ export function paletteFor(slug) {
 const DURATION = 1.9;          // s, fundido entre épocas
 // Horizonte visual: un plano que pasa por la cámara (se proyecta como línea recta) inclinado
 // para apoyarse justo sobre el borde más lejano del pedestal. Margen en radianes.
-const HORIZON_MARGIN = 0.05;
+const HORIZON_MARGIN = 0.012;
 const SKY_RADIUS = 50;         // < camera.far (100)
 const KEY_RADIUS = 11;         // distancia original de la luz principal
 const RIM_RADIUS = 9.6;
@@ -278,11 +298,21 @@ const SKY_FRAG = /* glsl */ `
   uniform vec3 uSunDir;
   uniform float uSunStrength, uSunSize, uDisc;
   uniform float uWater, uCity, uPalms, uWindows, uStars, uSteps, uSpires, uStacks;
+  uniform sampler2D uCloudTex, uHorizonTex;
+  uniform float uCloudReady, uHorizonReady;
   uniform vec3 uHorizonN;  // normal del plano de horizonte visual
   uniform float uTime;
   varying vec3 vDir;
 
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+  float vnoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 w = f * f * (3.0 - 2.0 * f);
+    float a = hash(i), b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, w.x), mix(c, d, w.x), w.y);
+  }
 
   void main() {
     vec3 d = normalize(vDir);
@@ -290,11 +320,12 @@ const SKY_FRAG = /* glsl */ `
     float u = atan(d.x, d.z) / 6.2831853 + 0.5; // azimut en [0, 1)
     float aa = max(fwidth(e), 0.0004);
 
-    // Degradado vertical y bruma bajo el horizonte (= color de niebla)
-    float up = clamp(e / 0.5, 0.0, 1.0);
-    vec3 col = mix(uHorizon, uZenith, pow(up, 0.55));
-    float below = smoothstep(0.0, -0.045, e);
-    col = mix(col, uLow, below);
+    // Degradado vertical y bruma bajo el horizonte (fusión suave hacia el pedestal)
+    float up = clamp(e / 0.34, 0.0, 1.0);
+    vec3 col = mix(uHorizon, uZenith, pow(up, 0.58));
+    float below = smoothstep(0.025, -0.095, e);
+    vec3 mistFloor = mix(uHorizon, uLow, 0.52);
+    col = mix(col, mistFloor, below);
 
     // Resplandor solar / lunar / de marquesina
     float s = max(dot(d, uSunDir), 0.0);
@@ -306,16 +337,59 @@ const SKY_FRAG = /* glsl */ `
     col += uSunColor * uSunStrength * (halo + glow + band + core) * (1.0 - below);
     col += uSunColor * smoothstep(0.99986, 0.99993, s) * uDisc * (1.0 - below);
 
-    // Agua: banda bajo el horizonte con estela hacia el sol
+    // Nubes alisias del Caribe (capa de textura opcional + veladura procedural de respaldo)
+    float cloudV = clamp((e - 0.01) / (0.38 - 0.01), 0.0, 1.0);
+    float cloudBand = smoothstep(0.01, 0.055, e) * (1.0 - smoothstep(0.28, 0.38, e)) * (1.0 - below);
+    float dayFactor = clamp(1.0 - uStars * 0.78, 0.22, 1.0);
+    vec3 cloudTop = mix(uHorizon, vec3(1.0), 0.45) + uSunColor * 0.35 * (0.3 + 0.7 * s);
+    vec3 cloudBelly = mix(uZenith, uHorizon, 0.55);
+    vec3 moonTop = mix(uZenith, uHorizon, 0.65) + uSunColor * 0.12 * (0.25 + 0.75 * s);
+    vec3 moonBelly = mix(uLow, uZenith, 0.55);
+    vec3 topCol = mix(moonTop, cloudTop, dayFactor);
+    vec3 bellyCol = mix(moonBelly, cloudBelly, dayFactor);
+    if (uCloudReady > 0.5) {
+      vec4 cSample = texture2D(uCloudTex, vec2(u + uTime * 0.0028, cloudV));
+      float cLuma = dot(cSample.rgb, vec3(0.299, 0.587, 0.114));
+      float cMask = cSample.a * smoothstep(0.02, 0.14, cLuma) * cloudBand;
+      float litMix = clamp(mix(cloudV, cLuma, 0.6) * (0.72 + 0.28 * s), 0.0, 1.0);
+      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.18, 0.85, litMix));
+      col = mix(col, cloudCol, cMask * mix(0.32, 0.72, dayFactor));
+    } else if (cloudBand > 0.001) {
+      vec2 cp = vec2((u + uTime * 0.0028) * 10.0, cloudV * 4.5);
+      float wisp = vnoise(cp) * 0.65 + vnoise(cp * 2.1 + vec2(3.7, 1.9)) * 0.35;
+      float pMask = smoothstep(0.52, 0.84, wisp) * cloudBand;
+      vec3 cloudCol = mix(bellyCol, topCol, smoothstep(0.2, 0.85, cloudV * 0.7 + wisp * 0.3));
+      col = mix(col, cloudCol, pMask * mix(0.12, 0.28, dayFactor));
+    }
+
+    // Agua del Magdalena: reflejo turquesa/dorado del cielo vivo + estela solar
     float sunU = atan(uSunDir.x, uSunDir.z) / 6.2831853 + 0.5;
     float du = abs(fract(u - sunU + 0.5) - 0.5);
-    float waterBand = smoothstep(-0.044, -0.012, e) * smoothstep(0.002, -0.002, e);
-    float shimmer = 0.55 + 0.45 * sin(e * 900.0 + uTime * 1.4 + sin(u * 260.0) * 2.0);
-    col = mix(col, uHorizon * 0.75, uWater * waterBand * 0.55);
-    col += uSunColor * uSunStrength * uWater * waterBand * exp(-du * 40.0) * shimmer * 0.5;
+    float waterBand = smoothstep(-0.048, -0.010, e) * smoothstep(0.002, -0.002, e);
+    float waveA = sin(e * 860.0 + uTime * 1.35 + sin(u * 240.0 + uTime * 0.3) * 2.2);
+    float waveB = sin(e * 1420.0 - uTime * 0.95 + cos(u * 380.0) * 1.6);
+    float shimmer = 0.52 + 0.30 * waveA + 0.18 * waveB;
+    float depthT = clamp((-e) / 0.045, 0.0, 1.0);
+    vec3 skyReflect = mix(uHorizon * 0.92, mix(uZenith, uHorizon, 0.45) * 0.85, depthT);
+    vec3 rippleTint = mix(skyReflect, uHorizon * 1.05, shimmer * 0.35);
+    col = mix(col, rippleTint, uWater * waterBand * 0.78);
+    float broadGlint = exp(-du * 12.0) * (0.4 + 0.6 * shimmer) * 0.24;
+    float tightGlint = exp(-du * 42.0) * pow(max(shimmer, 0.0), 1.6) * 0.68;
+    col += uSunColor * uSunStrength * uWater * waterBand * (broadGlint + tightGlint);
 
-    // Siluetas: ciudad (bloques y alguna torre) y palmas
-    vec3 silCol = mix(uLow, uHorizon, 0.18) * 0.8;
+    // Horizonte panorámico de Barranquilla (capa de textura opcional tras las siluetas de época)
+    if (uHorizonReady > 0.5) {
+      float horV = clamp((e + 0.004) / (0.075 + 0.004), 0.0, 1.0);
+      float horBand = smoothstep(-0.004 - aa, -0.002, e) * (1.0 - smoothstep(0.068, 0.075, e));
+      vec4 hSample = texture2D(uHorizonTex, vec2(u, horV));
+      float hLuma = dot(hSample.rgb, vec3(0.299, 0.587, 0.114));
+      vec3 texSilCol = mix(uLow, uHorizon, 0.32) * mix(0.88, 1.08, hLuma);
+      float texFade = mix(0.35, 1.0, smoothstep(-0.002, 0.016, e));
+      col = mix(col, texSilCol, hSample.a * horBand * texFade * 0.78);
+    }
+
+    // Siluetas procedimentales de época: ciudad (bloques, torres, déco, campanarios) y palmas
+    vec3 silCol = mix(uLow, uHorizon, 0.22) * 0.82;
     // densidad y torres crecen con uCity: pocas bodegas bajas (1871) → torres (1961)
     float c = floor(u * 240.0);
     float fx = abs(fract(u * 240.0) - 0.5);          // distancia al eje del bloque [0, 0.5]
@@ -499,7 +573,12 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
   };
   if (!scene.background || !scene.background.isColor) scene.background = new THREE.Color();
 
-  /* ---------- Cielo: una esfera con degradado, resplandor y siluetas ---------- */
+  /* ---------- Cielo: una esfera con degradado, resplandor, nubes y siluetas ---------- */
+  const dummyTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1);
+  dummyTex.needsUpdate = true;
+  const loadedTextures = [];
+  let disposed = false;
+
   const skyUniforms = {
     uZenith: { value: cur.colors.zenith },
     uHorizon: { value: cur.colors.horizon },
@@ -518,9 +597,40 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
     uSteps: { value: 0 },
     uSpires: { value: 0 },
     uStacks: { value: 0 },
+    uCloudTex: { value: dummyTex },
+    uCloudReady: { value: 0 },
+    uHorizonTex: { value: dummyTex },
+    uHorizonReady: { value: 0 },
     uHorizonN: { value: new THREE.Vector3(0, 1, 0) },
     uTime: { value: 0 },
   };
+
+  function loadOptionalLayer(url, texUniform, readyUniform) {
+    if (typeof window === "undefined" || !THREE.TextureLoader) return;
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      url,
+      (tex) => {
+        if (disposed) { tex.dispose(); return; }
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        if ("colorSpace" in tex && THREE.NoColorSpace !== undefined) {
+          tex.colorSpace = THREE.NoColorSpace;
+        }
+        tex.needsUpdate = true;
+        loadedTextures.push(tex);
+        texUniform.value = tex;
+        readyUniform.value = 1;
+      },
+      undefined,
+      () => { /* capa opcional: el cielo procedural funciona sin textura */ }
+    );
+  }
+  loadOptionalLayer("./assets/caribbean-clouds.png", skyUniforms.uCloudTex, skyUniforms.uCloudReady);
+  loadOptionalLayer("./assets/barranquilla-horizon.png", skyUniforms.uHorizonTex, skyUniforms.uHorizonReady);
   const skyGeo = new THREE.SphereGeometry(SKY_RADIUS, 48, 24);
   const skyMat = new THREE.ShaderMaterial({
     uniforms: skyUniforms,
@@ -541,7 +651,12 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
   const groundR = (ground && ground.geometry && ground.geometry.parameters && ground.geometry.parameters.radius) || 18;
   const skirtGeo = new THREE.RingGeometry(groundR * 0.74, groundR + 0.4, 96, 1);
   const skirtMat = new THREE.ShaderMaterial({
-    uniforms: { uLow: skyUniforms.uLow, uInner: { value: groundR * 0.76 }, uOuter: { value: groundR * 0.98 } },
+    uniforms: {
+      uLow: skyUniforms.uLow,
+      uHorizon: skyUniforms.uHorizon,
+      uInner: { value: groundR * 0.72 },
+      uOuter: { value: groundR * 0.99 },
+    },
     vertexShader: /* glsl */ `
       varying float vR;
       void main() {
@@ -549,11 +664,12 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uLow;
+      uniform vec3 uLow, uHorizon;
       uniform float uInner, uOuter;
       varying float vR;
       void main() {
-        gl_FragColor = vec4(uLow, smoothstep(uInner, uOuter, vR));
+        vec3 mist = mix(uHorizon, uLow, 0.48);
+        gl_FragColor = vec4(mist, smoothstep(uInner, uOuter, vR));
         #include <colorspace_fragment>
       }`,
     transparent: true,
@@ -760,6 +876,7 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
   }
 
   function dispose() {
+    disposed = true;
     scene.remove(sky);
     scene.remove(skirt);
     scene.remove(points);
@@ -769,6 +886,9 @@ export function createEnvironment({ THREE, scene, renderer, camera, lights, grou
     skirtMat.dispose();
     pGeo.dispose();
     pMat.dispose();
+    dummyTex.dispose();
+    for (const tex of loadedTextures) tex.dispose();
+    loadedTextures.length = 0;
     // Restaura la noche neutra de main.js
     if (original.fog && scene.fog) scene.fog.color.copy(original.fog);
     scene.background = original.background;

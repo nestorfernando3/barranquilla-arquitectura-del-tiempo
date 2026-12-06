@@ -5,8 +5,9 @@
    mediante el reproductor embebido de YouTube (youtube-nocookie), en una
    pantalla mínima visible dentro del «dial». Dos reproductores alternan
    para que una pieza se desvanezca mientras entra la siguiente.
-   Todo es opcional: sin red o sin la API de YouTube, el dial se oculta y
-   el recorrido sigue en silencio.
+   Todo es opcional: sin red o sin la API de YouTube, el dial permanece
+   visible como ficha de lectura con enlace a YouTube y el recorrido sigue
+   en silencio.
    ============================================================ */
 
 const API_SRC = "https://www.youtube.com/iframe_api";
@@ -68,26 +69,33 @@ export function createMusic({ tracks, el }) {
   function setState(state) {
     // idle · loading · playing · off · blocked · unavailable
     el.root.dataset.state = state;
-    const on = state !== "off";
-    el.toggle.setAttribute("aria-pressed", String(on && enabled));
-    const labels = {
-      idle: "Activar la banda sonora",
-      blocked: "Activar la banda sonora",
-      loading: "Silenciar la banda sonora",
-      playing: "Silenciar la banda sonora",
-      off: "Activar la banda sonora",
-      unavailable: "Banda sonora no disponible",
-    };
-    el.toggle.setAttribute("aria-label", labels[state] || labels.idle);
-    el.toggle.title = labels[state] || labels.idle;
+    const apiUnavailable = state === "unavailable" && failed;
+    const on = state !== "off" && state !== "unavailable";
+    if (el.toggle) {
+      el.toggle.disabled = apiUnavailable;
+      el.toggle.setAttribute("aria-pressed", String(on && enabled));
+      const labels = {
+        idle: "Activar la banda sonora",
+        blocked: "Activar la banda sonora",
+        loading: "Silenciar la banda sonora",
+        playing: "Silenciar la banda sonora",
+        off: "Activar la banda sonora",
+        unavailable: apiUnavailable
+          ? "Audio embebido no disponible; abre la ficha para escuchar en YouTube"
+          : "Banda sonora no disponible",
+      };
+      const label = labels[state] || labels.idle;
+      el.toggle.setAttribute("aria-label", label);
+      el.toggle.title = label;
+    }
     if (el.status) {
       const text = {
-        idle: "Toca para escuchar",
-        blocked: "Toca para escuchar",
+        idle: "Escuchar",
+        blocked: "Toca para oír",
         loading: "Sintonizando…",
-        playing: "En el dial",
-        off: "Sin sonido",
-        unavailable: "Pista no disponible",
+        playing: "Sonando",
+        off: "Silenciado",
+        unavailable: "Sin audio",
       };
       el.status.textContent = text[state] || "";
     }
@@ -101,9 +109,9 @@ export function createMusic({ tracks, el }) {
 
   function renderMeta(track) {
     if (!track) return;
-    el.title.textContent = track.title;
-    el.artist.textContent = track.artist;
-    el.year.textContent = track.year;
+    if (el.title) el.title.textContent = track.title;
+    if (el.artist) el.artist.textContent = track.artist;
+    if (el.year) el.year.textContent = track.year;
     if (el.notesTitle) el.notesTitle.textContent = track.title;
     if (el.notesSub) el.notesSub.textContent = `${track.artist} · ${track.year}`;
     if (el.note) el.note.textContent = track.note || "";
@@ -113,9 +121,11 @@ export function createMusic({ tracks, el }) {
       el.link.href = `https://www.youtube.com/watch?v=${track.videoId}${t}`;
     }
     // reinicia la entrada del texto para que el cambio de pieza se note sin ruido
-    el.meta.classList.remove("swap");
-    void el.meta.offsetWidth;
-    el.meta.classList.add("swap");
+    if (el.meta) {
+      el.meta.classList.remove("swap");
+      void el.meta.offsetWidth;
+      el.meta.classList.add("swap");
+    }
   }
 
   /* ---------- Reproductores ---------- */
@@ -157,7 +167,11 @@ export function createMusic({ tracks, el }) {
   }
 
   function buildPlayers(YT) {
-    return Promise.all(decks.map((deck, i) => new Promise((resolve) => {
+    return Promise.all(decks.map((deck, i) => new Promise((resolve, reject) => {
+      if (!deck.mount) {
+        reject(new Error("Falta el contenedor del reproductor"));
+        return;
+      }
       deck.player = new YT.Player(deck.mount, {
         host: PLAYER_HOST,
         width: "100%",
@@ -306,12 +320,16 @@ export function createMusic({ tracks, el }) {
       renderMeta(metaFor(tracks[nextSlug], playing && playing.usedBackup));
       el.root.hidden = false;
       clearTimeout(settleTimer);
+      if (failed) {
+        setState("unavailable");
+        return;
+      }
       settleTimer = setTimeout(sync, decks[active].slug ? SETTLE_MS : 0);
     },
     /** Llamar desde un gesto del visitante (clic, tecla). */
     unlock() {
       unlocked = true;
-      if (!enabled) return;
+      if (!enabled || failed) return;
       clearTimeout(settleTimer);
       if (!decks[active].ready) { ensure().then(sync); return; }
       sync();
@@ -320,6 +338,10 @@ export function createMusic({ tracks, el }) {
     setEnabled(on) {
       enabled = Boolean(on);
       writePreference(enabled);
+      if (failed) {
+        setState("unavailable");
+        return;
+      }
       if (!enabled) {
         decks.forEach((d) => silence(d, 700));
         clearTimeout(startTimer);
@@ -336,6 +358,10 @@ export function createMusic({ tracks, el }) {
       sync();
     },
     toggle() {
+      if (failed) {
+        setState("unavailable");
+        return;
+      }
       const state = el.root.dataset.state;
       // Si aún no suena (enlace directo o bloqueo del navegador), pulsar activa el sonido.
       const needsStart = !enabled || !unlocked || state === "idle" || state === "blocked";
@@ -370,20 +396,31 @@ export function createMusic({ tracks, el }) {
       })
       .catch((err) => {
         failed = true;
+        clearTimeout(startTimer);
         console.warn("Banda sonora no disponible:", err);
-        el.root.hidden = true;
+        setState("unavailable");
+        if (el.toggle) el.toggle.disabled = true;
+        if (slug) el.root.hidden = false;
       });
     return ensuring;
   }
 
-  el.toggle.addEventListener("click", () => api.toggle());
+  if (el.toggle) el.toggle.addEventListener("click", () => api.toggle());
 
-  /* Ficha desplegable al tocar la pantalla del dial (táctil y teclado). */
+  /* Ficha desplegable explícita (clic, táctil y teclado), inerte al cerrarse. */
+  const notes = el.notes !== undefined
+    ? el.notes
+    : (el.infoBtn && typeof document !== "undefined"
+      ? document.getElementById(el.infoBtn.getAttribute("aria-controls") || "")
+      : null);
+
   if (el.infoBtn) {
     const setOpen = (open) => {
       el.root.classList.toggle("open", open);
       el.infoBtn.setAttribute("aria-expanded", String(open));
+      if (notes) notes.inert = !open;
     };
+    setOpen(false);
     el.infoBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       setOpen(!el.root.classList.contains("open"));
@@ -397,6 +434,8 @@ export function createMusic({ tracks, el }) {
         el.infoBtn.focus();
       }
     });
+  } else if (notes) {
+    notes.inert = true;
   }
 
   document.addEventListener("visibilitychange", () => {

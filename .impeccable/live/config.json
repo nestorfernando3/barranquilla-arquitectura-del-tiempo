@@ -1,0 +1,6 @@
+{
+  "files": ["recorrido-narrativo/index.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

@@ -201,6 +201,6 @@ export const SOUNDTRACK = Object.freeze({
     origin: "Corozal, Sucre · Discos Tropical, Barranquilla",
     note: "Cumbia compuesta en 1960 por Juan Madera, con letra de Wilson Choperena. Se grabó para Discos Tropical, sello de Barranquilla.",
     channel: "Carlos M Burgos",
-    backup: { channel: "Musica de todo el mundo     Music for everyone " },
+    backup: { channel: "Musica de todo el mundo · Music for everyone" },
   },
 });

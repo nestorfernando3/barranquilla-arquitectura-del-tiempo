@@ -14,11 +14,12 @@
 <meta property="og:image" content="https://vowful-tangle-28qe.here.now/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Modelo 3D de la Iglesia de San Nicolás sobre fondo nocturno, con el título Barranquilla · Arquitectura del tiempo">
+<meta property="og:image:alt" content="Modelo 3D del Hotel El Prado bajo cielo dorado y palmas caribeñas en el recorrido Barranquilla · Arquitectura del tiempo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23d9a441'/%3E%3C/svg%3E">
-<link rel="preload" href="./vendor/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=20261205c">
+<link rel="preload" href="./vendor/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css?v=20261206b">
 <script type="importmap">
 {
   "imports": {
@@ -34,36 +35,42 @@
 <div id="scrim" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="brand" href="#" id="brand-home">
+<header class="top" id="top-bar">
+  <a class="brand" href="#" id="brand-home" aria-label="Volver a la portada" title="Volver a la portada">
     <svg class="brand-mark" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 9.4 5 5 9.4 0.6 5Z" fill="currentColor"/></svg>
     <span class="brand-text">Barranquilla <em>· Arquitectura del tiempo</em></span>
   </a>
   <div class="top-actions">
     <!-- Dial: banda sonora de época (reproductor de YouTube, opcional) -->
     <section class="radio" id="radio" aria-label="Banda sonora de época" data-state="idle" data-deck="0" hidden>
-      <div class="radio-screen">
-        <div class="radio-deck" data-deck="0" aria-hidden="true"><div id="yt-a"></div></div>
-        <div class="radio-deck" data-deck="1" aria-hidden="true"><div id="yt-b"></div></div>
-        <button class="radio-info-btn" id="btn-radio-info" type="button" aria-expanded="false" aria-controls="radio-notes" aria-label="Ver detalles de la canción"></button>
-      </div>
-      <div class="radio-meta" id="radio-meta" aria-live="polite">
-        <p class="radio-title" id="radio-title"></p>
-        <p class="radio-sub"><span id="radio-artist"></span> · <span id="radio-year"></span></p>
-      </div>
+      <button class="radio-tuner" id="btn-radio-info" type="button" aria-expanded="false" aria-controls="radio-notes" aria-label="Detalles de la canción">
+        <svg class="ico ico-note" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l11-2v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="radio-meta" id="radio-meta" aria-live="polite">
+          <span class="radio-title" id="radio-title"></span>
+          <span class="radio-sub"><span class="radio-artist" id="radio-artist"></span><span class="radio-year" id="radio-year"></span></span>
+        </span>
+        <svg class="ico ico-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button class="radio-toggle" id="btn-sound" type="button" aria-pressed="false" aria-label="Activar la banda sonora">
         <svg class="ico ico-sound" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="mute" d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="radio-status" id="radio-status">Toca para escuchar</span>
+        <span class="radio-status" id="radio-status">Escuchar</span>
       </button>
       <div class="radio-notes" id="radio-notes">
+        <div class="radio-screen">
+          <div class="radio-deck" data-deck="0" aria-hidden="true"><div id="yt-a"></div></div>
+          <div class="radio-deck" data-deck="1" aria-hidden="true"><div id="yt-b"></div></div>
+        </div>
         <div class="radio-notes-head">
           <p class="radio-notes-title" id="radio-notes-title"></p>
           <p class="radio-notes-sub" id="radio-notes-sub"></p>
         </div>
         <p class="radio-note" id="radio-note"></p>
         <p class="radio-origin" id="radio-origin"></p>
-        <a class="radio-link" id="radio-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Escuchar en YouTube<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="radio-notes-actions">
+          <button class="ghost-btn small" id="btn-notes-sound" type="button">Escuchar</button>
+          <a class="radio-link" id="radio-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Ver en YouTube<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </section>
     <button class="ghost-btn" id="btn-about" type="button" aria-label="Sobre el recorrido">
@@ -76,7 +83,7 @@
 <main id="ui">
 
   <!-- Panel narrativo -->
-  <section id="panel" aria-live="polite">
+  <section id="panel" role="tabpanel" aria-labelledby="stop-name" aria-live="polite">
     <p class="year" id="stop-year"></p>
     <h1 class="name" id="stop-name"></h1>
     <p class="stop-meta">
@@ -85,34 +92,65 @@
     </p>
     <div class="body" id="stop-body"></div>
     <div class="chips" id="stop-chips"></div>
-    <div class="hint" id="hint-drag">Arrastra para girar el modelo · rueda para acercar</div>
+    <div class="hint" id="hint-drag">Arrastra para girar · ← → paradas · M música · R centrar</div>
   </section>
+
+  <!-- Aviso cuando falta el modelo 3D o WebGL -->
+  <div class="stage-fallback" id="stage-fallback" role="status" aria-live="polite" hidden>
+    <p class="stage-fallback-title" id="stage-fallback-title"></p>
+    <p class="stage-fallback-copy" id="stage-fallback-copy"></p>
+    <button class="ghost-btn small" id="btn-retry-model" type="button" hidden>Reintentar</button>
+  </div>
 
   <!-- Flechas -->
   <nav class="arrows" aria-label="Navegación entre paradas">
-    <button class="arrow" id="btn-prev" type="button" aria-label="Parada anterior">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="arrow" id="btn-prev" type="button" aria-label="Parada anterior" title="Parada anterior">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="arrow" id="btn-next" type="button" aria-label="Parada siguiente">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="arrow" id="btn-next" type="button" aria-label="Parada siguiente" title="Parada siguiente">
+      <span class="arrow-label" id="next-label" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </nav>
 
   <!-- Línea de tiempo -->
   <footer class="timeline-wrap">
+    <div class="mobile-progress" id="mobile-progress" aria-hidden="true"></div>
     <div class="transport">
-      <button class="ghost-btn small" id="btn-play" type="button" aria-pressed="false">
+      <button class="ghost-btn small" id="btn-play" type="button" aria-pressed="false" aria-label="Recorrido automático" title="Recorrido automático (Espacio)">
         <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
         <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
         <span id="play-label">Recorrido automático</span>
+        <span class="play-progress" aria-hidden="true"></span>
+      </button>
+      <button class="ghost-btn small index-btn" id="btn-index" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="stop-index" aria-label="Abrir índice de paradas">
+        <span id="index-label">01 / 13</span>
+        <svg class="ico ico-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button class="ghost-btn small mobile-mode-btn" id="btn-mobile-mode" type="button" aria-pressed="false">Ver modelo</button>
+      <button class="ghost-btn small recenter-btn" id="btn-recenter" type="button" hidden aria-label="Centrar la vista del modelo" title="Centrar vista (R)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="recenter-label">Centrar</span>
+      </button>
       <span class="loader" id="loader" role="status" aria-live="polite" hidden>Cargando modelo…</span>
     </div>
     <div class="timeline" id="timeline" role="tablist" aria-label="Paradas del recorrido"></div>
   </footer>
 
 </main>
+
+<!-- Índice de paradas (móvil / acceso rápido por actos) -->
+<div id="stop-index" role="dialog" aria-modal="true" aria-labelledby="stop-index-title" hidden>
+  <div class="index-sheet">
+    <div class="dialog-head">
+      <h2 id="stop-index-title">Las trece paradas</h2>
+      <button class="dialog-close" id="btn-index-close" type="button" aria-label="Cerrar índice">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="index-list" id="stop-index-list"></div>
+  </div>
+</div>
 
 <!-- Portada -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
@@ -126,18 +164,24 @@
       mirándolo. Este recorrido sigue esa historia, edificio por edificio,
       del riel de 1871 al concreto de 1961.
     </p>
-    <button id="btn-start" type="button">Comenzar el recorrido</button>
+    <div class="intro-cta">
+      <button id="btn-start" type="button">Comenzar el recorrido</button>
+      <button class="intro-resume" id="btn-intro-resume" type="button" hidden></button>
+    </div>
     <button class="intro-sound" id="btn-intro-sound" type="button" aria-pressed="true">
       <span class="intro-sound-dot" aria-hidden="true"></span>
       <span id="intro-sound-label">Con banda sonora de época</span>
     </button>
-    <p class="intro-foot">≈ 12 minutos · con flechas ← → también funciona · modelos 3D interactivos</p>
+    <p class="intro-foot">≈ 10 minutos · flechas ← → para avanzar · modelos 3D interactivos</p>
   </div>
 </div>
 
 <!-- Tarjeta final -->
-<div id="endcard" role="dialog" aria-modal="false" aria-labelledby="end-title" hidden>
+<div id="endcard" role="dialog" aria-modal="true" aria-labelledby="end-title" hidden>
   <div class="end-inner">
+    <button class="dialog-close end-close" id="btn-end-close" type="button" aria-label="Cerrar epílogo">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
     <h2 id="end-title">La tesis cabe en una frase</h2>
     <p class="end-lede">
       Barranquilla se construyó mirando el agua. Cada edificio de este recorrido
@@ -149,8 +193,10 @@
       desde fotografía pública: no son levantamientos arquitectónicos. Cada uno
       declara hasta dónde llega su evidencia.
     </p>
+    <p class="end-colophon" id="end-colophon"></p>
     <div class="end-actions">
       <button id="btn-restart" type="button">Volver al comienzo</button>
+      <button class="ghost-btn" id="btn-end-explore" type="button">Volver al recorrido</button>
       <button class="ghost-btn" id="btn-about-end" type="button">Fuentes y créditos</button>
     </div>
   </div>
@@ -159,49 +205,58 @@
 <!-- Modal metodología -->
 <dialog id="about">
   <article>
-    <h2>Sobre este recorrido</h2>
-    <p>
-      <strong>El recorrido</strong> es la versión narrativa de
-      <em>Barranquilla: Arquitectura del tiempo</em>. Reduce la experiencia a lo
-      esencial: un edificio, su historia y su volumen en 3D, en orden cronológico.
-      Los textos resumen investigación documental verificada contra fuentes del
-      Banco de la República, el Ministerio de Cultura, la Alcaldía de Barranquilla
-      y referencias enciclopédicas.
-    </p>
-    <h3>Los modelos 3D</h3>
-    <p>
-      Los trece modelos son reconstrucciones interpretativas L2 construidas a
-      partir de fotografía con licencia libre o de dominio público. No son
-      levantamientos arquitectónicos ni afirman precisión métrica: las geometrías
-      ocultas, los interiores y los remates sin vista suficiente se mantienen
-      simplificados, neutros o declarados como inferidos en el proyecto fuente.
-      Una malla anterior del Edificio García, generada con IA, se conserva sólo
-      como archivo del proceso y no se muestra en este recorrido.
-    </p>
-    <h3>Fotografías de referencia y texturas — créditos</h3>
-    <p class="credits">
-      Felipe Restrepo Acosta · Jdvillalobos / José David Villalobos · Tecsie ·
-      Fvengoechea · Hdedea · LuisCG11 — Wikimedia Commons
-      (licencias CC BY, CC BY-SA y dominio público / PD-self).
-      Mapas de materiales PBR (estuco, ladrillo, piedra, teja, madera, hormigón,
-      metal y adoquín): Poly Haven (CC0 1.0, dominio público).
-    </p>
-    <h3>Advertencia curatorial</h3>
-    <p>
-      El Palacio de Bellas Artes conserva un registro parcialmente abierto
-      (año exacto y autoría). Las fechas del resto de paradas están verificadas
-      en las fuentes citadas por el atlas completo.
-    </p>
-    <h3>La banda sonora</h3>
-    <p>
-      Cada parada suena con una pieza barranquillera o caribeña de la época del
-      edificio; para los edificios anteriores al disco se eligió música
-      tradicional de la región. El audio no se aloja en este sitio: se reproduce
-      desde YouTube con su reproductor embebido, y los derechos pertenecen a sus
-      autores, intérpretes y sellos. Puedes silenciarla con el control del dial
-      o con la tecla M.
-    </p>
-    <form method="dialog"><button class="primary">Cerrar</button></form>
+    <div class="dialog-head">
+      <h2>Sobre el recorrido y fuentes</h2>
+      <button class="dialog-close" id="btn-about-close" type="button" aria-label="Cerrar">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>
+        <strong>El recorrido</strong> reúne trece hitos de
+        <em>Barranquilla: Arquitectura del tiempo</em> en orden cronológico:
+        un edificio, su historia y su volumen en 3D. Los textos resumen
+        investigación documental verificada en fuentes del Banco de la
+        República, el Ministerio de Cultura, la Alcaldía de Barranquilla y
+        archivos históricos públicos.
+      </p>
+      <h3>Los modelos 3D</h3>
+      <p>
+        Las trece piezas son maquetas interpretativas construidas a partir de
+        fotografía de dominio público o con licencia libre. No son levantamientos
+        arquitectónicos ni afirman precisión métrica: los interiores, las fachadas
+        sin registro suficiente y los remates ocultos se mantienen simplificados o
+        declarados como inferidos. El catálogo completo puede consultarse en la
+        <a class="inline-link" href="./modelos.html">galería técnica</a>.
+      </p>
+      <h3>Fotografías y materiales — créditos</h3>
+      <p class="credits">
+        Felipe Restrepo Acosta · Jdvillalobos / José David Villalobos · Tecsie ·
+        Fvengoechea · Hdedea · LuisCG11 — Wikimedia Commons (licencias CC BY,
+        CC BY-SA y dominio público). Texturas de estuco, ladrillo, piedra, teja,
+        madera, hormigón, metal y adoquín: Poly Haven (CC0 1.0, dominio público).
+      </p>
+      <h3>Advertencia curatorial</h3>
+      <p>
+        El Palacio de Bellas Artes conserva un registro parcialmente abierto en
+        cuanto a año exacto y autoría. Las fechas del resto de paradas provienen
+        de la documentación patrimonial citada arriba.
+      </p>
+      <h3>La banda sonora</h3>
+      <p>
+        Cada parada suena con una pieza barranquillera o caribeña de la época del
+        edificio; para los anteriores al disco se eligió música tradicional de la
+        región. El audio se reproduce desde YouTube con su reproductor embebido y
+        los derechos pertenecen a sus autores, intérpretes y sellos.
+      </p>
+      <h3>Atajos de teclado</h3>
+      <p class="shortcuts-note">
+        <strong>← / →</strong> cambiar de parada · <strong>Shift + flechas</strong> girar modelo ·
+        <strong>+ / −</strong> acercar · <strong>Inicio / Fin</strong> primera o última ·
+        <strong>Espacio</strong> recorrido automático · <strong>M</strong> música ·
+        <strong>R</strong> centrar vista · <strong>Esc</strong> cerrar.
+      </p>
+    </div>
   </article>
 </dialog>
 
@@ -211,6 +266,6 @@
   </p>
 </noscript>
 
-<script type="module" src="./main.js?v=20261205c"></script>
+<script type="module" src="./main.js?v=20261206b"></script>
 </body>
 </html>

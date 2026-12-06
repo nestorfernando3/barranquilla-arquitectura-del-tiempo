@@ -213,7 +213,9 @@ test("the page loads no third-party scripts, styles or fonts", () => {
     "vendor/three/build/three.module.min.js",
     "vendor/three/examples/jsm/loaders/GLTFLoader.js",
     "vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
-    "vendor/fonts/fraunces-latin-opsz-normal.woff2",
+    "vendor/fonts/piazzolla-latin-opsz-normal.woff2",
+    "vendor/fonts/piazzolla-latin-opsz-italic.woff2",
+    "vendor/fonts/jost-latin-wght-normal.woff2",
   ]) {
     assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
   }
@@ -282,4 +284,62 @@ test("radio screen provides an accessible trigger for song notes on touch and ke
   assert.match(html, /id="btn-radio-info"[^>]*aria-expanded="false"[^>]*aria-controls="radio-notes"/);
   assert.match(music, /setEnabled\(on\)/);
   assert.match(music, /const needsStart = !enabled \|\| !unlocked \|\| state === "idle" \|\| state === "blocked"/);
+});
+
+/* ---------- Regresiones de auditoría (interacción, modales y resiliencia) ---------- */
+
+test("Space shortcut does not hijack focused interactive controls", () => {
+  assert.match(
+    js,
+    /else if \(e\.key === " "\)\s*\{\s*if \(e\.target && e\.target\.closest\("button, a, input, select, textarea, \[role='button'\], \[role='tab'\]"\)\) return;/
+  );
+});
+
+test("ArrowRight dismisses intro cleanly instead of navigating behind it", () => {
+  assert.match(
+    js,
+    /if \(!intro\.classList\.contains\("gone"\)\)\s*\{\s*if \(e\.key === "ArrowRight"\)\s*\{\s*e\.preventDefault\(\);\s*dismissIntroToTour\(\);/
+  );
+});
+
+test("endcard is truly modal with dismiss controls and dual inert isolation", () => {
+  assert.match(html, /id="endcard"[^>]*role="dialog"[^>]*aria-modal="true"/);
+  assert.match(html, /id="btn-end-close"/);
+  assert.match(html, /id="btn-end-explore"/);
+  assert.match(html, /<header class="top" id="top-bar">/);
+  const syncFn = functionSource("syncModalInert");
+  assert.match(syncFn, /topBar\.inert = blocked;/);
+  assert.match(syncFn, /ui\.inert = blocked;/);
+});
+
+test("timeline implements WAI-ARIA tabs with roving tabindex and panel wiring", () => {
+  assert.match(html, /<section id="panel"[^>]*role="tabpanel"[^>]*aria-labelledby="stop-name"/);
+  const buildFn = functionSource("buildTimeline");
+  assert.match(buildFn, /setAttribute\("aria-controls",\s*"panel"\)/);
+  assert.match(buildFn, /setAttribute\("tabindex",\s*i === 0 \? "0" : "-1"\)/);
+  assert.match(buildFn, /"Home"/);
+  assert.match(buildFn, /"End"/);
+  const syncFn = functionSource("syncTimeline");
+  assert.match(syncFn, /setAttribute\("tabindex",/);
+});
+
+test("model load failure renders recovery fallback with Retry and stops pulsing", () => {
+  assert.match(html, /id="stage-fallback"/);
+  assert.match(html, /id="btn-retry-model"/);
+  assert.match(css, /\.loader\[data-state="error"\]\s*\{[^}]*animation:\s*none;/);
+  const showFn = functionSource("showModel");
+  assert.match(showFn, /loaderChip\.dataset\.state = "error";/);
+  assert.match(showFn, /showStageFallback\(/);
+});
+
+test("YouTube API failure keeps the dial readable and radio notes stay inert while closed", () => {
+  assert.doesNotMatch(music, /el\.root\.hidden = true/);
+  assert.match(music, /notes\.inert = !open;/);
+  assert.match(js, /notes:\s*\$\("radio-notes"\)/);
+});
+
+test("about modal close button avoids static autofocus inside closed dialog", () => {
+  assert.doesNotMatch(html, /id="btn-about-close"[^>]*autofocus/);
+  const openFn = functionSource("openAbout");
+  assert.match(openFn, /dlg\.showModal\(\);[\s\S]*\$\("btn-about-close"\)\.focus\(\);/);
 });

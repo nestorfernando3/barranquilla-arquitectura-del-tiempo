@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ERAS, paletteFor, createEnvironment } from "../environment.js";
+import { ERAS, paletteFor, scrimFor, createEnvironment } from "../environment.js";
 
 const mainJs = readFileSync(new URL("../main.js", import.meta.url), "utf8");
 const envJs = readFileSync(new URL("../environment.js", import.meta.url), "utf8");
@@ -48,17 +48,22 @@ test("todos los colores son hex sRGB válidos", () => {
   }
 });
 
-test("paleta: accent y terra con contraste ≥ 4,5:1 sobre #0e1319", () => {
+test("paleta: accent y terra con contraste ≥ 4,5:1 sobre #0e1319 y sobre scrim de época", () => {
   for (const slug of SLUGS) {
     const p = paletteFor(slug);
+    const scrim = scrimFor(slug);
     assert.deepEqual(Object.keys(p).sort(), ["accent", "terra"]);
+    assert.match(scrim, HEX, `${slug}.scrim = ${scrim}`);
     for (const [k, v] of Object.entries(p)) {
       assert.match(v, HEX);
-      const ratio = contrast(v, "#0e1319");
-      assert.ok(ratio >= 4.5, `${slug} --${k} ${v}: ${ratio.toFixed(2)}:1`);
+      const baseRatio = contrast(v, "#0e1319");
+      assert.ok(baseRatio >= 4.5, `${slug} --${k} ${v} sobre #0e1319: ${baseRatio.toFixed(2)}:1`);
+      const scrimRatio = contrast(v, scrim);
+      assert.ok(scrimRatio >= 4.5, `${slug} --${k} ${v} sobre scrim ${scrim}: ${scrimRatio.toFixed(2)}:1`);
     }
   }
   assert.equal(paletteFor("no-existe"), null);
+  assert.equal(scrimFor("no-existe"), null);
 });
 
 test("paleta: tonos distintos entre épocas y sin neón", () => {
@@ -73,15 +78,24 @@ test("paleta: tonos distintos entre épocas y sin neón", () => {
   }
 });
 
-test("el cielo y la niebla quedan en un registro nocturno-crepuscular", () => {
+test("Caribe vivo: scrim profundo (< 0,035), cielos luminosos con contraste nocturno y límites físicos", () => {
+  let horizonLumSum = 0;
+  let darkZenithCount = 0;
   for (const [slug, era] of Object.entries(ERAS)) {
-    assert.ok(luminance(era.sky.low) < 0.03, `${slug} niebla demasiado clara`);
-    assert.ok(luminance(era.sky.horizon) < 0.15, `${slug} horizonte demasiado claro`);
-    assert.ok(era.light.exposure >= 0.95 && era.light.exposure <= 1.1, `${slug} exposición`);
+    assert.match(era.scrim, HEX, `${slug}.scrim`);
+    assert.equal(scrimFor(slug), era.scrim, `${slug} scrimFor coincide`);
+    assert.ok(luminance(era.scrim) < 0.035, `${slug} scrim demasiado claro (${luminance(era.scrim).toFixed(4)})`);
+    assert.ok(contrast("#ffffff", era.scrim) > 7, `${slug} contraste blanco sobre scrim > 7:1`);
+    horizonLumSum += luminance(era.sky.horizon);
+    if (luminance(era.sky.zenith) < 0.05) darkZenithCount++;
+    assert.ok(era.light.exposure >= 0.95 && era.light.exposure <= 1.15, `${slug} exposición`);
     assert.ok(era.light.key[3] >= 36 && era.light.key[3] <= 62, `${slug} elevación de la luz principal (sombras)`);
     const d = era.particles;
     assert.ok(d.density >= 0 && d.density <= 1 && d.height > 0 && d.height <= 1, `${slug} partículas`);
   }
+  const avgHorizonLum = horizonLumSum / SLUGS.length;
+  assert.ok(avgHorizonLum > 0.2, `luminancia media de horizontes demasiado baja (${avgHorizonLum.toFixed(3)})`);
+  assert.ok(darkZenithCount >= 2, `deben existir al menos 2 épocas nocturnas/crepusculares oscuras (${darkZenithCount})`);
 });
 
 test("contrato: sin importar three, con dispose y diagnóstico", () => {
@@ -118,6 +132,11 @@ test("comportamiento: fundido interrumpible, instantáneo y dispose (three vendo
 
   const env = createEnvironment({ THREE, scene, renderer, camera, lights: { hemi, key, rim, fill }, ground, rings, reduced: false });
   assert.equal(scene.children.length, before + 3, "añade cielo, bruma del suelo y partículas");
+  const skyMesh = scene.children.find((o) => o.name === "entorno-cielo");
+  assert.ok(skyMesh && skyMesh.material.uniforms.uCloudTex.value.isDataTexture, "sampler fallback de nubes válido sin WebGL");
+  assert.ok(skyMesh.material.uniforms.uHorizonTex.value.isDataTexture, "sampler fallback de horizonte válido sin WebGL");
+  assert.equal(skyMesh.material.uniforms.uCloudReady.value, 0);
+  assert.equal(skyMesh.material.uniforms.uHorizonReady.value, 0);
   const hex = (c) => "#" + c.getHexString();
 
   env.setStop("cine-rex", { instant: true });
