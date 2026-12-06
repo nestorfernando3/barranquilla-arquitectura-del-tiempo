@@ -376,7 +376,8 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
-  opacity: 0;
+  opacity: 0.004;
+  clip-path: inset(0 0 100% 0);
   pointer-events: none;
   transform: translateY(-6px);
   transition: opacity .24s var(--ease-out), transform .24s var(--ease-out);
@@ -384,6 +385,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 }
 .radio.open .radio-notes {
   opacity: 1;
+  clip-path: none;
   pointer-events: auto;
   transform: none;
 }
@@ -415,6 +417,9 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   height: 100%;
   border: 0;
   pointer-events: none;
+}
+.radio.open[data-state="blocked"] .radio-deck iframe {
+  pointer-events: auto;
 }
 .radio-screen::after {
   content: "";

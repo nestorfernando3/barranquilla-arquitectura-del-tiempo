@@ -889,7 +889,7 @@ function applyEra(slug, instant) {
    music.js + soundtrack.js: una pieza por parada, con fundido cruzado.
    La API de YouTube se pide en reposo y sólo suena tras un gesto. */
 let music = null;
-Promise.all([import("./music.js?v=20261206d"), import("./soundtrack.js?v=20261206d")])
+Promise.all([import("./music.js?v=20261206g"), import("./soundtrack.js?v=20261206g")])
   .then(([{ createMusic }, { SOUNDTRACK }]) => {
     music = createMusic({
       tracks: SOUNDTRACK,
@@ -1171,8 +1171,11 @@ if ($("radio")) {
 const indexSheetEl = stopIndexEl && stopIndexEl.querySelector(".index-sheet");
 if (indexSheetEl) indexSheetEl.addEventListener("scroll", syncIndexOverflow, { passive: true });
 for (const type of ["pointerdown", "keydown"]) {
-  // En enlaces directos no hay portada: el primer gesto despierta la música.
+  // En enlaces directos no hay portada: el primer gesto en el recorrido despierta la música.
   ui.addEventListener(type, unlockMusic, { once: true, capture: true });
+  $("stage").addEventListener(type, () => {
+    if (intro.classList.contains("gone")) unlockMusic();
+  }, { once: true, capture: true });
 }
 $("brand-home").addEventListener("click", (e) => {
   e.preventDefault();

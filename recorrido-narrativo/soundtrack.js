@@ -83,8 +83,8 @@ export const SOUNDTRACK = Object.freeze({
     origin: "La Habana, Cuba (grabado en Nueva York)",
     note: "El pregón de Moisés Simons, grabado en Nueva York en 1930, desató la moda mundial de la rumba el mismo año del hotel.",
     channel: "Jaime Delgado (Cafe Mambo Project)",
-    backupId: "RdZvP8Hmmt8",
-    backup: { channel: "Vive La France!" },
+    backupId: "tUFToQNTZNM",
+    backup: { channel: "Don Azpiazú - Topic" },
   },
   "estadio-romelio-martinez": {
     videoId: "OlAa90UpWb8",
@@ -117,7 +117,7 @@ export const SOUNDTRACK = Object.freeze({
   },
   "edificio-scadta": {
     videoId: "dpfhNqQz8t0",
-    backupId: "jh9B-E0YkNM",
+    backupId: "nk_5Rzg4cbc",
     start: 0,
     title: "Bruca maniguá",
     artist: "Xavier Cugat y su Orquesta, canta Alfredo Valdés",
@@ -125,24 +125,28 @@ export const SOUNDTRACK = Object.freeze({
     origin: "Cuba (grabado en Nueva York)",
     note: "Afro de Arsenio Rodríguez grabado para Victor en Nueva York en 1937. Big band cubana que la radio llevaba por el Caribe en los años de Scadta.",
     channel: "Christopher Craig",
-    // La copia de respaldo es la misma pieza, en vivo, por su autor y Miguelito Valdés.
+    // La copia de respaldo es otra transferencia histórica de la grabación de 1937.
     backup: {
-      artist: "Arsenio Rodríguez y Miguelito Valdés (en vivo)",
-      year: "s. f.",
-      note: "El afro de Arsenio Rodríguez en una toma en vivo del autor con Miguelito Valdés, en Nueva York; la pieza es de 1937, los años de Scadta.",
-      channel: "bohemia y montuno",
+      year: "1937",
+      note: "Otra copia histórica del afro de Arsenio Rodríguez grabado en Nueva York en 1937, contemporáneo de los años de Scadta.",
+      channel: "Victor Monsanto",
     },
   },
   "intendencia-fluvial": {
-    videoId: "SA0Rkdfkh0Y",
-    backupId: "AHl6haIYREs",
+    videoId: "_Z2LfLBX2OQ",
+    backupId: "mgiNZ1TP8O0",
     start: 0,
     title: "Lágrimas negras",
     artist: "Trío Matamoros",
     year: "1931",
     origin: "Santiago de Cuba",
-    note: "Bolero-son que Miguel Matamoros compuso en 1929 y grabó hacia 1931. Los tríos cubanos llegaban en barco y por radio a los puertos de la costa.",
-    channel: "78rps",
+    note: "Bolero-son que Miguel Matamoros compuso en 1929 y grabó en febrero de 1931. Los tríos cubanos llegaban en barco y por radio a los puertos de la costa.",
+    channel: "Remember Our Music",
+    backup: {
+      year: "1955",
+      note: "Otra grabación histórica de «Lágrimas negras» interpretada por el propio Trío Matamoros.",
+      channel: "Salsa Ritmo y Clave",
+    },
   },
   "teatro-colon": {
     videoId: "iBwsV9bhqZk",
