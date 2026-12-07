@@ -38,37 +38,38 @@ ESRI_EXPORT_URL = (
     "Canvas/World_Dark_Gray_Base/MapServer/export"
 )
 
-# Exact verified WGS84 coordinates from recorrido-narrativo/highlights.js
+# Exact OSM / verified WGS84 rooftop coordinates for all 13 Barranquilla stops
 STOPS = [
-    ("estacion-montoya", 10.9875, -74.8010),
-    ("iglesia-san-nicolas", 10.9918, -74.7935),
-    ("antigua-aduana", 10.9921, -74.7969),
-    ("banco-dugand", 10.9952, -74.7925),
-    ("hotel-el-prado", 11.0050, -74.8080),
-    ("estadio-romelio-martinez", 11.0010, -74.7995),
-    ("cine-rex", 10.9968, -74.7920),
-    ("edificio-scadta", 10.9960, -74.7895),
-    ("intendencia-fluvial", 10.9945, -74.7985),
-    ("teatro-colon", 10.9962, -74.7908),
-    ("edificio-garcia", 10.9976, -74.7913),
-    ("bellas-artes", 11.0000, -74.7940),
-    ("caja-agraria", 11.0005, -74.7930),
+    ("estacion-montoya", 10.98954, -74.77957),
+    ("iglesia-san-nicolas", 10.98015, -74.77796),
+    ("antigua-aduana", 10.98841, -74.77888),
+    ("banco-dugand", 10.98139, -74.77611),
+    ("hotel-el-prado", 10.99916, -74.80031),
+    ("estadio-romelio-martinez", 10.99382, -74.80706),
+    ("cine-rex", 10.98489, -74.77980),
+    ("edificio-scadta", 10.98379, -74.77782),
+    ("intendencia-fluvial", 10.98578, -74.77583),
+    ("teatro-colon", 10.98625, -74.78397),
+    ("edificio-garcia", 10.98658, -74.78654),
+    ("bellas-artes", 10.99693, -74.79850),
+    ("caja-agraria", 10.98392, -74.77728),
 ]
 
 NEIGHBORHOOD_LABELS = [
-    ("EL PRADO", 11.0035, -74.8050),
-    ("PASEO BOLÍVAR", 10.9985, -74.7915),
-    ("CENTRO", 10.9915, -74.7940),
+    ("EL PRADO", 11.0004, -74.7958),
+    ("VÍA 40", 10.9942, -74.7804),
+    ("PASEO BOLÍVAR", 10.9832, -74.7838),
+    ("CENTRO", 10.9782, -74.7788),
 ]
 
-# Viewport in EPSG:3857 meters: frames all 13 stops across El Prado, Paseo Bolívar,
-# Centro, and Zona Portuaria while showcasing the real Caño de las Compañías and
-# Río Magdalena along the eastern shore, with zero geographic stretching (exact 14:9).
-# Anchor computed directly from Barranquilla center + exact Mercator span.
-CENTER_LAT = 10.9956
-CENTER_LON = -74.7915
-SPAN_Y_METERS = 2960.0
-SPAN_X_METERS = SPAN_Y_METERS * ASPECT  # 4604.444... m (exact 14:9 in EPSG:3857)
+# Viewport in EPSG:3857 meters: frames all 13 stops across El Prado, Centro,
+# Paseo Bolívar, and Vía 40 / Zona Portuaria while showcasing the real Caño de
+# las Compañías, Caño de la Auyama, and Río Magdalena along the eastern shore,
+# with zero geographic stretching (exact 14:9).
+CENTER_LAT = 10.9896
+CENTER_LON = -74.7890
+SPAN_Y_METERS = 3220.0
+SPAN_X_METERS = SPAN_Y_METERS * ASPECT  # 5008.888... m (exact 14:9 in EPSG:3857)
 
 
 def ll_to_3857(lat: float, lon: float) -> tuple[float, float]:
@@ -256,7 +257,7 @@ def main() -> None:
     print(f"Wrote {OUT_WEBP} ({size_bytes / 1024:.1f} KB)")
 
     raw_stops = [(slug, *project_point(lat, lon, bounds)) for slug, lat, lon in STOPS]
-    adj_stops = repel_close_points(raw_stops, min_dist=18.5)
+    adj_stops = repel_close_points(raw_stops, min_dist=13.5)
 
     print("\nStop projections (560x360):")
     for (slug, rx, ry), (_, ax, ay) in zip(raw_stops, adj_stops):

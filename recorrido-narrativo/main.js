@@ -3,7 +3,7 @@
    Recorrido narrativo guiado · Three.js local (vendor/) · sin build
    ============================================================ */
 
-import { FOCUSES, STOPS_GEO, MAP_ROUTE_LEGS } from "./highlights.js?v=20261206e";
+import { FOCUSES, STOPS_GEO, MAP_ROUTE_LEGS } from "./highlights.js?v=20261206f";
 
 /* Módulos Three.js se cargan dinámicamente (ver bootstrap al final):
    si falla WebGL o la carga, la parte narrativa sigue funcionando sin escena. */

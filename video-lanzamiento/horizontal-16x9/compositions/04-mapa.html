@@ -45,18 +45,18 @@
         <path id="s4-leg3-casing" d="" />
         <path id="s4-leg3-gold" d="" />
         <g id="s4-pins">
-          <circle class="s4-pin-past" cx="151.4" cy="291.7" r="3.4" /><circle class="s4-pin-past" cx="252.9" cy="232.4" r="3.4" />
-          <circle class="s4-pin-past" cx="206.9" cy="228.3" r="3.4" /><circle class="s4-pin-past" cx="266.5" cy="185.5" r="3.8" />
-          <circle class="s4-pin-future" cx="171.7" cy="105.5" r="2.6" /><circle class="s4-pin-future" cx="272.0" cy="164.9" r="2.6" />
-          <circle class="s4-pin-future" cx="307.4" cy="174.5" r="2.6" /><circle class="s4-pin-future" cx="185.2" cy="195.2" r="2.6" />
-          <circle class="s4-pin-future" cx="289.2" cy="171.7" r="2.6" /><circle class="s4-pin-future" cx="283.9" cy="151.0" r="2.6" />
-          <circle class="s4-pin-future" cx="244.7" cy="120.0" r="2.6" /><circle class="s4-pin-future" cx="261.1" cy="111.7" r="2.6" />
+          <circle class="s4-pin-past" cx="397.4" cy="180.8" r="3.4" /><circle class="s4-pin-past" cx="417.4" cy="299.8" r="3.4" />
+          <circle class="s4-pin-past" cx="406.0" cy="195.1" r="3.4" /><circle class="s4-pin-past" cx="440.4" cy="284.1" r="3.8" />
+          <circle class="s4-pin-future" cx="55.2" cy="126.5" r="2.6" /><circle class="s4-pin-future" cx="394.5" cy="239.7" r="2.6" />
+          <circle class="s4-pin-future" cx="416.1" cy="254.4" r="2.6" /><circle class="s4-pin-future" cx="443.9" cy="228.4" r="2.6" />
+          <circle class="s4-pin-future" cx="342.6" cy="222.5" r="2.6" /><circle class="s4-pin-future" cx="310.6" cy="218.3" r="2.6" />
+          <circle class="s4-pin-future" cx="161.8" cy="87.1" r="2.6" /><circle class="s4-pin-future" cx="428.9" cy="251.3" r="2.6" />
         </g>
-        <g id="s4-pin-prado" transform="translate(56.6, 50.4)">
+        <g id="s4-pin-prado" transform="translate(139.2, 58.8)">
           <circle id="s4-prado-halo" r="9.5" fill="rgba(242, 196, 107, 0.25)" stroke="#F2C46B" stroke-width="1.2" />
           <circle id="s4-prado-core" r="3.8" fill="#F2C46B" stroke="#0B1220" stroke-width="1.2" />
         </g>
-        <g id="s4-active-pulse" transform="translate(266.5, 185.5)">
+        <g id="s4-active-pulse" transform="translate(440.4, 284.1)">
           <circle r="7.2" fill="rgba(242, 196, 107, 0.30)" stroke="#F2C46B" stroke-width="1.1" />
           <circle r="3.4" fill="#F2E9D8" stroke="#0B1220" stroke-width="1.2" />
         </g>
@@ -81,7 +81,7 @@
 
     <div id="s4-telemetry-plate" data-hold="true">
       <div id="s4-coords-row">
-        <span id="s4-coords-live" data-layout-ignore="true">10.9952° N · 74.7925° O</span>
+        <span id="s4-coords-live" data-layout-ignore="true">10.9814° N · 74.7761° O</span>
       </div>
       <p id="s4-subline">Del puerto al barrio-jardín El Prado (1920 – 1930).</p>
     </div>
@@ -106,20 +106,20 @@
       }
 
       const LEGS_PAST = [
-        [[151.4, 291.7], [154.5, 278.1], [176.6, 276.1], [177.4, 272.0], [191.3, 275.4], [228.3, 272.9], [234.5, 253.8], [243.4, 256.4], [249.6, 233.6], [252.9, 232.4]],
-        [[252.9, 232.4], [244.9, 230.9], [238.0, 237.3], [206.9, 228.3]],
-        [[206.9, 228.3], [219.3, 232.0], [224.1, 215.2], [235.8, 197.0], [239.8, 200.8], [260.9, 179.3], [266.5, 185.5]],
+        [[397.4,180.8],[402.2,180.2],[415.7,193.8],[412.9,196.8],[410.5,205.2],[417.3,207.1],[425.3,211.9],[426.3,224.6],[429.7,231.0],[418.4,265.0],[414.0,285.8],[412.5,295.2],[417.4,299.8]],
+        [[417.4,299.8],[412.5,295.2],[414.0,285.8],[418.4,265.0],[429.7,231.0],[426.3,224.6],[425.3,211.9],[417.3,207.1],[410.5,205.2],[410.8,203.9],[408.0,202.5],[406.0,195.1]],
+        [[406.0,195.1],[408.0,202.5],[410.8,203.9],[410.5,205.2],[421.7,209.2],[425.5,212.4],[426.3,224.6],[429.7,231.0],[427.7,236.4],[429.9,237.6],[430.1,245.6],[433.7,246.6],[436.2,268.4],[440.4,284.1]],
       ];
-      const LEG_3 = [[266.5, 185.5], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [234.3, 177.5], [218.4, 166.6], [207.3, 160.9], [152.2, 138.3], [144.9, 133.2], [138.1, 125.9], [98.1, 71.3], [92.8, 72.1], [57.1, 58.9], [56.6, 55.4], [58.7, 50.1], [56.6, 50.4]];
+      const LEG_3 = [[440.4,284.1],[436.2,268.4],[433.7,246.6],[430.1,245.6],[429.9,237.6],[427.7,236.4],[429.7,231.0],[427.2,227.7],[387.2,222.1],[360.8,216.2],[298.8,197.9],[292.7,196.6],[292.3,197.9],[275.0,192.3],[275.4,191.0],[245.9,182.7],[250.2,167.7],[252.6,163.6],[252.8,140.6],[247.6,139.4],[247.3,136.5],[213.8,102.8],[211.5,98.8],[206.9,101.6],[192.2,91.6],[182.0,86.4],[131.4,65.6],[132.1,64.5],[127.8,60.5],[139.2,58.8]];
       const LEGS_FUTURE = [
-        [[56.6, 50.4], [58.7, 50.1], [56.6, 55.4], [57.1, 58.9], [92.8, 72.1], [98.1, 71.3], [143.3, 131.5], [174.0, 108.8], [171.7, 105.5]],
-        [[171.7, 105.5], [187.2, 126.7], [196.5, 119.8], [197.8, 120.7], [199.9, 119.0], [226.5, 155.3], [236.8, 147.9], [238.6, 150.3], [248.3, 143.2], [261.1, 158.6], [272.0, 164.9]],
-        [[272.0, 164.9], [284.0, 160.8], [287.1, 155.0], [305.7, 165.8], [307.4, 174.5]],
-        [[307.4, 174.5], [282.3, 183.1], [275.0, 191.0], [272.6, 190.7], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [196.2, 201.0], [185.2, 195.2]],
-        [[185.2, 195.2], [196.2, 201.0], [239.3, 174.5], [241.8, 178.8], [251.9, 188.3], [260.9, 179.3], [272.6, 190.7], [275.0, 191.0], [282.3, 183.1], [289.2, 171.7]],
-        [[289.2, 171.7], [305.7, 165.8], [283.9, 151.0]],
-        [[283.9, 151.0], [273.6, 143.3], [252.6, 112.9], [244.7, 120.0]],
-        [[244.7, 120.0], [251.3, 113.1], [261.1, 111.7]],
+        [[139.2,58.8],[133.5,54.2],[97.1,82.3],[79.8,111.8],[78.0,110.8],[72.8,118.2],[62.2,138.1],[58.8,138.6],[56.9,137.4],[53.1,139.0],[48.7,134.2],[42.8,135.5],[46.4,131.0],[55.2,126.5]],
+        [[55.2,126.5],[46.4,131.0],[42.8,135.5],[48.7,134.2],[53.1,139.0],[56.9,137.4],[58.8,138.6],[62.2,138.1],[72.0,121.2],[126.6,151.6],[254.4,187.5],[291.8,199.3],[292.8,200.9],[315.3,207.3],[315.6,206.0],[352.2,216.5],[392.9,225.3],[389.9,239.3],[394.5,239.7]],
+        [[394.5,239.7],[411.4,248.3],[416.1,254.4]],
+        [[416.1,254.4],[422.4,252.9],[423.8,247.9],[430.2,245.0],[433.7,246.6],[439.8,246.6],[439.2,241.8],[437.3,239.4],[442.0,237.6],[443.1,235.0],[443.7,230.5],[441.4,229.4],[443.9,228.4]],
+        [[443.9,228.4],[441.4,229.4],[443.7,230.5],[443.1,235.0],[442.0,237.6],[437.3,239.4],[432.8,235.9],[429.2,230.5],[386.7,224.4],[352.2,216.5],[350.1,226.4],[342.6,222.5]],
+        [[342.6,222.5],[312.8,215.6],[310.6,218.3]],
+        [[310.6,218.3],[313.0,214.9],[310.8,214.3],[311.2,213.0],[306.8,211.7],[307.5,209.1],[301.8,205.9],[302.4,203.7],[254.4,187.5],[255.0,185.2],[245.9,182.7],[250.2,167.7],[252.6,163.6],[252.8,140.6],[247.6,139.4],[247.3,136.5],[213.8,102.8],[211.5,98.8],[204.6,102.2],[191.2,93.3],[173.0,84.8],[170.2,90.9],[161.8,87.1]],
+        [[161.8,87.1],[170.2,90.9],[173.0,84.8],[191.2,93.3],[204.6,102.2],[211.5,98.8],[213.8,102.8],[247.3,136.5],[247.6,139.4],[252.8,140.6],[252.6,163.6],[250.2,167.7],[245.9,182.7],[275.4,191.0],[275.0,192.3],[292.3,197.9],[292.7,196.6],[298.8,197.9],[352.7,214.1],[379.9,220.8],[379.5,222.9],[392.9,225.3],[390.3,239.9],[428.9,251.3]],
       ];
 
       function mergeLegs(legs) {
@@ -166,29 +166,29 @@
         const px = LEG_3[seg][0] + (LEG_3[seg + 1][0] - LEG_3[seg][0]) * f;
         const py = LEG_3[seg][1] + (LEG_3[seg + 1][1] - LEG_3[seg][1]) * f;
         pulseEl.setAttribute("transform", "translate(" + px.toFixed(2) + "," + py.toFixed(2) + ")");
-        coordsEl.textContent = (10.9952 + 0.0098 * p).toFixed(4) + "° N · " + (74.7925 + 0.0155 * p).toFixed(4) + "° O";
+        coordsEl.textContent = (10.98139 + 0.01777 * p).toFixed(4) + "° N · " + (74.77611 + 0.02420 * p).toFixed(4) + "° O";
       }
       applyProgress(0);
 
       const routeState = { u: 0 };
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#map-world", { scale: 1.25, x: -80, y: -480 }, { scale: 1.25, x: -80, y: -480, duration: 0.001 }, 0);
+      tl.fromTo("#map-world", { scale: 1.35, x: -958, y: -794 }, { scale: 1.35, x: -958, y: -794, duration: 0.001 }, 0);
       tl.fromTo(routeState, { u: 0 }, { u: 0, duration: 0.001, onUpdate: function () { applyProgress(routeState.u); } }, 0);
       tl.fromTo("#s4-compass-wrap", { rotation: 0 }, { rotation: 0, duration: 0.001 }, 0);
       tl.fromTo("#s4-top-plate", { opacity: 0, y: -14 }, { opacity: 0, y: -14, duration: 0.001 }, 0);
       tl.fromTo("#s4-telemetry-plate", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
       tl.fromTo("#s4-prado-halo", { opacity: 0, scale: 0.6 }, { opacity: 0, scale: 0.6, duration: 0.001 }, 0);
-      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 652px 581px)" }, { clipPath: "circle(0px at 652px 581px)", duration: 0.001 }, 0);
+      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 1060px 541px)" }, { clipPath: "circle(0px at 1060px 541px)", duration: 0.001 }, 0);
 
       tl.fromTo("#s4-top-plate", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.06);
       tl.fromTo("#s4-telemetry-plate", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out", immediateRender: false }, 0.10);
       tl.fromTo("#s4-compass-wrap", { rotation: 0 }, { rotation: 28, duration: 6.95, ease: "sine.inOut", immediateRender: false }, 0);
       tl.fromTo(routeState, { u: 0 }, { u: 1, duration: 5.15, ease: "sine.inOut", immediateRender: false, onUpdate: function () { applyProgress(routeState.u); } }, 0.25);
-      tl.fromTo("#map-world", { scale: 1.25, x: -80, y: -480 }, { scale: 2.88, x: 0, y: 0, duration: 5.45, ease: "sine.inOut", immediateRender: false }, 0.20);
+      tl.fromTo("#map-world", { scale: 1.35, x: -958, y: -794 }, { scale: 2.30, x: -221, y: 0, duration: 5.45, ease: "sine.inOut", immediateRender: false }, 0.20);
       tl.fromTo("#s4-prado-halo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.55, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 5.55);
       tl.fromTo("#s4-top-plate", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.20, ease: "power2.in", immediateRender: false }, 5.92);
       tl.fromTo("#s4-telemetry-plate", { opacity: 1, y: 0 }, { opacity: 0, y: 10, duration: 0.20, ease: "power2.in", immediateRender: false }, 5.92);
-      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 652px 581px)" }, { clipPath: "circle(2400px at 652px 581px)", duration: 0.82, ease: "expo.in", immediateRender: false }, 6.15);
+      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 1060px 541px)" }, { clipPath: "circle(2400px at 1060px 541px)", duration: 0.82, ease: "expo.in", immediateRender: false }, 6.15);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s4-mapa"] = tl;
