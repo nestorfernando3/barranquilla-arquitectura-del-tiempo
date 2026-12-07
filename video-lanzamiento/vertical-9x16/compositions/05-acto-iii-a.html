@@ -204,17 +204,6 @@
           muted
           playsinline
         ></video>
-
-        <!-- Golden architectural pool & courtyard wireframe aligned to El Prado pool -->
-        <svg id="s5-pool-blueprint" viewBox="0 0 1080 1200" data-layout-ignore="true">
-          <polygon class="s5-bp-casing" pathLength="1000" points="274,938 806,734 1054,984 522,1194" />
-          <polygon class="s5-bp-casing" pathLength="1000" points="356,1006 756,850 932,1026 532,1186" />
-          <polygon class="s5-bp-stroke" pathLength="1000" points="274,938 806,734 1054,984 522,1194" />
-          <polygon class="s5-bp-stroke" pathLength="1000" points="356,1006 756,850 932,1026 532,1186" />
-          <line class="s5-bp-stroke" pathLength="1000" x1="444" y1="1096" x2="844" y2="938" />
-          <line class="s5-bp-stroke" pathLength="1000" x1="556" y1="928" x2="732" y2="1106" />
-          <circle cx="644" cy="1017" r="10" fill="none" stroke="#F2C46B" stroke-width="2" />
-        </svg>
       </div>
 
       <div id="s5-romelio-wrap">
@@ -247,7 +236,7 @@
       </div>
 
       <div id="s5-card-2" class="s5-card" data-hold="true">
-        <div id="s5-meta-2" class="s5-meta">1934 · ART DÉCO DEPORTIVO</div>
+        <div id="s5-meta-2" class="s5-meta">1934</div>
         <h2 id="s5-building-2" class="s5-building">Estadio Romelio Martínez</h2>
         <p id="s5-copy-2" class="s5-narrative">
           Aletas déco y torres como proas para la multitud moderna del domingo.
@@ -273,20 +262,6 @@
       { clipPath: "circle(140px at 50% 42%)", x: 0 },
       { clipPath: "circle(2200px at 50% 42%)", x: 0, duration: 0.45, ease: "power3.out" },
       0.0
-    );
-
-    // Golden architectural pool wireframe draw (0.10s to 1.45s) and fade (2.35s to 2.95s)
-    tl.fromTo(
-      [".s5-bp-casing", ".s5-bp-stroke"],
-      { strokeDashoffset: 1000 },
-      { strokeDashoffset: 0, duration: 1.15, stagger: 0.04, ease: "power2.out" },
-      0.10
-    );
-    tl.fromTo(
-      "#s5-pool-blueprint",
-      { opacity: 0.96 },
-      { opacity: 0, duration: 0.60, ease: "power2.inOut", immediateRender: false },
-      2.35
     );
 
     // Fast 8-frame horizontal whip transition at t = 6.0s (44.0s climax downbeat)

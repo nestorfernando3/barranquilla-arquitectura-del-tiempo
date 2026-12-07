@@ -297,19 +297,55 @@ async function captureJob(browser, job) {
     content: `body > :not(#inspector-stage) { display: none !important; opacity: 0 !important; }`,
   });
 
-  await page.evaluate((fov) => {
+  await page.evaluate(({ fov, hideGround }) => {
     const { camera, renderer, controls, scene } = window.__inspector;
     renderer.setAnimationLoop(null);
     controls.autoRotate = false;
     controls.enableDamping = false;
-    // Remove circular turntable coaster edge and concentric rings completely
+    scene.fog = null;
+    // Eliminate turntable rings, dark mist skirt, horizon fog bar, and coplanar glass/pool Z-fighting
     scene.traverse((o) => {
-      if (o.geometry && o.geometry.type === "RingGeometry") o.visible = false;
-      if (o.geometry && o.geometry.type === "CircleGeometry") o.scale.setScalar(8);
+      if (!o.isMesh) return;
+      if ((o.geometry && o.geometry.type === "RingGeometry") || o.name === "entorno-bruma-suelo") {
+        o.visible = false;
+        return;
+      }
+      if (o.geometry && o.geometry.type === "CircleGeometry") {
+        if (hideGround) {
+          o.visible = false;
+        } else {
+          o.scale.setScalar(12);
+          if (o.material) o.material.fog = false;
+        }
+        return;
+      }
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (!m) continue;
+        const id = `${o.name || ""} ${m.name || ""}`;
+        if (/vitral|vidrio|cristal|ventana/.test(id)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -4;
+          m.polygonOffsetUnits = -4;
+          m.needsUpdate = true;
+        } else if (/agua_piscina/.test(id)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -3;
+          m.polygonOffsetUnits = -3;
+          m.needsUpdate = true;
+        } else if (/azulejo_piscina/.test(id)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -1.5;
+          m.polygonOffsetUnits = -1.5;
+          m.needsUpdate = true;
+        }
+      }
     });
+    camera.near = 0.25;
+    camera.far = 90;
     camera.fov = fov;
     camera.updateProjectionMatrix();
-  }, take.fov);
+  }, { fov: take.fov, hideGround: take.el0 < 20 });
 
   const isPortraitDual = label === "9x16";
   for (let f = 0; f < take.frames; f++) {
@@ -362,6 +398,11 @@ async function captureJob(browser, job) {
 
         controls.update();
         env.update(1 / 30, sec + 4.0);
+        // Keep sky dome horizon level and smooth so no dark low-depression band cuts across palms/sky
+        const sky = scene.getObjectByName("entorno-cielo");
+        if (sky && sky.material && sky.material.uniforms && sky.material.uniforms.uHorizonN) {
+          sky.material.uniforms.uHorizonN.value.set(0, 1, 0);
+        }
         renderer.render(scene, camera);
       },
       { take, tNorm, sec, width, height, isPortraitDual }

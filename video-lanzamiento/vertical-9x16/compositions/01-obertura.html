@@ -141,7 +141,7 @@
     #s1-copy-block {
       position: absolute;
       left: 88px;
-      top: 1200px;
+      top: 1226px;
       width: 900px;
       z-index: 7;
     }
@@ -271,9 +271,6 @@
       <div id="s1-gold-rule" data-layout-ignore="true"></div>
 
       <div id="s1-copy-block" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
-        <div id="s1-mask-kicker" class="s1-line-mask" data-layout-allow-overflow="true">
-          <div id="s1-kicker">TRECE EDIFICIOS · CUATRO ACTOS</div>
-        </div>
         <div id="s1-mask-title" class="s1-line-mask" data-layout-allow-overflow="true">
           <h1 id="s1-title">Barranquilla</h1>
         </div>
@@ -328,16 +325,10 @@
 
     // Line-masked typographic entrances inside the #131C2B ink block
     tl.fromTo(
-      "#s1-kicker",
-      { y: 36, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" },
-      0.02
-    );
-    tl.fromTo(
       "#s1-title",
       { y: 88, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
-      0.10
+      0.04
     );
     tl.fromTo(
       "#s1-subtitle",

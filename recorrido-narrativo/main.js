@@ -1713,6 +1713,20 @@ function prepare(gltfScene) {
       const mats = Array.isArray(node.material) ? node.material : [node.material];
       for (const m of mats) {
         if (!m) continue;
+        const matId = `${node.name || ""} ${m.name || ""}`;
+        if (/vitral|vidrio|cristal|ventana/.test(matId)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -4;
+          m.polygonOffsetUnits = -4;
+        } else if (/agua_piscina/.test(matId)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -3;
+          m.polygonOffsetUnits = -3;
+        } else if (/azulejo_piscina/.test(matId)) {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -1.5;
+          m.polygonOffsetUnits = -1.5;
+        }
         for (const key of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap"]) {
           if (m[key]) {
             m[key].anisotropy = maxAniso;

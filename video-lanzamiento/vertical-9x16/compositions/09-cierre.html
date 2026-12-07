@@ -43,13 +43,11 @@
     #s9-map-frame {
       position: absolute;
       left: 0;
-      top: 468px;
+      top: 356px;
       width: 1080px;
-      height: 828px;
+      height: 980px;
       overflow: hidden;
-      background: #0F3A3C;
-      border-top: 1.5px solid rgba(242, 196, 107, 0.35);
-      border-bottom: 1.5px solid rgba(242, 196, 107, 0.35);
+      background: #0B1220;
       z-index: 2;
     }
 
@@ -109,7 +107,7 @@
     #s9-compass {
       position: absolute;
       left: 540px;
-      top: 862px;
+      top: 846px;
       width: 580px;
       height: 580px;
       margin-left: -290px;
@@ -122,40 +120,29 @@
     #s9-top-plate {
       position: absolute;
       left: 84px;
-      top: 226px;
+      top: 174px;
       width: 906px;
       background: #0F3A3C;
-      border: 1.5px solid rgba(242, 196, 107, 0.6);
-      padding: 20px 32px 22px;
+      border: 1px solid rgba(242, 196, 107, 0.45);
+      padding: 18px 28px 20px;
       z-index: 12;
     }
 
-    #s9-kicker {
-      font-family: "Jost", sans-serif;
-      font-weight: 500;
-      font-size: 30px;
-      line-height: 1.2;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #F2C46B;
-    }
-
     #s9-title {
-      margin-top: 6px;
       font-family: "Piazzolla", serif;
       font-weight: 600;
-      font-size: 56px;
-      line-height: 1.05;
+      font-size: 52px;
+      line-height: 1.06;
       letter-spacing: -0.018em;
       color: #F2E9D8;
     }
 
     #s9-thesis {
-      margin-top: 10px;
+      margin-top: 8px;
       font-family: "Piazzolla", serif;
       font-weight: 400;
       font-style: italic;
-      font-size: 36px;
+      font-size: 34px;
       line-height: 1.22;
       color: #F2E9D8;
     }
@@ -163,11 +150,11 @@
     #s9-bottom-plate {
       position: absolute;
       left: 84px;
-      top: 1192px;
+      top: 1320px;
       width: 906px;
       background: #0F3A3C;
-      border: 1.5px solid rgba(242, 196, 107, 0.6);
-      padding: 22px 30px 24px;
+      border: 1px solid rgba(242, 196, 107, 0.45);
+      padding: 16px 28px 18px;
       z-index: 12;
     }
 
@@ -303,7 +290,6 @@
     </div>
 
     <div id="s9-top-plate" data-hold="true" data-layout-allow-safe-zone="true">
-      <div id="s9-kicker">1871 – 1961 · TRECE EDIFICIOS</div>
       <h2 id="s9-title">Barranquilla · Arquitectura del tiempo</h2>
       <p id="s9-thesis">
         De los muros gruesos a los quiebrasoles: noventa años aprendiendo a hacer sombra.
@@ -334,7 +320,7 @@
             <rect x="73" y="74" width="24" height="18.6" rx="6" fill="#1d9b94"/>
           </svg>
         </div>
-        <div id="s9-brand-label">GRUPO SENTIDOS · RECORRIDO INTERACTIVO</div>
+        <div id="s9-brand-label">GRUPO SENTIDOS</div>
       </div>
 
       <div id="s9-url" data-var-text="cta-url">
@@ -349,13 +335,11 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Full-bleed edge-to-edge framing across x: 0..1080 and y: 468..1296
-    // x = -48, scale = 0.61 => map spans x: -48..1318 (covers 0..1080 with zero left/right gap)
-    // and y: -6..872 (covers 828px window), centering all 13 stops in x: 90..702 and y: 584..1174!
+    // Generous open framing: all 13 pins sit comfortably in y: 485..1180 with >105px clear streets from both plates
     tl.fromTo(
       "#s9-map-world",
-      { x: -42, y: -4, scale: 0.605 },
-      { x: -56, y: -12, scale: 0.618, duration: 5.0, ease: "sine.inOut" },
+      { x: -24, y: -16, scale: 0.72 },
+      { x: -38, y: -26, scale: 0.74, duration: 5.0, ease: "sine.inOut" },
       0.0
     );
 

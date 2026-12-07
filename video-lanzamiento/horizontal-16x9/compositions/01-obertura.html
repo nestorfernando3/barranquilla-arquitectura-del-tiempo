@@ -31,7 +31,7 @@
       letter-spacing: -0.03em; color: #131C2B; font-variant-numeric: lining-nums tabular-nums;
     }
     #s1-copy {
-      position: absolute; left: 1190px; top: 248px; width: 620px;
+      position: absolute; left: 1190px; top: 318px; width: 620px;
       display: flex; flex-direction: column; align-items: flex-start; z-index: 5;
     }
     .s1-mask-row { width: 100%; }
@@ -75,12 +75,10 @@
     </div>
 
     <div id="s1-copy" data-hold="true">
-      <div class="s1-mask-row" id="s1-row-kicker"><div id="s1-kicker">TRECE EDIFICIOS · CUATRO ACTOS</div></div>
       <div class="s1-mask-row" id="s1-row-title"><h1 id="s1-title">Barranquilla</h1></div>
       <div class="s1-mask-row" id="s1-row-sub"><div id="s1-subtitle">Arquitectura del tiempo</div></div>
       <div id="s1-copy-rule" data-layout-ignore="true"></div>
       <div class="s1-mask-row" id="s1-row-line"><p id="s1-line">Noventa años en noventa segundos.</p></div>
-      <div class="s1-mask-row" id="s1-row-years"><div id="s1-span-years">1871 – 1961</div></div>
     </div>
 
     <div id="s1-portal" data-layout-ignore="true"></div>
@@ -96,12 +94,10 @@
       tl.fromTo("#s1-col-2", { y: 0 }, { y: 0, duration: 0.001 }, 0);
       tl.fromTo("#s1-col-3", { y: 0 }, { y: 0, duration: 0.001 }, 0);
       tl.fromTo("#s1-copy", { opacity: 1 }, { opacity: 1, duration: 0.001 }, 0);
-      tl.fromTo("#s1-row-kicker", { opacity: 1, y: 0, clipPath: "inset(-10% -4% -20% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-10% -4% -20% -4%)", duration: 0.001 }, 0);
-      tl.fromTo("#s1-row-title", { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-title", { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.001 }, 0);
       tl.fromTo("#s1-row-sub", { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
       tl.fromTo("#s1-copy-rule", { scaleX: 0 }, { scaleX: 0, duration: 0.001 }, 0);
       tl.fromTo("#s1-row-line", { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
-      tl.fromTo("#s1-row-years", { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
       tl.fromTo("#s1-portal", { clipPath: "circle(0px at 400px 946px)" }, { clipPath: "circle(0px at 400px 946px)", duration: 0.001 }, 0);
 
       tl.fromTo("#s1-col-0", { y: 0 }, { y: -440, duration: 1.05, ease: "expo.out", immediateRender: false }, 0.15);
@@ -109,11 +105,9 @@
       tl.fromTo("#s1-col-2", { y: 0 }, { y: -1760, duration: 1.54, ease: "expo.out", immediateRender: false }, 0.23);
       tl.fromTo("#s1-col-3", { y: 0 }, { y: -1760, duration: 1.62, ease: "expo.out", immediateRender: false }, 0.26);
 
-      tl.fromTo("#s1-row-title", { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.42, ease: "power4.out", immediateRender: false }, 0.06);
-      tl.fromTo("#s1-row-sub", { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power4.out", immediateRender: false }, 0.18);
-      tl.fromTo("#s1-copy-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "expo.out", immediateRender: false }, 0.36);
-      tl.fromTo("#s1-row-line", { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power3.out", immediateRender: false }, 0.48);
-      tl.fromTo("#s1-row-years", { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.42, ease: "power3.out", immediateRender: false }, 0.68);
+      tl.fromTo("#s1-row-sub", { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power4.out", immediateRender: false }, 0.12);
+      tl.fromTo("#s1-copy-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "expo.out", immediateRender: false }, 0.30);
+      tl.fromTo("#s1-row-line", { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power3.out", immediateRender: false }, 0.42);
 
       tl.fromTo("#s1-copy", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, 6.40);
       tl.fromTo("#s1-poster-stage", { scale: 1 }, { scale: 28, duration: 1.38, ease: "expo.in", immediateRender: false }, 6.60);

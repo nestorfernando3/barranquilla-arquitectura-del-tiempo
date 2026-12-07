@@ -12,26 +12,25 @@
     #s9-route-gold { fill: none; stroke: #F2C46B; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
     .s9-pin-halo { fill: rgba(242, 196, 107, 0.28); stroke: #F2C46B; stroke-width: 1.2; }
     .s9-pin-core { fill: #F2C46B; stroke: #0B1220; stroke-width: 1.2; }
-    #s9-compass-wrap { position: absolute; left: 1410px; top: 96px; width: 390px; height: 390px; opacity: 0.44; z-index: 4; pointer-events: none; transform-origin: 195px 195px; }
+    #s9-compass-wrap { position: absolute; left: 46px; top: 560px; width: 390px; height: 390px; opacity: 0.34; z-index: 4; pointer-events: none; transform-origin: 195px 195px; }
     #s9-monument-plate {
-      position: absolute; left: 100px; top: 84px; width: 980px; padding: 26px 36px 30px;
-      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.6);
-      display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 8;
+      position: absolute; left: 1126px; top: 108px; width: 704px; padding: 34px 40px 36px;
+      background: #0F3A3C; border: 1px solid rgba(242, 196, 107, 0.45);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px; z-index: 8;
     }
-    #s9-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C46B; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
-    #s9-title { font-family: "Piazzolla", serif; font-size: 58px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #F2E9D8; }
-    #s9-thesis { margin-top: 4px; font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.28; color: #F2E9D8; }
+    #s9-title { font-family: "Piazzolla", serif; font-size: 56px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #F2E9D8; }
+    #s9-thesis { font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.28; color: #F2E9D8; }
     #s9-colophon-bar {
-      position: absolute; left: 100px; top: 804px; width: 1720px; padding: 26px 36px;
-      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.6);
-      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 36px; z-index: 8;
+      position: absolute; left: 1126px; top: 590px; width: 704px; padding: 28px 40px 30px;
+      background: #0F3A3C; border: 1px solid rgba(242, 196, 107, 0.45);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 18px; z-index: 8;
     }
-    #s9-colophon-left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 1250px; }
-    #s9-url { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.02em; color: #F2C46B; line-height: 1.22; }
-    #s9-music { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: 0.01em; color: #F2E9D8; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
-    #s9-brand-seal { display: flex; flex-direction: row; align-items: center; gap: 20px; flex-shrink: 0; }
-    #s9-logo-box { width: 76px; height: 76px; padding: 10px; background: #F2E9D8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    #s9-logo-img { width: 56px; height: 56px; display: block; }
+    #s9-colophon-left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
+    #s9-url { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.01em; color: #F2C46B; line-height: 1.24; overflow-wrap: anywhere; }
+    #s9-music { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: 0.01em; color: #F2E9D8; line-height: 1.26; font-variant-numeric: lining-nums tabular-nums; }
+    #s9-brand-seal { display: flex; flex-direction: row; align-items: center; gap: 18px; flex-shrink: 0; }
+    #s9-logo-box { width: 68px; height: 68px; padding: 10px; background: #F2E9D8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #s9-logo-img { width: 48px; height: 48px; display: block; }
     #s9-brand-name { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #F2E9D8; line-height: 1.2; }
     #s9-open-louvers { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
     .s9-open-louver { position: absolute; top: 0; width: 162px; height: 1080px; background: #0F3A3C; transform-origin: right center; }
@@ -74,19 +73,18 @@
     </div>
 
     <div id="s9-monument-plate" data-hold="true">
-      <div id="s9-kicker">1871 – 1961 · TRECE EDIFICIOS</div>
       <h2 id="s9-title">Barranquilla · Arquitectura del tiempo</h2>
       <p id="s9-thesis">De los muros gruesos a los quiebrasoles: noventa años aprendiendo a hacer sombra.</p>
     </div>
 
     <div id="s9-colophon-bar" data-hold="true">
+      <div id="s9-brand-seal">
+        <div id="s9-logo-box" data-layout-ignore="true"><img id="s9-logo-img" src="assets/logo-grupo-sentidos.svg" width="48" height="48" alt="Grupo Sentidos" /></div>
+        <div id="s9-brand-name">GRUPO SENTIDOS</div>
+      </div>
       <div id="s9-colophon-left">
         <div id="s9-url" data-var-text="cta-url">nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo</div>
-        <div id="s9-music">«Viva el Carnaval» (1929) · Ángel María Camacho y Cano · Canta Alcides Briceño</div>
-      </div>
-      <div id="s9-brand-seal">
-        <div id="s9-logo-box" data-layout-ignore="true"><img id="s9-logo-img" src="assets/logo-grupo-sentidos.svg" width="56" height="56" alt="Grupo Sentidos" /></div>
-        <div id="s9-brand-name">GRUPO SENTIDOS</div>
+        <div id="s9-music">«Viva el Carnaval» (1929) · Camacho y Cano · Alcides Briceño</div>
       </div>
     </div>
 
@@ -144,7 +142,7 @@
       const stopPins = document.querySelectorAll(".s9-stop-pin");
       const tl = gsap.timeline({ paused: true });
 
-      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -16 }, { scale: 0.865, x: 0, y: -16, duration: 0.001 }, 0);
+      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -36 }, { scale: 0.865, x: 0, y: -36, duration: 0.001 }, 0);
       tl.fromTo("#s9-compass-wrap", { rotation: 0 }, { rotation: 0, duration: 0.001 }, 0);
       tl.fromTo("#s9-monument-plate", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.001 }, 0);
       tl.fromTo("#s9-colophon-bar", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.001 }, 0);
@@ -156,7 +154,7 @@
         tl.fromTo(openLouvers[i], { scaleX: 1 }, { scaleX: 0, duration: 0.20, ease: "power3.out", immediateRender: false }, i * 0.014);
       }
 
-      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -16 }, { scale: 0.90, x: -34, y: -42, duration: 4.98, ease: "sine.out", immediateRender: false }, 0);
+      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -36 }, { scale: 0.885, x: -16, y: -54, duration: 4.98, ease: "sine.out", immediateRender: false }, 0);
       tl.fromTo("#s9-compass-wrap", { rotation: 0 }, { rotation: 16, duration: 4.98, ease: "sine.out", immediateRender: false }, 0);
 
       for (let i = 0; i < stopPins.length; i++) {

@@ -32,7 +32,7 @@
     #s6-header {
       position: absolute;
       left: 84px;
-      top: 224px;
+      top: 256px;
       width: 912px;
       z-index: 6;
     }
@@ -253,7 +253,6 @@
     </svg>
 
     <div id="s6-header" data-layout-allow-safe-zone="true">
-      <div id="s6-kicker">ACTO III · SIMULTANEIDAD MODERNA</div>
       <h2 id="s6-title">Vértigo déco · 1935–1937</h2>
     </div>
 
@@ -397,16 +396,10 @@
 
     // Header entrance
     tl.fromTo(
-      "#s6-kicker",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" },
-      0.06
-    );
-    tl.fromTo(
       "#s6-title",
       { opacity: 0, y: 18 },
       { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
-      0.12
+      0.06
     );
     tl.fromTo(
       "#s6-header",
