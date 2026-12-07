@@ -26,206 +26,322 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: #0B1220;
     }
 
-    #s9-bg {
+    #s9-dossier-bg {
       position: absolute;
       inset: 0;
-      background: #0b1522;
+      background: #0B1220;
+      background-image:
+        linear-gradient(to right, rgba(242, 196, 107, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 196, 107, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
       z-index: 1;
     }
 
-    #v-caja-cierre {
+    #s9-map-frame {
       position: absolute;
       left: 0;
-      top: 0;
+      top: 468px;
       width: 1080px;
-      height: 1920px;
-      object-fit: cover;
+      height: 828px;
+      overflow: hidden;
+      background: #0F3A3C;
+      border-top: 1.5px solid rgba(242, 196, 107, 0.35);
+      border-bottom: 1.5px solid rgba(242, 196, 107, 0.35);
       z-index: 2;
     }
 
-    #s9-scrim {
+    #s9-map-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2240px;
+      height: 1440px;
+      transform-origin: 0 0;
+    }
+
+    #s9-map-surface {
+      width: 2240px;
+      height: 1440px;
+      background-image: url("assets/map/barranquilla-map-dossier.webp");
+      background-size: 2240px 1440px;
+      background-repeat: no-repeat;
+    }
+
+    #s9-map-svg {
       position: absolute;
       inset: 0;
-      background: rgba(11, 21, 34, 0.84);
-      z-index: 3;
-      pointer-events: none;
+      width: 2240px;
+      height: 1440px;
+      overflow: visible;
     }
 
-    #s9-stack {
+    #s9-full-glow {
+      fill: none;
+      stroke: rgba(242, 196, 107, 0.32);
+      stroke-width: 8.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #s9-full-route {
+      fill: none;
+      stroke: #F2C46B;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .s9-pin-halo {
+      fill: rgba(242, 196, 107, 0.30);
+      stroke: #F2C46B;
+      stroke-width: 2.0;
+    }
+
+    .s9-pin-core {
+      fill: #F2C46B;
+      stroke: #0B1220;
+      stroke-width: 2.2;
+    }
+
+    #s9-compass {
       position: absolute;
-      left: 92px;
-      width: 892px;
-      top: 340px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      z-index: 6;
+      left: 540px;
+      top: 862px;
+      width: 580px;
+      height: 580px;
+      margin-left: -290px;
+      margin-top: -290px;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: 290px 290px;
     }
 
-    #s9-thesis {
-      max-width: 850px;
-      font-family: "Piazzolla", serif;
-      font-style: italic;
-      font-size: 54px;
-      font-weight: 450;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      color: #f5dfb0;
-      opacity: 0;
+    #s9-top-plate {
+      position: absolute;
+      left: 84px;
+      top: 226px;
+      width: 906px;
+      background: #0F3A3C;
+      border: 1.5px solid rgba(242, 196, 107, 0.6);
+      padding: 20px 32px 22px;
+      z-index: 12;
     }
 
-    #s9-top-rule {
-      margin-top: 34px;
-      width: 132px;
-      height: 2px;
-      background: rgba(240, 190, 88, 0.68);
-      transform-origin: center center;
-      opacity: 0;
-    }
-
-    #s9-logo {
-      margin-top: 36px;
-      width: 88px;
-      height: 88px;
-      display: block;
-      opacity: 0;
-    }
-
-    #s9-lockup {
-      margin-top: 28px;
-      opacity: 0;
+    #s9-kicker {
+      font-family: "Jost", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F2C46B;
     }
 
     #s9-title {
+      margin-top: 6px;
       font-family: "Piazzolla", serif;
-      font-size: 92px;
       font-weight: 600;
-      line-height: 1.0;
-      letter-spacing: -0.025em;
-      color: #fff9ee;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: -0.018em;
+      color: #F2E9D8;
     }
 
-    #s9-subtitle {
+    #s9-thesis {
       margin-top: 10px;
       font-family: "Piazzolla", serif;
+      font-weight: 400;
       font-style: italic;
-      font-size: 52px;
-      font-weight: 450;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      color: #e88a68;
+      font-size: 36px;
+      line-height: 1.22;
+      color: #F2E9D8;
     }
 
-    #s9-credit {
-      margin-top: 26px;
-      font-family: "Jost", sans-serif;
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      line-height: 1.25;
-      color: #e3d8c3;
-      opacity: 0;
+    #s9-bottom-plate {
+      position: absolute;
+      left: 84px;
+      top: 1192px;
+      width: 906px;
+      background: #0F3A3C;
+      border: 1.5px solid rgba(242, 196, 107, 0.6);
+      padding: 22px 30px 24px;
+      z-index: 12;
     }
 
-    #s9-cta-group {
-      margin-top: 34px;
+    #s9-seal-row {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      width: 100%;
-      opacity: 0;
+      gap: 20px;
     }
 
-    #s9-cta-pill {
-      display: inline-block;
-      padding: 16px 46px;
-      border-radius: 999px;
-      border: 2px solid #f0be58;
-      background: #15283b;
+    #s9-seal-box {
+      width: 68px;
+      height: 68px;
+      padding: 10px;
+      background: #F2E9D8;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #s9-logo-svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    #s9-brand-label {
       font-family: "Jost", sans-serif;
-      font-size: 34px;
       font-weight: 600;
-      letter-spacing: 0.03em;
+      font-size: 30px;
       line-height: 1.2;
-      color: #fff9ee;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F2E9D8;
     }
 
     #s9-url {
-      margin-top: 22px;
-      max-width: 850px;
+      margin-top: 14px;
       font-family: "Jost", sans-serif;
-      font-size: 31px;
       font-weight: 500;
-      line-height: 1.28;
-      letter-spacing: 0.005em;
-      color: #f0be58;
+      font-size: 30px;
+      line-height: 1.24;
+      color: #F2C46B;
       overflow-wrap: break-word;
     }
 
-    #s9-music-credit {
-      margin-top: 30px;
-      max-width: 850px;
+    #s9-music {
+      margin-top: 8px;
       font-family: "Jost", sans-serif;
+      font-weight: 400;
       font-size: 30px;
-      font-weight: 450;
-      line-height: 1.28;
-      letter-spacing: 0.01em;
-      color: #d8ceba;
-      opacity: 0;
+      line-height: 1.24;
+      color: #F2E9D8;
+    }
+
+    #s9-open-louvers {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    .s9-open-slat {
+      position: absolute;
+      top: 0;
+      width: 91px;
+      height: 1920px;
+      background: #0F3A3C;
+      transform-origin: right center;
     }
   </style>
 
   <div id="root" data-composition-id="s9-cierre" data-width="1080" data-height="1920">
-    <div id="s9-bg" data-layout-ignore="true"></div>
+    <div id="s9-dossier-bg" data-layout-ignore="true"></div>
 
-    <video
-      id="v-caja-cierre"
-      class="clip"
-      src="assets/footage/caja-agraria.mp4"
-      data-start="0"
-      data-media-start="6.0"
-      data-duration="5.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
+    <div id="s9-map-frame" data-layout-ignore="true">
+      <div id="s9-map-world">
+        <div id="s9-map-surface"></div>
+        <svg id="s9-map-svg" viewBox="0 0 560 360">
+          <!-- Complete 12-leg MAP_ROUTE_LEGS glowing in gold across Barranquilla -->
+          <path
+            id="s9-full-glow"
+            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4 L58.7,50.1 L56.6,55.4 L57.1,58.9 L92.8,72.1 L98.1,71.3 L143.3,131.5 L174.0,108.8 L171.7,105.5 L187.2,126.7 L196.5,119.8 L197.8,120.7 L199.9,119.0 L226.5,155.3 L236.8,147.9 L238.6,150.3 L248.3,143.2 L261.1,158.6 L272.0,164.9 L284.0,160.8 L287.1,155.0 L305.7,165.8 L307.4,174.5 L282.3,183.1 L275.0,191.0 L272.6,190.7 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L196.2,201.0 L185.2,195.2 L196.2,201.0 L239.3,174.5 L241.8,178.8 L251.9,188.3 L260.9,179.3 L272.6,190.7 L275.0,191.0 L282.3,183.1 L289.2,171.7 L305.7,165.8 L283.9,151.0 L273.6,143.3 L252.6,112.9 L244.7,120.0 L251.3,113.1 L261.1,111.7"
+          />
+          <path
+            id="s9-full-route"
+            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4 L58.7,50.1 L56.6,55.4 L57.1,58.9 L92.8,72.1 L98.1,71.3 L143.3,131.5 L174.0,108.8 L171.7,105.5 L187.2,126.7 L196.5,119.8 L197.8,120.7 L199.9,119.0 L226.5,155.3 L236.8,147.9 L238.6,150.3 L248.3,143.2 L261.1,158.6 L272.0,164.9 L284.0,160.8 L287.1,155.0 L305.7,165.8 L307.4,174.5 L282.3,183.1 L275.0,191.0 L272.6,190.7 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L196.2,201.0 L185.2,195.2 L196.2,201.0 L239.3,174.5 L241.8,178.8 L251.9,188.3 L260.9,179.3 L272.6,190.7 L275.0,191.0 L282.3,183.1 L289.2,171.7 L305.7,165.8 L283.9,151.0 L273.6,143.3 L252.6,112.9 L244.7,120.0 L251.3,113.1 L261.1,111.7"
+          />
 
-    <div id="s9-scrim" data-layout-ignore="true"></div>
+          <g id="s9-constellation-pins">
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="151.4" cy="291.7" r="11.5" /><circle class="s9-pin-core" cx="151.4" cy="291.7" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="252.9" cy="232.4" r="11.5" /><circle class="s9-pin-core" cx="252.9" cy="232.4" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="206.9" cy="228.3" r="11.5" /><circle class="s9-pin-core" cx="206.9" cy="228.3" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="266.5" cy="185.5" r="11.5" /><circle class="s9-pin-core" cx="266.5" cy="185.5" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="56.6" cy="50.4" r="11.5" /><circle class="s9-pin-core" cx="56.6" cy="50.4" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="171.7" cy="105.5" r="11.5" /><circle class="s9-pin-core" cx="171.7" cy="105.5" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="307.4" cy="174.5" r="11.5" /><circle class="s9-pin-core" cx="307.4" cy="174.5" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="185.2" cy="195.2" r="11.5" /><circle class="s9-pin-core" cx="185.2" cy="195.2" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="289.2" cy="171.7" r="11.5" /><circle class="s9-pin-core" cx="289.2" cy="171.7" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="272.0" cy="164.9" r="11.5" /><circle class="s9-pin-core" cx="272.0" cy="164.9" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="283.9" cy="151.0" r="11.5" /><circle class="s9-pin-core" cx="283.9" cy="151.0" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="244.7" cy="120.0" r="11.5" /><circle class="s9-pin-core" cx="244.7" cy="120.0" r="5.6" /></g>
+            <g class="s9-pin"><circle class="s9-pin-halo" cx="261.1" cy="111.7" r="11.5" /><circle class="s9-pin-core" cx="261.1" cy="111.7" r="5.6" /></g>
+          </g>
+        </svg>
+      </div>
+    </div>
 
-    <div id="s9-stack" data-layout-allow-caption-zone="true">
+    <svg id="s9-compass" viewBox="0 0 580 580" data-layout-ignore="true">
+      <g opacity="0.34" stroke="#F2C46B" fill="none" stroke-width="1.5">
+        <circle cx="290" cy="290" r="244" />
+        <circle cx="290" cy="290" r="276" />
+        <line x1="290" y1="4" x2="290" y2="34" />
+        <line x1="290" y1="546" x2="290" y2="576" />
+        <line x1="4" y1="290" x2="34" y2="290" />
+        <line x1="546" y1="290" x2="576" y2="290" />
+      </g>
+    </svg>
+
+    <div id="s9-open-louvers" data-layout-ignore="true">
+      <div class="s9-open-slat" style="left: 0px"></div>
+      <div class="s9-open-slat" style="left: 90px"></div>
+      <div class="s9-open-slat" style="left: 180px"></div>
+      <div class="s9-open-slat" style="left: 270px"></div>
+      <div class="s9-open-slat" style="left: 360px"></div>
+      <div class="s9-open-slat" style="left: 450px"></div>
+      <div class="s9-open-slat" style="left: 540px"></div>
+      <div class="s9-open-slat" style="left: 630px"></div>
+      <div class="s9-open-slat" style="left: 720px"></div>
+      <div class="s9-open-slat" style="left: 810px"></div>
+      <div class="s9-open-slat" style="left: 900px"></div>
+      <div class="s9-open-slat" style="left: 990px"></div>
+    </div>
+
+    <div id="s9-top-plate" data-hold="true" data-layout-allow-safe-zone="true">
+      <div id="s9-kicker">1871 – 1961 · TRECE EDIFICIOS</div>
+      <h2 id="s9-title">Barranquilla · Arquitectura del tiempo</h2>
       <p id="s9-thesis">
-        «Noventa años: del hierro inglés al quiebrasol de concreto.»
+        De los muros gruesos a los quiebrasoles: noventa años aprendiendo a hacer sombra.
       </p>
+    </div>
 
-      <div id="s9-top-rule" data-layout-ignore="true"></div>
-
-      <img
-        id="s9-logo"
-        src="assets/logo-grupo-sentidos.svg"
-        width="88"
-        height="88"
-        alt="Emblema de Grupo Sentidos"
-      />
-
-      <div id="s9-lockup">
-        <h2 id="s9-title">Barranquilla</h2>
-        <div id="s9-subtitle">Arquitectura del tiempo</div>
-      </div>
-
-      <div id="s9-credit">Un proyecto de Grupo Sentidos</div>
-
-      <div id="s9-cta-group">
-        <div id="s9-cta-pill">Haz el recorrido</div>
-        <div id="s9-url" data-var-text="cta-url">
-          nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo
+    <div id="s9-bottom-plate" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div id="s9-seal-row">
+        <div id="s9-seal-box" data-layout-ignore="true">
+          <svg id="s9-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" aria-hidden="true">
+            <rect x="4.6" y="6.4" width="21.5" height="20" rx="5.8" fill="#168595"/>
+            <rect x="4.6" y="6.4" width="21.5" height="17.6" rx="5.8" fill="#1d9b94"/>
+            <rect x="34.6" y="0.8" width="30" height="28" rx="8" fill="#f29019"/>
+            <rect x="34.6" y="0.8" width="30" height="25.4" rx="8" fill="#f2a91a"/>
+            <rect x="74" y="5.7" width="21" height="19" rx="5.5" fill="#be181d"/>
+            <rect x="74" y="5.7" width="21" height="16.6" rx="5.5" fill="#e3101d"/>
+            <rect x="0.8" y="37.7" width="29" height="26" rx="7.5" fill="#f29019"/>
+            <rect x="0.8" y="37.7" width="29" height="23.4" rx="7.5" fill="#f2a91a"/>
+            <rect x="33" y="34" width="33" height="34" rx="9.5" fill="#be181d"/>
+            <rect x="33" y="34" width="33" height="31.2" rx="9.5" fill="#e3101d"/>
+            <rect x="70" y="36.6" width="29" height="27" rx="7.8" fill="#168595"/>
+            <rect x="70" y="36.6" width="29" height="24.4" rx="7.8" fill="#1d9b94"/>
+            <rect x="3" y="72" width="24" height="24" rx="6.8" fill="#f29019"/>
+            <rect x="3" y="72" width="24" height="21.5" rx="6.8" fill="#f2a91a"/>
+            <rect x="36" y="73" width="28" height="26" rx="7.5" fill="#168595"/>
+            <rect x="36" y="73" width="28" height="23.4" rx="7.5" fill="#1d9b94"/>
+            <rect x="73" y="74" width="24" height="21" rx="6" fill="#168595"/>
+            <rect x="73" y="74" width="24" height="18.6" rx="6" fill="#1d9b94"/>
+          </svg>
         </div>
+        <div id="s9-brand-label">GRUPO SENTIDOS · RECORRIDO INTERACTIVO</div>
       </div>
 
-      <div id="s9-music-credit">
-        Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño
+      <div id="s9-url" data-var-text="cta-url">
+        nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo
+      </div>
+      <div id="s9-music">
+        «Viva el Carnaval» (1929) · Camacho y Cano · Alcides Briceño
       </div>
     </div>
   </div>
@@ -233,59 +349,51 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Closing thesis settles first
+    // Full-bleed edge-to-edge framing across x: 0..1080 and y: 468..1296
+    // x = -48, scale = 0.61 => map spans x: -48..1318 (covers 0..1080 with zero left/right gap)
+    // and y: -6..872 (covers 828px window), centering all 13 stops in x: 90..702 and y: 584..1174!
     tl.fromTo(
-      "#s9-thesis",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" },
-      0.08
+      "#s9-map-world",
+      { x: -42, y: -4, scale: 0.605 },
+      { x: -56, y: -12, scale: 0.618, duration: 5.0, ease: "sine.inOut" },
+      0.0
     );
 
     tl.fromTo(
-      "#s9-top-rule",
-      { opacity: 0, scaleX: 0 },
-      { opacity: 1, scaleX: 1, duration: 0.34, ease: "power3.out" },
-      0.34
+      "#s9-compass",
+      { rotation: -8 },
+      { rotation: 10, duration: 5.0, ease: "sine.inOut" },
+      0.0
     );
 
-    // Real Grupo Sentidos 9-tile emblem
+    // 12 parting #0F3A3C louvers open onto the constellation (0.0s to 0.36s)
     tl.fromTo(
-      "#s9-logo",
-      { opacity: 0, scale: 0.8 },
-      { opacity: 1, scale: 1, duration: 0.38, ease: "power4.out" },
-      0.46
+      ".s9-open-slat",
+      { scaleX: 1 },
+      { scaleX: 0, duration: 0.22, stagger: 0.014, ease: "power2.out" },
+      0.0
     );
 
-    // Lockup
+    // All 13 stop pins ignite sequentially (0.08s stagger from 0.15s to 1.11s)
     tl.fromTo(
-      "#s9-lockup",
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
-      0.6
+      ".s9-pin",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.22, stagger: 0.08, ease: "power2.out" },
+      0.15
     );
 
-    // Credit
+    // Top monument plate and bottom Grupo Sentidos colophon plate settle immediately
     tl.fromTo(
-      "#s9-credit",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
-      0.76
+      "#s9-top-plate",
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      0.06
     );
-
-    // CTA pill + URL
     tl.fromTo(
-      "#s9-cta-group",
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
-      0.9
-    );
-
-    // Musical credit settled by t = 1.34s (< 1.4s), holds 100% steady through 5.0s
-    tl.fromTo(
-      "#s9-music-credit",
+      "#s9-bottom-plate",
       { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
-      1.02
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      0.12
     );
 
     window.__timelines = window.__timelines || {};

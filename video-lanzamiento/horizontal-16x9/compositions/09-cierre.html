@@ -1,314 +1,171 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
 
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: italic;
-      font-display: block;
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0F3A3C; }
+    #s9-map-world { position: absolute; left: 0; top: 0; width: 2240px; height: 1440px; transform-origin: 0 0; z-index: 1; }
+    #s9-map-img { width: 2240px; height: 1440px; display: block; }
+    #s9-map-svg { position: absolute; inset: 0; width: 2240px; height: 1440px; overflow: visible; }
+    #s9-route-casing { fill: none; stroke: rgba(11, 18, 32, 0.90); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+    #s9-route-gold { fill: none; stroke: #F2C46B; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .s9-pin-halo { fill: rgba(242, 196, 107, 0.28); stroke: #F2C46B; stroke-width: 1.2; }
+    .s9-pin-core { fill: #F2C46B; stroke: #0B1220; stroke-width: 1.2; }
+    #s9-compass-wrap { position: absolute; left: 1410px; top: 96px; width: 390px; height: 390px; opacity: 0.44; z-index: 4; pointer-events: none; transform-origin: 195px 195px; }
+    #s9-monument-plate {
+      position: absolute; left: 100px; top: 84px; width: 980px; padding: 26px 36px 30px;
+      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.6);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 8;
     }
-
-    @font-face {
-      font-family: "Jost";
-      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
+    #s9-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C46B; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
+    #s9-title { font-family: "Piazzolla", serif; font-size: 58px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #F2E9D8; }
+    #s9-thesis { margin-top: 4px; font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.28; color: #F2E9D8; }
+    #s9-colophon-bar {
+      position: absolute; left: 100px; top: 804px; width: 1720px; padding: 26px 36px;
+      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.6);
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 36px; z-index: 8;
     }
-
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #0b1522;
-    }
-
-    #v-caja-cierre {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    #s9-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(11, 21, 34, 0.94) 0%,
-        rgba(11, 21, 34, 0.84) 58%,
-        rgba(11, 21, 34, 0.58) 100%
-      );
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    #s9-monograph {
-      position: absolute;
-      left: 120px;
-      top: 152px;
-      max-width: 1460px;
-      background: rgba(11, 21, 34, 0.9);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 42px 52px 46px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      z-index: 6;
-    }
-
-    #s9-thesis {
-      max-width: 980px;
-      font-family: "Piazzolla", serif;
-      font-style: italic;
-      font-size: 48px;
-      font-weight: 450;
-      line-height: 1.18;
-      letter-spacing: -0.014em;
-      color: #f5dfb0;
-    }
-
-    #s9-rule {
-      margin-top: 28px;
-      width: 180px;
-      height: 2px;
-      background: rgba(240, 190, 88, 0.65);
-      transform-origin: left center;
-    }
-
-    #s9-brand-row {
-      margin-top: 30px;
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    #s9-logo {
-      width: 84px;
-      height: 84px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    #s9-brand-divider {
-      width: 2px;
-      height: 118px;
-      background: rgba(240, 190, 88, 0.5);
-      flex-shrink: 0;
-      transform-origin: center top;
-    }
-
-    #s9-titles {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-
-    #s9-title-main {
-      font-family: "Piazzolla", serif;
-      font-size: 96px;
-      font-weight: 600;
-      line-height: 0.96;
-      letter-spacing: -0.024em;
-      color: #fff9ee;
-    }
-
-    #s9-title-sub {
-      font-family: "Piazzolla", serif;
-      font-style: italic;
-      font-size: 50px;
-      font-weight: 450;
-      line-height: 1.12;
-      letter-spacing: -0.014em;
-      color: #e88a68;
-    }
-
-    #s9-credit {
-      margin-top: 28px;
-      font-family: "Jost", sans-serif;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: #e3d8c3;
-      line-height: 1.25;
-    }
-
-    #s9-cta {
-      margin-top: 24px;
-      padding: 16px 34px;
-      border-radius: 999px;
-      border: 2px solid #f0be58;
-      background: #15283b;
-      font-family: "Jost", sans-serif;
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.012em;
-      color: #fff9ee;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    #s9-music {
-      margin-top: 24px;
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 450;
-      letter-spacing: 0.01em;
-      color: #d8ceba;
-      line-height: 1.25;
-    }
+    #s9-colophon-left { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 1250px; }
+    #s9-url { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.02em; color: #F2C46B; line-height: 1.22; }
+    #s9-music { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: 0.01em; color: #F2E9D8; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
+    #s9-brand-seal { display: flex; flex-direction: row; align-items: center; gap: 20px; flex-shrink: 0; }
+    #s9-logo-box { width: 76px; height: 76px; padding: 10px; background: #F2E9D8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #s9-logo-img { width: 56px; height: 56px; display: block; }
+    #s9-brand-name { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #F2E9D8; line-height: 1.2; }
+    #s9-open-louvers { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+    .s9-open-louver { position: absolute; top: 0; width: 162px; height: 1080px; background: #0F3A3C; transform-origin: right center; }
   </style>
 
   <div id="root" data-composition-id="s9-cierre" data-width="1920" data-height="1080">
-    <video
-      id="v-caja-cierre"
-      class="clip"
-      src="assets/footage/caja-agraria.mp4"
-      data-start="0"
-      data-media-start="6.0"
-      data-duration="5.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
+    <div id="s9-map-world" data-layout-ignore="true">
+      <img id="s9-map-img" src="assets/map/barranquilla-map-dossier.webp" alt="Constelación de las trece paradas en Barranquilla" />
+      <svg id="s9-map-svg" viewBox="0 0 560 360">
+        <path id="s9-route-casing" d="" />
+        <path id="s9-route-gold" d="" />
+        <g id="s9-constellation-pins">
+          <g class="s9-stop-pin" transform="translate(151.4, 291.7)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(252.9, 232.4)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(206.9, 228.3)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(266.5, 185.5)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(56.6, 50.4)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(171.7, 105.5)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(272.0, 164.9)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(307.4, 174.5)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(185.2, 195.2)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(289.2, 171.7)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(283.9, 151.0)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(244.7, 120.0)"><circle class="s9-pin-halo" r="8.2" /><circle class="s9-pin-core" r="3.8" /></g>
+          <g class="s9-stop-pin" transform="translate(261.1, 111.7)"><circle class="s9-pin-halo" r="9.4" /><circle class="s9-pin-core" r="4.2" /></g>
+        </g>
+      </svg>
+    </div>
 
-    <div id="s9-scrim" data-layout-ignore="true"></div>
+    <div id="s9-compass-wrap" data-layout-ignore="true">
+      <svg width="390" height="390" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="188" stroke="#F2C46B" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="142" stroke="#F2C46B" stroke-width="1.2" stroke-dasharray="6 6" />
+        <circle cx="200" cy="200" r="88" stroke="#F2C46B" stroke-width="1.0" />
+        <line x1="200" y1="6" x2="200" y2="394" stroke="#F2C46B" stroke-width="1.2" />
+        <line x1="6" y1="200" x2="394" y2="200" stroke="#F2C46B" stroke-width="1.2" />
+        <polygon points="200,14 192,38 208,38" fill="#F2C46B" />
+        <g id="s9-compass-ticks"></g>
+      </svg>
+    </div>
 
-    <div id="s9-monograph">
-      <p id="s9-thesis">«Noventa años: del hierro inglés al quiebrasol de concreto.»</p>
-      <div id="s9-rule" data-layout-ignore="true"></div>
+    <div id="s9-monument-plate" data-hold="true">
+      <div id="s9-kicker">1871 – 1961 · TRECE EDIFICIOS</div>
+      <h2 id="s9-title">Barranquilla · Arquitectura del tiempo</h2>
+      <p id="s9-thesis">De los muros gruesos a los quiebrasoles: noventa años aprendiendo a hacer sombra.</p>
+    </div>
 
-      <div id="s9-brand-row">
-        <img
-          id="s9-logo"
-          src="assets/logo-grupo-sentidos.svg"
-          width="84"
-          height="84"
-          alt="Grupo Sentidos"
-        />
-        <div id="s9-brand-divider" data-layout-ignore="true"></div>
-        <div id="s9-titles">
-          <div id="s9-title-main">Barranquilla</div>
-          <div id="s9-title-sub">Arquitectura del tiempo</div>
-        </div>
+    <div id="s9-colophon-bar" data-hold="true">
+      <div id="s9-colophon-left">
+        <div id="s9-url" data-var-text="cta-url">nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo</div>
+        <div id="s9-music">«Viva el Carnaval» (1929) · Ángel María Camacho y Cano · Canta Alcides Briceño</div>
       </div>
-
-      <div id="s9-credit">Un proyecto de Grupo Sentidos</div>
-
-      <div id="s9-cta">
-        <span id="s9-cta-prefix">Haz el recorrido · </span
-        ><span id="s9-cta-url" data-var-text="cta-url"
-          >nestorfernando3.github.io/barranquilla-arquitectura-del-tiempo</span
-        >
+      <div id="s9-brand-seal">
+        <div id="s9-logo-box" data-layout-ignore="true"><img id="s9-logo-img" src="assets/logo-grupo-sentidos.svg" width="56" height="56" alt="Grupo Sentidos" /></div>
+        <div id="s9-brand-name">GRUPO SENTIDOS</div>
       </div>
+    </div>
 
-      <div id="s9-music">
-        Música: «Viva el Carnaval» (1929), Ángel María Camacho y Cano · canta Alcides Briceño
-      </div>
+    <div id="s9-open-louvers" data-layout-ignore="true">
+      <div class="s9-open-louver" style="left: 0px"></div><div class="s9-open-louver" style="left: 160px"></div>
+      <div class="s9-open-louver" style="left: 320px"></div><div class="s9-open-louver" style="left: 480px"></div>
+      <div class="s9-open-louver" style="left: 640px"></div><div class="s9-open-louver" style="left: 800px"></div>
+      <div class="s9-open-louver" style="left: 960px"></div><div class="s9-open-louver" style="left: 1120px"></div>
+      <div class="s9-open-louver" style="left: 1280px"></div><div class="s9-open-louver" style="left: 1440px"></div>
+      <div class="s9-open-louver" style="left: 1600px"></div><div class="s9-open-louver" style="left: 1760px"></div>
     </div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    (function () {
+      const ticksGroup = document.getElementById("s9-compass-ticks");
+      for (let deg = 0; deg < 360; deg += 10) {
+        const rad = (deg * Math.PI) / 180;
+        const rInner = deg % 30 === 0 ? 170 : 178;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", (200 + rInner * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y1", (200 + rInner * Math.sin(rad)).toFixed(2));
+        line.setAttribute("x2", (200 + 188 * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y2", (200 + 188 * Math.sin(rad)).toFixed(2));
+        line.setAttribute("stroke", "#F2C46B");
+        line.setAttribute("stroke-width", deg % 30 === 0 ? "1.8" : "1.2");
+        ticksGroup.appendChild(line);
+      }
 
-    // Initial states at t = 0
-    tl.fromTo("#s9-monograph", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
-    tl.fromTo("#s9-thesis", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
-    tl.fromTo("#s9-rule", { scaleX: 0, opacity: 0 }, { scaleX: 0, opacity: 0, duration: 0.001 }, 0);
-    tl.fromTo("#s9-logo", { opacity: 0, scale: 0.9 }, { opacity: 0, scale: 0.9, duration: 0.001 }, 0);
-    tl.fromTo(
-      "#s9-brand-divider",
-      { scaleY: 0, opacity: 0 },
-      { scaleY: 0, opacity: 0, duration: 0.001 },
-      0
-    );
-    tl.fromTo(
-      "#s9-titles",
-      { opacity: 0, clipPath: "inset(0 100% 0 0)" },
-      { opacity: 0, clipPath: "inset(0 100% 0 0)", duration: 0.001 },
-      0
-    );
-    tl.fromTo("#s9-credit", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
-    tl.fromTo("#s9-cta", { opacity: 0, y: 14 }, { opacity: 0, y: 14, duration: 0.001 }, 0);
-    tl.fromTo("#s9-music", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      const ALL_LEGS = [
+        [[151.4, 291.7], [154.5, 278.1], [176.6, 276.1], [177.4, 272.0], [191.3, 275.4], [228.3, 272.9], [234.5, 253.8], [243.4, 256.4], [249.6, 233.6], [252.9, 232.4]],
+        [[252.9, 232.4], [244.9, 230.9], [238.0, 237.3], [206.9, 228.3]],
+        [[206.9, 228.3], [219.3, 232.0], [224.1, 215.2], [235.8, 197.0], [239.8, 200.8], [260.9, 179.3], [266.5, 185.5]],
+        [[266.5, 185.5], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [234.3, 177.5], [218.4, 166.6], [207.3, 160.9], [152.2, 138.3], [144.9, 133.2], [138.1, 125.9], [98.1, 71.3], [92.8, 72.1], [57.1, 58.9], [56.6, 55.4], [58.7, 50.1], [56.6, 50.4]],
+        [[56.6, 50.4], [58.7, 50.1], [56.6, 55.4], [57.1, 58.9], [92.8, 72.1], [98.1, 71.3], [143.3, 131.5], [174.0, 108.8], [171.7, 105.5]],
+        [[171.7, 105.5], [187.2, 126.7], [196.5, 119.8], [197.8, 120.7], [199.9, 119.0], [226.5, 155.3], [236.8, 147.9], [238.6, 150.3], [248.3, 143.2], [261.1, 158.6], [272.0, 164.9]],
+        [[272.0, 164.9], [284.0, 160.8], [287.1, 155.0], [305.7, 165.8], [307.4, 174.5]],
+        [[307.4, 174.5], [282.3, 183.1], [275.0, 191.0], [272.6, 190.7], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [196.2, 201.0], [185.2, 195.2]],
+        [[185.2, 195.2], [196.2, 201.0], [239.3, 174.5], [241.8, 178.8], [251.9, 188.3], [260.9, 179.3], [272.6, 190.7], [275.0, 191.0], [282.3, 183.1], [289.2, 171.7]],
+        [[289.2, 171.7], [305.7, 165.8], [283.9, 151.0]],
+        [[283.9, 151.0], [273.6, 143.3], [252.6, 112.9], [244.7, 120.0]],
+        [[244.7, 120.0], [251.3, 113.1], [261.1, 111.7]],
+      ];
 
-    // All monograph elements settle cleanly by t = 1.32s (< 1.4s) and hold 100% steady to 5.0s
-    tl.fromTo(
-      "#s9-monograph",
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false },
-      0.06
-    );
-    tl.fromTo(
-      "#s9-thesis",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false },
-      0.14
-    );
-    tl.fromTo(
-      "#s9-rule",
-      { scaleX: 0, opacity: 0 },
-      { scaleX: 1, opacity: 1, duration: 0.34, ease: "power3.out", immediateRender: false },
-      0.34
-    );
-    tl.fromTo(
-      "#s9-logo",
-      { opacity: 0, scale: 0.9 },
-      { opacity: 1, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false },
-      0.44
-    );
-    tl.fromTo(
-      "#s9-brand-divider",
-      { scaleY: 0, opacity: 0 },
-      { scaleY: 1, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false },
-      0.52
-    );
-    tl.fromTo(
-      "#s9-titles",
-      { opacity: 0, clipPath: "inset(0 100% 0 0)" },
-      {
-        opacity: 1,
-        clipPath: "inset(0 0% 0 0)",
-        duration: 0.44,
-        ease: "power4.out",
-        immediateRender: false,
-      },
-      0.56
-    );
-    tl.fromTo(
-      "#s9-credit",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false },
-      0.82
-    );
-    tl.fromTo(
-      "#s9-cta",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", immediateRender: false },
-      0.92
-    );
-    tl.fromTo(
-      "#s9-music",
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false },
-      1.02
-    );
+      const pts = [];
+      for (let i = 0; i < ALL_LEGS.length; i++) {
+        for (let j = i === 0 ? 0 : 1; j < ALL_LEGS[i].length; j++) pts.push(ALL_LEGS[i][j]);
+      }
+      let fullD = "";
+      for (let i = 0; i < pts.length; i++) fullD += (i === 0 ? "M " : " L ") + pts[i][0] + " " + pts[i][1];
+      document.getElementById("s9-route-casing").setAttribute("d", fullD);
+      document.getElementById("s9-route-gold").setAttribute("d", fullD);
 
-    window.__timelines = window.__timelines || {};
-    window.__timelines["s9-cierre"] = tl;
-    tl.seek(0);
+      const openLouvers = document.querySelectorAll(".s9-open-louver");
+      const stopPins = document.querySelectorAll(".s9-stop-pin");
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -16 }, { scale: 0.865, x: 0, y: -16, duration: 0.001 }, 0);
+      tl.fromTo("#s9-compass-wrap", { rotation: 0 }, { rotation: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s9-monument-plate", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s9-colophon-bar", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.001 }, 0);
+
+      for (let i = 0; i < openLouvers.length; i++) tl.fromTo(openLouvers[i], { scaleX: 1 }, { scaleX: 1, duration: 0.001 }, 0);
+      for (let i = 0; i < stopPins.length; i++) tl.fromTo(stopPins[i], { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+
+      for (let i = 0; i < openLouvers.length; i++) {
+        tl.fromTo(openLouvers[i], { scaleX: 1 }, { scaleX: 0, duration: 0.20, ease: "power3.out", immediateRender: false }, i * 0.014);
+      }
+
+      tl.fromTo("#s9-map-world", { scale: 0.865, x: 0, y: -16 }, { scale: 0.90, x: -34, y: -42, duration: 4.98, ease: "sine.out", immediateRender: false }, 0);
+      tl.fromTo("#s9-compass-wrap", { rotation: 0 }, { rotation: 16, duration: 4.98, ease: "sine.out", immediateRender: false }, 0);
+
+      for (let i = 0; i < stopPins.length; i++) {
+        tl.fromTo(stopPins[i], { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out", immediateRender: false }, 0.15 + i * 0.08);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s9-cierre"] = tl;
+      tl.seek(0);
+    })();
   </script>
 </template>

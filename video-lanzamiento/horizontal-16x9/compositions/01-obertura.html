@@ -1,201 +1,127 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
 
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: italic;
-      font-display: block;
+    #root { position: absolute; inset: 0; overflow: hidden; background: #131C2B; }
+    #s1-poster-stage {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      overflow: hidden; background: #131C2B; transform-origin: 400px 946px; z-index: 1;
     }
-
-    @font-face {
-      font-family: "Jost";
-      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
+    #s1-coral-field {
+      position: absolute; left: 0; top: 0; width: 1130px; height: 1080px;
+      background-color: #B84A32;
+      background-image: repeating-linear-gradient(-45deg, rgba(19, 28, 43, 0.07) 0px, rgba(19, 28, 43, 0.07) 2px, transparent 2px, transparent 18px);
+      overflow: hidden; z-index: 1;
     }
-
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #120f14;
+    #s1-ink-block { position: absolute; left: 1130px; top: 0; width: 790px; height: 1080px; background: #131C2B; z-index: 2; }
+    #s1-seam-rule { position: absolute; left: 1128px; top: 0; width: 3px; height: 1080px; background: #F2C46B; transform-origin: center top; z-index: 4; }
+    #s1-cad-ornament { position: absolute; left: 56px; top: 56px; width: 1018px; height: 420px; pointer-events: none; z-index: 2; }
+    #s1-year-bleed {
+      position: absolute; left: 40px; bottom: -28px; height: 440px;
+      display: flex; flex-direction: row; align-items: flex-start;
+      overflow: hidden; z-index: 3; pointer-events: none; user-select: none;
     }
-
-    #v-montoya-alba {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      object-fit: cover;
-      z-index: 1;
+    .s1-digit-slot { width: 248px; height: 440px; overflow: hidden; position: relative; }
+    .s1-digit-strip { display: flex; flex-direction: column; }
+    .s1-digit-glyph {
+      width: 248px; height: 440px; line-height: 440px; text-align: center;
+      font-family: "Piazzolla", serif; font-weight: 900; font-size: 430px;
+      letter-spacing: -0.03em; color: #131C2B; font-variant-numeric: lining-nums tabular-nums;
     }
-
-    #s1-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(18, 15, 20, 0.56) 0%,
-        rgba(18, 15, 20, 0.24) 44%,
-        rgba(18, 15, 20, 0) 68%
-      );
-      z-index: 2;
-      pointer-events: none;
+    #s1-copy {
+      position: absolute; left: 1190px; top: 248px; width: 620px;
+      display: flex; flex-direction: column; align-items: flex-start; z-index: 5;
     }
-
-    #s1-plaque {
-      position: absolute;
-      left: 110px;
-      top: 260px;
-      width: 760px;
-      background: rgba(18, 15, 20, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 44px 44px 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      z-index: 5;
-    }
-
-    #s1-eyebrow {
-      font-family: "Jost", sans-serif;
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.25;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    #s1-title {
-      margin-top: 18px;
-      font-family: "Piazzolla", serif;
-      font-size: 116px;
-      font-weight: 600;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-      color: #fff9ee;
-    }
-
-    #s1-rule {
-      margin-top: 28px;
-      width: 164px;
-      height: 2px;
-      background: rgba(240, 190, 88, 0.72);
-      transform-origin: left center;
-    }
-
-    #s1-subtitle {
-      margin-top: 24px;
-      font-family: "Piazzolla", serif;
-      font-style: italic;
-      font-size: 44px;
-      font-weight: 450;
-      line-height: 1.22;
-      letter-spacing: -0.01em;
-      color: #f3e6d0;
-    }
+    .s1-mask-row { width: 100%; }
+    #s1-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C46B; line-height: 1.25; }
+    #s1-title { margin-top: 22px; font-family: "Piazzolla", serif; font-size: 84px; font-weight: 600; line-height: 1.04; letter-spacing: -0.022em; color: #F2E9D8; }
+    #s1-subtitle { margin-top: 8px; font-family: "Piazzolla", serif; font-style: italic; font-size: 52px; font-weight: 400; line-height: 1.14; letter-spacing: -0.012em; color: #F2E9D8; }
+    #s1-copy-rule { margin-top: 30px; width: 132px; height: 2px; background: #F2C46B; transform-origin: left center; }
+    #s1-line { margin-top: 28px; font-family: "Jost", sans-serif; font-size: 32px; font-weight: 400; line-height: 1.32; color: #F2E9D8; }
+    #s1-span-years { margin-top: 28px; font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.14em; color: #F2C46B; font-variant-numeric: lining-nums tabular-nums; line-height: 1.2; }
+    #s1-portal { position: absolute; inset: 0; background: #0B1220; z-index: 12; pointer-events: none; }
   </style>
 
   <div id="root" data-composition-id="s1-obertura" data-width="1920" data-height="1080">
-    <video
-      id="v-montoya-alba"
-      class="clip"
-      src="assets/footage/estacion-montoya-alba.mp4"
-      data-start="0"
-      data-duration="8"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
+    <div id="s1-poster-stage">
+      <div id="s1-coral-field" data-layout-ignore="true">
+        <svg id="s1-cad-ornament" viewBox="0 0 1018 420" fill="none" data-layout-ignore="true">
+          <path d="M 0 36 L 0 0 L 36 0" stroke="#131C2B" stroke-width="2.5" stroke-opacity="0.55" />
+          <path d="M 982 0 L 1018 0 L 1018 36" stroke="#131C2B" stroke-width="2.5" stroke-opacity="0.55" />
+          <line x1="0" y1="74" x2="960" y2="74" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.28" />
+          <line x1="0" y1="66" x2="0" y2="82" stroke="#131C2B" stroke-width="2" stroke-opacity="0.5" />
+          <line x1="240" y1="68" x2="240" y2="80" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.38" />
+          <line x1="480" y1="68" x2="480" y2="80" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.38" />
+          <line x1="720" y1="68" x2="720" y2="80" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.38" />
+          <line x1="960" y1="66" x2="960" y2="82" stroke="#131C2B" stroke-width="2" stroke-opacity="0.5" />
+          <circle cx="884" cy="216" r="78" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.32" />
+          <circle cx="884" cy="216" r="52" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.22" />
+          <line x1="788" y1="216" x2="980" y2="216" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.32" />
+          <line x1="884" y1="120" x2="884" y2="312" stroke="#131C2B" stroke-width="1.5" stroke-opacity="0.32" />
+        </svg>
 
-    <div id="s1-scrim" data-layout-ignore="true"></div>
+        <div id="s1-year-bleed" data-layout-ignore="true">
+          <div class="s1-digit-slot"><div id="s1-col-0" class="s1-digit-strip"><div class="s1-digit-glyph">0</div><div class="s1-digit-glyph">1</div></div></div>
+          <div class="s1-digit-slot"><div id="s1-col-1" class="s1-digit-strip"><div class="s1-digit-glyph">0</div><div class="s1-digit-glyph">2</div><div class="s1-digit-glyph">4</div><div class="s1-digit-glyph">6</div><div class="s1-digit-glyph">8</div></div></div>
+          <div class="s1-digit-slot"><div id="s1-col-2" class="s1-digit-strip"><div class="s1-digit-glyph">0</div><div class="s1-digit-glyph">2</div><div class="s1-digit-glyph">4</div><div class="s1-digit-glyph">6</div><div class="s1-digit-glyph">7</div></div></div>
+          <div class="s1-digit-slot"><div id="s1-col-3" class="s1-digit-strip"><div class="s1-digit-glyph">0</div><div class="s1-digit-glyph">3</div><div class="s1-digit-glyph">6</div><div class="s1-digit-glyph">9</div><div class="s1-digit-glyph">1</div></div></div>
+        </div>
+      </div>
 
-    <div id="s1-plaque">
-      <div id="s1-eyebrow">ARQUITECTURA DEL TIEMPO · 1871–1961</div>
-      <h1 id="s1-title">Barranquilla</h1>
-      <div id="s1-rule" data-layout-ignore="true"></div>
-      <p id="s1-subtitle">Noventa años contados en fachadas.</p>
+      <div id="s1-ink-block" data-layout-ignore="true"></div>
+      <div id="s1-seam-rule" data-layout-ignore="true"></div>
     </div>
+
+    <div id="s1-copy" data-hold="true">
+      <div class="s1-mask-row" id="s1-row-kicker"><div id="s1-kicker">TRECE EDIFICIOS · CUATRO ACTOS</div></div>
+      <div class="s1-mask-row" id="s1-row-title"><h1 id="s1-title">Barranquilla</h1></div>
+      <div class="s1-mask-row" id="s1-row-sub"><div id="s1-subtitle">Arquitectura del tiempo</div></div>
+      <div id="s1-copy-rule" data-layout-ignore="true"></div>
+      <div class="s1-mask-row" id="s1-row-line"><p id="s1-line">Noventa años en noventa segundos.</p></div>
+      <div class="s1-mask-row" id="s1-row-years"><div id="s1-span-years">1871 – 1961</div></div>
+    </div>
+
+    <div id="s1-portal" data-layout-ignore="true"></div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-poster-stage", { scale: 1 }, { scale: 1, duration: 0.001 }, 0);
+      tl.fromTo("#s1-seam-rule", { scaleY: 1 }, { scaleY: 1, duration: 0.001 }, 0);
+      tl.fromTo("#s1-col-0", { y: 0 }, { y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s1-col-1", { y: 0 }, { y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s1-col-2", { y: 0 }, { y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s1-col-3", { y: 0 }, { y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s1-copy", { opacity: 1 }, { opacity: 1, duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-kicker", { opacity: 1, y: 0, clipPath: "inset(-10% -4% -20% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-10% -4% -20% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-title", { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-sub", { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-copy-rule", { scaleX: 0 }, { scaleX: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-line", { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-row-years", { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)", duration: 0.001 }, 0);
+      tl.fromTo("#s1-portal", { clipPath: "circle(0px at 400px 946px)" }, { clipPath: "circle(0px at 400px 946px)", duration: 0.001 }, 0);
 
-    // Initial hidden states at t = 0
-    tl.fromTo("#s1-plaque", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
-    tl.fromTo("#s1-eyebrow", { opacity: 0, y: 12 }, { opacity: 0, y: 12, duration: 0.001 }, 0);
-    tl.fromTo(
-      "#s1-title",
-      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16 },
-      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16, duration: 0.001 },
-      0
-    );
-    tl.fromTo("#s1-rule", { scaleX: 0, opacity: 0 }, { scaleX: 0, opacity: 0, duration: 0.001 }, 0);
-    tl.fromTo("#s1-subtitle", { opacity: 0, y: 14 }, { opacity: 0, y: 14, duration: 0.001 }, 0);
+      tl.fromTo("#s1-col-0", { y: 0 }, { y: -440, duration: 1.05, ease: "expo.out", immediateRender: false }, 0.15);
+      tl.fromTo("#s1-col-1", { y: 0 }, { y: -1760, duration: 1.38, ease: "expo.out", immediateRender: false }, 0.19);
+      tl.fromTo("#s1-col-2", { y: 0 }, { y: -1760, duration: 1.54, ease: "expo.out", immediateRender: false }, 0.23);
+      tl.fromTo("#s1-col-3", { y: 0 }, { y: -1760, duration: 1.62, ease: "expo.out", immediateRender: false }, 0.26);
 
-    // Smooth monograph reveal 0.4s - 1.8s
-    tl.fromTo(
-      "#s1-plaque",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", immediateRender: false },
-      0.4
-    );
-    tl.fromTo(
-      "#s1-eyebrow",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false },
-      0.55
-    );
-    tl.fromTo(
-      "#s1-title",
-      { opacity: 0, clipPath: "inset(0 0 100% 0)", y: 16 },
-      {
-        opacity: 1,
-        clipPath: "inset(0 0 0% 0)",
-        y: 0,
-        duration: 0.65,
-        ease: "power4.out",
-        immediateRender: false,
-      },
-      0.72
-    );
-    tl.fromTo(
-      "#s1-rule",
-      { scaleX: 0, opacity: 0 },
-      { scaleX: 1, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false },
-      1.15
-    );
-    tl.fromTo(
-      "#s1-subtitle",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.52, ease: "power3.out", immediateRender: false },
-      1.26
-    );
+      tl.fromTo("#s1-row-title", { opacity: 0, y: 26, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.42, ease: "power4.out", immediateRender: false }, 0.06);
+      tl.fromTo("#s1-row-sub", { opacity: 0, y: 22, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power4.out", immediateRender: false }, 0.18);
+      tl.fromTo("#s1-copy-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "expo.out", immediateRender: false }, 0.36);
+      tl.fromTo("#s1-row-line", { opacity: 0, y: 18, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.44, ease: "power3.out", immediateRender: false }, 0.48);
+      tl.fromTo("#s1-row-years", { opacity: 0, y: 14, clipPath: "inset(0% -4% 105% -4%)" }, { opacity: 1, y: 0, clipPath: "inset(-12% -4% -24% -4%)", duration: 0.42, ease: "power3.out", immediateRender: false }, 0.68);
 
-    // Steady hold 1.8s -> 7.4s, clean fade out 7.4s -> 7.9s
-    tl.fromTo(
-      "#s1-plaque",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.5, ease: "power2.inOut", immediateRender: false },
-      7.4
-    );
+      tl.fromTo("#s1-copy", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, 6.40);
+      tl.fromTo("#s1-poster-stage", { scale: 1 }, { scale: 28, duration: 1.38, ease: "expo.in", immediateRender: false }, 6.60);
+      tl.fromTo("#s1-portal", { clipPath: "circle(0px at 400px 946px)" }, { clipPath: "circle(2400px at 400px 946px)", duration: 1.08, ease: "expo.inOut", immediateRender: false }, 6.90);
 
-    window.__timelines = window.__timelines || {};
-    window.__timelines["s1-obertura"] = tl;
-    tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1-obertura"] = tl;
+      tl.seek(0);
+    })();
   </script>
 </template>

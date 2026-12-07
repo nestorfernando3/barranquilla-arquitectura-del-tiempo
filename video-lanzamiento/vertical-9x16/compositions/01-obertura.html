@@ -26,174 +26,353 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: #131C2B;
     }
 
-    #s1-bg {
+    #s1-poster-stage {
       position: absolute;
       inset: 0;
-      background: #120f16;
-      z-index: 1;
+      transform-origin: 954px 518px;
+      z-index: 2;
     }
 
-    #v-montoya-alba {
+    #s1-coral-field {
       position: absolute;
       left: 0;
       top: 0;
       width: 1080px;
-      height: 1920px;
-      object-fit: cover;
-      z-index: 2;
+      height: 1160px;
+      background-color: #B84A32;
+      z-index: 1;
     }
 
-    #s1-atmosphere {
+    #s1-coral-hatch {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(14, 12, 18, 0.42) 0%,
-        rgba(14, 12, 18, 0.14) 52%,
-        rgba(14, 12, 18, 0.46) 100%
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1160px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(19, 28, 43, 0.07) 0px,
+        rgba(19, 28, 43, 0.07) 2px,
+        transparent 2px,
+        transparent 18px
       );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #s1-datum-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1160px;
       z-index: 3;
       pointer-events: none;
     }
 
-    #s1-plaque {
+    #s1-numerals {
       position: absolute;
-      left: 92px;
-      width: 892px;
-      top: 340px;
-      background: rgba(18, 15, 20, 0.90);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 44px 48px 48px;
-      text-align: center;
-      z-index: 5;
-      opacity: 0;
+      right: -24px;
+      top: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 4;
+      pointer-events: none;
+      user-select: none;
     }
 
-    #s1-eyebrow-mask,
-    #s1-title-mask,
-    #s1-sub-mask {
+    .s1-num-row {
+      display: flex;
+      flex-direction: row;
+      height: 416px;
       overflow: hidden;
     }
 
-    #s1-eyebrow {
+    .s1-digit-slot {
+      width: 252px;
+      height: 416px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .s1-digit-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .s1-digit-glyph {
+      height: 416px;
+      font-family: "Piazzolla", serif;
+      font-weight: 900;
+      font-size: 430px;
+      line-height: 416px;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #131C2B;
+      display: block;
+    }
+
+    #s1-ink-block {
+      position: absolute;
+      left: 0;
+      top: 1160px;
+      width: 1080px;
+      height: 760px;
+      background: #131C2B;
+      z-index: 5;
+    }
+
+    #s1-gold-rule {
+      position: absolute;
+      left: 88px;
+      top: 1160px;
+      width: 900px;
+      height: 2px;
+      background: #F2C46B;
+      transform-origin: left center;
+      z-index: 6;
+    }
+
+    #s1-copy-block {
+      position: absolute;
+      left: 88px;
+      top: 1200px;
+      width: 900px;
+      z-index: 7;
+    }
+
+    .s1-line-mask {
+      overflow: hidden;
+    }
+
+    #s1-mask-title {
+      padding-bottom: 14px;
+      margin-bottom: -14px;
+    }
+
+    #s1-mask-sub {
+      padding-bottom: 10px;
+      margin-bottom: -10px;
+    }
+
+    #s1-kicker {
       font-family: "Jost", sans-serif;
+      font-weight: 500;
       font-size: 32px;
-      font-weight: 600;
-      letter-spacing: 0.13em;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      line-height: 1.25;
-      color: #f0be58;
-      opacity: 0;
+      color: #F2C46B;
     }
 
     #s1-title {
-      margin-top: 18px;
+      margin-top: 14px;
       font-family: "Piazzolla", serif;
-      font-size: 120px;
       font-weight: 600;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-      color: #fff9ee;
-      opacity: 0;
-    }
-
-    #s1-rule {
-      width: 168px;
-      height: 2px;
-      margin: 28px auto 26px;
-      background: rgba(240, 190, 88, 0.72);
-      transform-origin: center center;
-      opacity: 0;
+      font-size: 92px;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: #F2E9D8;
     }
 
     #s1-subtitle {
+      margin-top: 10px;
       font-family: "Piazzolla", serif;
+      font-weight: 400;
       font-style: italic;
-      font-size: 48px;
-      font-weight: 450;
-      line-height: 1.18;
+      font-size: 58px;
+      line-height: 1.08;
       letter-spacing: -0.01em;
-      color: #f3e6d0;
-      opacity: 0;
+      color: #F2E9D8;
+    }
+
+    #s1-line {
+      margin-top: 18px;
+      font-family: "Jost", sans-serif;
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      color: #F2E9D8;
+    }
+
+    #s1-portal {
+      position: absolute;
+      inset: 0;
+      background: #0B1220;
+      z-index: 12;
+      pointer-events: none;
     }
   </style>
 
   <div id="root" data-composition-id="s1-obertura" data-width="1080" data-height="1920">
-    <div id="s1-bg" data-layout-ignore="true"></div>
+    <div id="s1-poster-stage">
+      <div id="s1-coral-field" data-layout-ignore="true"></div>
+      <div id="s1-coral-hatch" data-layout-ignore="true"></div>
 
-    <video
-      id="v-montoya-alba"
-      class="clip"
-      src="assets/footage/estacion-montoya-alba.mp4"
-      data-start="0"
-      data-duration="8"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
+      <svg id="s1-datum-svg" viewBox="0 0 1080 1160" data-layout-ignore="true">
+        <line x1="88" y1="230" x2="88" y2="1062" stroke="#131C2B" stroke-width="2" opacity="0.34" />
+        <line x1="74" y1="230" x2="116" y2="230" stroke="#131C2B" stroke-width="2" opacity="0.34" />
+        <line x1="88" y1="646" x2="116" y2="646" stroke="#131C2B" stroke-width="2" opacity="0.34" />
+        <line x1="74" y1="1062" x2="116" y2="1062" stroke="#131C2B" stroke-width="2" opacity="0.34" />
+        <rect x="88" y="230" width="44" height="44" fill="none" stroke="#131C2B" stroke-width="1.5" opacity="0.24" />
+      </svg>
 
-    <div id="s1-atmosphere" data-layout-ignore="true"></div>
-
-    <div id="s1-plaque">
-      <div id="s1-eyebrow-mask" data-layout-allow-overflow="true">
-        <div id="s1-eyebrow">ARQUITECTURA DEL TIEMPO · 1871–1961</div>
+      <div id="s1-numerals" data-layout-ignore="true">
+        <div id="s1-row-top" class="s1-num-row">
+          <div class="s1-digit-slot">
+            <div id="s1-strip-1" class="s1-digit-strip">
+              <span class="s1-digit-glyph">0</span>
+              <span class="s1-digit-glyph">1</span>
+            </div>
+          </div>
+          <div class="s1-digit-slot">
+            <div id="s1-strip-2" class="s1-digit-strip">
+              <span class="s1-digit-glyph">0</span>
+              <span class="s1-digit-glyph">1</span>
+              <span class="s1-digit-glyph">2</span>
+              <span class="s1-digit-glyph">3</span>
+              <span class="s1-digit-glyph">4</span>
+              <span class="s1-digit-glyph">5</span>
+              <span class="s1-digit-glyph">6</span>
+              <span class="s1-digit-glyph">7</span>
+              <span class="s1-digit-glyph">8</span>
+            </div>
+          </div>
+        </div>
+        <div id="s1-row-bot" class="s1-num-row">
+          <div class="s1-digit-slot">
+            <div id="s1-strip-3" class="s1-digit-strip">
+              <span class="s1-digit-glyph">0</span>
+              <span class="s1-digit-glyph">1</span>
+              <span class="s1-digit-glyph">2</span>
+              <span class="s1-digit-glyph">3</span>
+              <span class="s1-digit-glyph">4</span>
+              <span class="s1-digit-glyph">5</span>
+              <span class="s1-digit-glyph">6</span>
+              <span class="s1-digit-glyph">7</span>
+            </div>
+          </div>
+          <div class="s1-digit-slot">
+            <div id="s1-strip-4" class="s1-digit-strip">
+              <span class="s1-digit-glyph">0</span>
+              <span class="s1-digit-glyph">1</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="s1-title-mask" data-layout-allow-overflow="true">
-        <h1 id="s1-title">Barranquilla</h1>
-      </div>
-      <div id="s1-rule" data-layout-ignore="true"></div>
-      <div id="s1-sub-mask" data-layout-allow-overflow="true">
-        <p id="s1-subtitle">Noventa años contados en fachadas.</p>
+
+      <div id="s1-ink-block" data-layout-ignore="true"></div>
+      <div id="s1-gold-rule" data-layout-ignore="true"></div>
+
+      <div id="s1-copy-block" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+        <div id="s1-mask-kicker" class="s1-line-mask" data-layout-allow-overflow="true">
+          <div id="s1-kicker">TRECE EDIFICIOS · CUATRO ACTOS</div>
+        </div>
+        <div id="s1-mask-title" class="s1-line-mask" data-layout-allow-overflow="true">
+          <h1 id="s1-title">Barranquilla</h1>
+        </div>
+        <div id="s1-mask-sub" class="s1-line-mask" data-layout-allow-overflow="true">
+          <div id="s1-subtitle">Arquitectura del tiempo</div>
+        </div>
+        <div id="s1-mask-line" class="s1-line-mask" data-layout-allow-overflow="true">
+          <p id="s1-line">Noventa años en noventa segundos.</p>
+        </div>
       </div>
     </div>
+
+    <div id="s1-portal" data-layout-ignore="true"></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
+    const STEP = 416;
 
+    // Frame 0 is already a bold bicolor Bienal poster; digit wheels roll 00/00 to 18/71
     tl.fromTo(
-      "#s1-plaque",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" },
+      "#s1-strip-1",
+      { y: 0 },
+      { y: -1 * STEP, duration: 1.15, ease: "expo.out" },
+      0.15
+    );
+    tl.fromTo(
+      "#s1-strip-2",
+      { y: 0 },
+      { y: -8 * STEP, duration: 1.55, ease: "expo.out" },
       0.22
     );
-
     tl.fromTo(
-      "#s1-eyebrow",
-      { opacity: 0, y: 26 },
-      { opacity: 1, y: 0, duration: 0.46, ease: "power3.out" },
-      0.4
+      "#s1-strip-3",
+      { y: 0 },
+      { y: -7 * STEP, duration: 1.62, ease: "expo.out" },
+      0.28
+    );
+    tl.fromTo(
+      "#s1-strip-4",
+      { y: 0 },
+      { y: -1 * STEP, duration: 1.70, ease: "expo.out" },
+      0.15
     );
 
+    tl.fromTo(
+      "#s1-gold-rule",
+      { scaleX: 0.22 },
+      { scaleX: 1, duration: 0.72, ease: "expo.out" },
+      0.05
+    );
+
+    // Line-masked typographic entrances inside the #131C2B ink block
+    tl.fromTo(
+      "#s1-kicker",
+      { y: 36, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" },
+      0.02
+    );
     tl.fromTo(
       "#s1-title",
-      { opacity: 0, y: 42 },
-      { opacity: 1, y: 0, duration: 0.62, ease: "power4.out" },
-      0.62
+      { y: 88, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
+      0.10
     );
-
-    tl.fromTo(
-      "#s1-rule",
-      { opacity: 0, scaleX: 0 },
-      { opacity: 1, scaleX: 1, duration: 0.44, ease: "power3.out" },
-      1.04
-    );
-
     tl.fromTo(
       "#s1-subtitle",
-      { opacity: 0, y: 28 },
-      { opacity: 1, y: 0, duration: 0.56, ease: "power3.out" },
-      1.22
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.44, ease: "expo.out" },
+      0.28
+    );
+    tl.fromTo(
+      "#s1-line",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+      0.50
+    );
+
+    // Clean fade of readable copy right as the camera plunges through the loop of the 8
+    tl.fromTo(
+      "#s1-copy-block",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false },
+      6.52
+    );
+
+    // Scale poster stage 1 to 26 centered on the lower loop of the 8 + #0B1220 circular portal
+    tl.fromTo(
+      "#s1-poster-stage",
+      { scale: 1 },
+      { scale: 26, duration: 1.4, ease: "power3.in", immediateRender: false },
+      6.60
     );
 
     tl.fromTo(
-      "#s1-plaque",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.5, ease: "power2.in", immediateRender: false },
-      7.4
+      "#s1-portal",
+      { clipPath: "circle(0px at 954px 518px)" },
+      { clipPath: "circle(2350px at 954px 518px)", duration: 1.15, ease: "power2.inOut" },
+      6.85
     );
 
     window.__timelines = window.__timelines || {};

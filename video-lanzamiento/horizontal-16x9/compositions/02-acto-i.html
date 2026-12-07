@@ -1,265 +1,99 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
 
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: italic;
-      font-display: block;
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #s2-video-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; z-index: 2; }
+    .s2-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #v-montoya { z-index: 1; }
+    #v-san-nicolas { z-index: 2; }
+    #s2-left-band { position: absolute; left: 0; top: 0; width: 630px; height: 1080px; background: #0B1220; z-index: 6; }
+    #s2-band-rule { position: absolute; left: 630px; top: 0; width: 2px; height: 1080px; background: #F2C46B; transform-origin: center top; z-index: 7; }
+    #s2-kicker {
+      position: absolute; left: 100px; top: 176px; width: 486px;
+      font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500;
+      letter-spacing: 0.11em; text-transform: uppercase; color: #F2C46B; line-height: 1.25; z-index: 9;
     }
-
-    @font-face {
-      font-family: "Jost";
-      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
-
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #0d1826;
-    }
-
-    .s2-video {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      object-fit: cover;
-    }
-
-    #v-montoya {
-      z-index: 1;
-    }
-
-    #v-san-nicolas {
-      z-index: 2;
-    }
-
-    #s2-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(12, 22, 35, 0.52) 0%,
-        rgba(12, 22, 35, 0.18) 42%,
-        rgba(12, 22, 35, 0) 66%
-      );
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    #s2-act-pill {
-      position: absolute;
-      left: 110px;
-      top: 88px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.2;
-      z-index: 10;
-    }
-
     .s2-card {
-      position: absolute;
-      left: 110px;
-      bottom: 96px;
-      width: 690px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 30px 36px 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      position: absolute; left: 100px; top: 274px; width: 486px;
+      display: flex; flex-direction: column; align-items: flex-start; z-index: 9;
     }
-
-    #s2-card-a {
-      z-index: 8;
-    }
-
-    #s2-card-b {
-      z-index: 9;
-    }
-
     .s2-meta {
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.25;
-      font-variant-numeric: lining-nums tabular-nums;
+      font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500;
+      letter-spacing: 0.10em; text-transform: uppercase; color: #F2C46B;
+      line-height: 1.25; font-variant-numeric: lining-nums tabular-nums;
     }
-
-    .s2-title {
-      margin-top: 10px;
-      font-family: "Piazzolla", serif;
-      font-size: 62px;
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
+    .s2-title-a { margin-top: 14px; font-family: "Piazzolla", serif; font-size: 62px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #F2E9D8; }
+    .s2-title-b { margin-top: 14px; font-family: "Piazzolla", serif; font-size: 58px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: #F2E9D8; }
+    .s2-divider { margin-top: 22px; width: 96px; height: 2px; background: #F2C46B; }
+    .s2-narrative { margin-top: 22px; font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.3; color: #F2E9D8; }
+    .s2-label { margin-top: 22px; font-family: "Jost", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: 0.04em; color: #F2C46B; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
+    #s2-paper-wipe {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background-color: #F2E9D8;
+      background-image: linear-gradient(to right, rgba(19, 28, 43, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(19, 28, 43, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px; z-index: 12; pointer-events: none;
     }
-
-    .s2-rule {
-      margin-top: 16px;
-      width: 108px;
-      height: 2px;
-      background: rgba(240, 190, 88, 0.55);
-    }
-
-    .s2-essay {
-      margin-top: 16px;
-      font-family: "Jost", sans-serif;
-      font-size: 34px;
-      font-weight: 450;
-      line-height: 1.3;
-      color: #f4ecdc;
-    }
-
-    #s2-flash {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 60% 48%, rgba(255, 222, 162, 0.85), rgba(240, 190, 88, 0.45));
-      z-index: 15;
-      pointer-events: none;
-    }
+    #s2-paper-spine { position: absolute; left: 960px; top: 0; width: 1.5px; height: 1080px; background: rgba(19, 28, 43, 0.22); }
   </style>
 
   <div id="root" data-composition-id="s2-acto-i" data-width="1920" data-height="1080">
-    <video
-      id="v-montoya"
-      class="clip s2-video"
-      src="assets/footage/estacion-montoya.mp4"
-      data-start="0"
-      data-duration="6.6"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <video
-      id="v-san-nicolas"
-      class="clip s2-video"
-      src="assets/footage/iglesia-san-nicolas.mp4"
-      data-start="6.6"
-      data-duration="4.9"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <div id="s2-scrim" data-layout-ignore="true"></div>
-
-    <div id="s2-act-pill">ACTO I · EL RÍO Y EL RIEL</div>
-
-    <div id="s2-card-a" class="s2-card" data-layout-allow-overlap="true">
-      <div class="s2-meta">1871 · HIERRO FORJADO INGLÉS</div>
-      <h2 class="s2-title">Estación Montoya</h2>
-      <div class="s2-rule" data-layout-ignore="true"></div>
-      <p class="s2-essay">
-        Por el riel entraron máquinas, tipografías y modas. Salió el café. Calló en 1940.
-      </p>
+    <div id="s2-video-stage">
+      <video id="v-montoya" class="clip s2-video" src="assets/footage/t01-montoya.mp4" data-start="0" data-duration="5" data-media-start="0.4" data-track-index="1" muted playsinline></video>
+      <video id="v-san-nicolas" class="clip s2-video" src="assets/footage/t02-san-nicolas.mp4" data-start="5" data-hf-media-start-basis="local" data-duration="5" data-media-start="0.4" data-track-index="1" muted playsinline></video>
     </div>
 
-    <div id="s2-card-b" class="s2-card" data-layout-allow-overlap="true">
-      <div class="s2-meta">FINALES DEL SIGLO XIX · BARRIO SAN NICOLÁS</div>
-      <h2 class="s2-title">Iglesia de San Nicolás</h2>
-      <div class="s2-rule" data-layout-ignore="true"></div>
-      <p class="s2-essay">Dos torres de reloj para un barrio de talleres y Carnaval.</p>
+    <div id="s2-left-band" data-layout-ignore="true"></div>
+    <div id="s2-band-rule" data-layout-ignore="true"></div>
+    <div id="s2-kicker">ACTO I · EL RÍO Y EL RIEL</div>
+
+    <div id="s2-card-1" class="s2-card" data-hold="true">
+      <div class="s2-meta">1871 · HIERRO INGLÉS</div>
+      <h2 class="s2-title-a">Estación Montoya</h2>
+      <div class="s2-divider" data-layout-ignore="true"></div>
+      <p class="s2-narrative">Por sus puertas entraron máquinas y modas; salió el café del Magdalena Grande.</p>
+      <div class="s2-label">Restaurada en 1999</div>
     </div>
 
-    <div id="s2-flash" data-layout-ignore="true"></div>
+    <div id="s2-card-2" class="s2-card" data-hold="true">
+      <div class="s2-meta">FINALES DEL S. XIX</div>
+      <h2 class="s2-title-b">Iglesia de San Nicolás</h2>
+      <div class="s2-divider" data-layout-ignore="true"></div>
+      <p class="s2-narrative">Nave única y dos torres de reloj que ordenan calles, procesiones y Carnaval.</p>
+      <div class="s2-label">Barrio San Nicolás</div>
+    </div>
+
+    <div id="s2-paper-wipe" data-layout-ignore="true"><div id="s2-paper-spine"></div></div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-video-stage", { clipPath: "inset(0px 0px 0px 0px)", zIndex: 2 }, { clipPath: "inset(0px 0px 0px 0px)", zIndex: 2, duration: 0.001 }, 0);
+      tl.fromTo("#s2-band-rule", { scaleY: 0 }, { scaleY: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s2-kicker", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
+      tl.fromTo("#s2-card-1", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
+      tl.fromTo("#s2-card-2", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
+      tl.fromTo("#s2-paper-wipe", { x: -1940 }, { x: -1940, duration: 0.001 }, 0);
 
-    // Initial states at t = 0
-    tl.fromTo("#s2-act-pill", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
-    tl.fromTo("#s2-card-a", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-    tl.fromTo("#s2-card-b", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-    tl.fromTo("#s2-flash", { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s2-band-rule", { scaleY: 0 }, { scaleY: 1, duration: 0.36, ease: "expo.out", immediateRender: false }, 0.04);
+      tl.fromTo("#s2-kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.06);
 
-    // Act I pill enters and stays across both shots
-    tl.fromTo(
-      "#s2-act-pill",
-      { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false },
-      0.12
-    );
+      tl.fromTo("#s2-card-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, 0.08);
+      tl.fromTo("#s2-card-1", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.18, ease: "power2.in", immediateRender: false }, 4.58);
 
-    // Shot A card: Estación Montoya (0.24s -> 6.50s)
-    tl.fromTo(
-      "#s2-card-a",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false },
-      0.24
-    );
-    tl.fromTo(
-      "#s2-card-a",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-      6.22
-    );
+      tl.fromTo("#s2-card-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.20, ease: "power3.out", immediateRender: false }, 4.82);
+      tl.fromTo("#s2-card-2", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.20, ease: "power2.in", immediateRender: false }, 9.02);
+      tl.fromTo("#s2-kicker", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.20, ease: "power2.in", immediateRender: false }, 9.02);
 
-    // Beat cut + warm flash at 6.6s
-    tl.fromTo(
-      "#s2-flash",
-      { opacity: 0 },
-      { opacity: 0.46, duration: 0.06, ease: "power2.out", immediateRender: false },
-      6.56
-    );
-    tl.fromTo(
-      "#s2-flash",
-      { opacity: 0.46 },
-      { opacity: 0, duration: 0.26, ease: "power3.out", immediateRender: false },
-      6.62
-    );
+      tl.fromTo("#s2-paper-wipe", { x: -1940 }, { x: 0, duration: 0.72, ease: "power3.inOut", immediateRender: false }, 9.25);
+      tl.fromTo("#s2-video-stage", { clipPath: "inset(0px 0px 0px 630px)", zIndex: 14 }, { clipPath: "inset(140px 1020px 200px 100px)", zIndex: 14, duration: 0.72, ease: "power3.inOut", immediateRender: false }, 9.25);
 
-    // Shot B card: Iglesia de San Nicolás (6.72s -> 11.40s)
-    tl.fromTo(
-      "#s2-card-b",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.46, ease: "power3.out", immediateRender: false },
-      6.72
-    );
-    tl.fromTo(
-      "#s2-card-b",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-      11.12
-    );
-    tl.fromTo(
-      "#s2-act-pill",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-      11.12
-    );
-
-    window.__timelines = window.__timelines || {};
-    window.__timelines["s2-acto-i"] = tl;
-    tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2-acto-i"] = tl;
+      tl.seek(0);
+    })();
   </script>
 </template>

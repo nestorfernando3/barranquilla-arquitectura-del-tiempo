@@ -1,857 +1,196 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
 
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: italic;
-      font-display: block;
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0F3A3C; }
+    #map-world { position: absolute; left: 0; top: 0; width: 2240px; height: 1440px; transform-origin: 0 0; z-index: 1; }
+    #s4-map-img { width: 2240px; height: 1440px; display: block; }
+    #s4-map-svg { position: absolute; inset: 0; width: 2240px; height: 1440px; overflow: visible; }
+    #s4-legs-future { fill: none; stroke: rgba(242, 233, 216, 0.20); stroke-width: 1.3; stroke-dasharray: 2.8 3.6; stroke-linecap: round; stroke-linejoin: round; }
+    #s4-legs-past { fill: none; stroke: rgba(242, 233, 216, 0.52); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    #s4-leg3-casing { fill: none; stroke: rgba(11, 18, 32, 0.90); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+    #s4-leg3-gold { fill: none; stroke: #F2C46B; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .s4-pin-past { fill: #F2E9D8; stroke: #0B1220; stroke-width: 1.2; }
+    .s4-pin-future { fill: rgba(242, 233, 216, 0.42); stroke: #0B1220; stroke-width: 1; }
+    #s4-compass-wrap { position: absolute; left: 1420px; top: 90px; width: 400px; height: 400px; opacity: 0.42; z-index: 4; pointer-events: none; transform-origin: 200px 200px; }
+    #s4-top-plate {
+      position: absolute; left: 100px; top: 84px; width: 800px; padding: 24px 34px 28px;
+      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.55);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px; z-index: 8;
     }
-
-    @font-face {
-      font-family: "Jost";
-      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
+    #s4-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C46B; line-height: 1.2; }
+    #s4-title { font-family: "Piazzolla", serif; font-size: 58px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #F2E9D8; }
+    #s4-telemetry-plate {
+      position: absolute; left: 100px; top: 816px; width: 860px; padding: 24px 34px 28px;
+      background: #0F3A3C; border: 1.5px solid rgba(242, 196, 107, 0.55);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px; z-index: 8;
     }
-
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #0a1724;
+    #s4-coords-row {
+      display: flex; flex-direction: row; align-items: center; gap: 16px;
+      font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500;
+      letter-spacing: 0.08em; color: #F2C46B; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums;
     }
-
-    #map-world {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 2800px;
-      height: 1800px;
-      transform-origin: 0 0;
-      z-index: 1;
-    }
-
-    #s4-map-img {
-      width: 2800px;
-      height: 1800px;
-      display: block;
-    }
-
-    #s4-map-svg {
-      position: absolute;
-      inset: 0;
-      width: 2800px;
-      height: 1800px;
-      overflow: visible;
-    }
-
-    #s4-route-preview {
-      fill: none;
-      stroke: rgba(243, 230, 208, 0.42);
-      stroke-width: 1.5;
-      stroke-dasharray: 3.2 3.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    #s4-street-casing {
-      fill: none;
-      stroke: rgba(8, 18, 29, 0.9);
-      stroke-width: 4.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    #street-route {
-      fill: none;
-      stroke: #f0be58;
-      stroke-width: 2.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .s4-pin-ring {
-      fill: rgba(240, 190, 88, 0.22);
-      stroke: #f0be58;
-      stroke-width: 1.1;
-      opacity: 0;
-    }
-
-    .s4-pin-dot {
-      fill: #e8decb;
-      stroke: #0a1724;
-      stroke-width: 1.2;
-    }
-
-    .s4-pin-active .s4-pin-dot {
-      fill: #f0be58;
-    }
-
-    .s4-zone-pill {
-      position: absolute;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      background: rgba(11, 22, 35, 0.92);
-      border: 1.5px solid rgba(240, 190, 88, 0.56);
-      border-radius: 6px;
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fff9ee;
-      line-height: 1.15;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .s4-zone-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #f0be58;
-      flex-shrink: 0;
-    }
-
-    #s4-lbl-portuaria {
-      left: 690px;
-      top: 1512px;
-    }
-
-    #s4-lbl-san-nicolas {
-      left: 1300px;
-      top: 1175px;
-    }
-
-    #s4-lbl-paseo {
-      left: 1375px;
-      top: 880px;
-    }
-
-    #s4-lbl-cra54 {
-      left: 785px;
-      top: 615px;
-    }
-
-    #s4-lbl-prado {
-      left: 340px;
-      top: 195px;
-    }
-
-    #s4-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(10, 23, 36, 0.34) 0%,
-        rgba(10, 23, 36, 0) 24%,
-        rgba(10, 23, 36, 0) 70%,
-        rgba(10, 23, 36, 0.44) 100%
-      );
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    #s4-kicker {
-      position: absolute;
-      left: 110px;
-      top: 88px;
-      background: rgba(11, 22, 35, 0.94);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.2;
-      z-index: 10;
-    }
-
-    .s4-card {
-      position: absolute;
-      left: 110px;
-      bottom: 88px;
-      width: 780px;
-      background: rgba(11, 22, 35, 0.94);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 28px 36px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    #s4-card-1 {
-      z-index: 8;
-    }
-
-    #s4-card-2 {
-      z-index: 9;
-    }
-
-    .s4-card-sub {
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.2;
-    }
-
-    .s4-card-line {
-      font-family: "Piazzolla", serif;
-      font-size: 48px;
-      font-weight: 500;
-      line-height: 1.14;
-      letter-spacing: -0.018em;
-      color: #fff9ee;
-    }
+    #s4-subline { font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.26; color: #F2E9D8; }
+    #s4-iris-out { position: absolute; inset: 0; background: #0B1220; z-index: 15; pointer-events: none; }
   </style>
 
   <div id="root" data-composition-id="s4-mapa" data-width="1920" data-height="1080">
     <div id="map-world" data-layout-ignore="true">
-      <img
-        id="s4-map-img"
-        src="assets/map/barranquilla-map.webp"
-        alt="Cartografía urbana de Barranquilla"
-      />
+      <img id="s4-map-img" src="assets/map/barranquilla-map-dossier.webp" alt="Dossier cartográfico de Barranquilla" />
       <svg id="s4-map-svg" viewBox="0 0 560 360">
-        <path id="s4-route-preview" d="" />
-        <path id="s4-street-casing" d="" />
-        <path id="street-route" d="" />
+        <path id="s4-legs-future" d="" />
+        <path id="s4-legs-past" d="" />
+        <path id="s4-leg3-casing" d="" />
+        <path id="s4-leg3-gold" d="" />
         <g id="s4-pins">
-          <!-- All 13 exact STOPS_GEO coordinates from highlights.js -->
-          <g id="s4-pin-montoya" transform="translate(151.4, 291.7)">
-            <circle class="s4-pin-ring" id="s4-ring-montoya" r="6.8" />
-            <circle class="s4-pin-dot" id="s4-dot-montoya" r="3.4" />
-          </g>
-          <g id="s4-pin-san-nicolas" transform="translate(252.9, 232.4)">
-            <circle class="s4-pin-ring" id="s4-ring-san-nicolas" r="6.8" />
-            <circle class="s4-pin-dot" id="s4-dot-san-nicolas" r="3.4" />
-          </g>
-          <g id="s4-pin-aduana" transform="translate(206.9, 228.3)">
-            <circle class="s4-pin-ring" id="s4-ring-aduana" r="6.8" />
-            <circle class="s4-pin-dot" id="s4-dot-aduana" r="3.4" />
-          </g>
-          <g id="s4-pin-dugand" transform="translate(266.5, 185.5)">
-            <circle class="s4-pin-ring" id="s4-ring-dugand" r="6.8" />
-            <circle class="s4-pin-dot" id="s4-dot-dugand" r="3.4" />
-          </g>
-          <g id="s4-pin-prado" transform="translate(56.6, 50.4)">
-            <circle class="s4-pin-ring" id="s4-ring-prado" r="7.4" />
-            <circle class="s4-pin-dot" id="s4-dot-prado" r="3.8" />
-          </g>
-          <g id="s4-pin-romelio" transform="translate(171.7, 105.5)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-rex" transform="translate(272.0, 164.9)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-scadta" transform="translate(307.4, 174.5)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-intendencia" transform="translate(185.2, 195.2)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-colon" transform="translate(289.2, 171.7)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-garcia" transform="translate(283.9, 151.0)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-bellas-artes" transform="translate(244.7, 120.0)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
-          <g id="s4-pin-caja-agraria" transform="translate(261.1, 111.7)">
-            <circle class="s4-pin-dot" r="2.8" />
-          </g>
+          <circle class="s4-pin-past" cx="151.4" cy="291.7" r="3.4" /><circle class="s4-pin-past" cx="252.9" cy="232.4" r="3.4" />
+          <circle class="s4-pin-past" cx="206.9" cy="228.3" r="3.4" /><circle class="s4-pin-past" cx="266.5" cy="185.5" r="3.8" />
+          <circle class="s4-pin-future" cx="171.7" cy="105.5" r="2.6" /><circle class="s4-pin-future" cx="272.0" cy="164.9" r="2.6" />
+          <circle class="s4-pin-future" cx="307.4" cy="174.5" r="2.6" /><circle class="s4-pin-future" cx="185.2" cy="195.2" r="2.6" />
+          <circle class="s4-pin-future" cx="289.2" cy="171.7" r="2.6" /><circle class="s4-pin-future" cx="283.9" cy="151.0" r="2.6" />
+          <circle class="s4-pin-future" cx="244.7" cy="120.0" r="2.6" /><circle class="s4-pin-future" cx="261.1" cy="111.7" r="2.6" />
         </g>
-
-        <g id="s4-active-pulse" transform="translate(151.4, 291.7)">
-          <circle r="8.2" fill="rgba(240, 190, 88, 0.28)" stroke="#f0be58" stroke-width="1.1" />
-          <circle r="3.8" fill="#fff9ee" stroke="#0a1724" stroke-width="1.3" />
+        <g id="s4-pin-prado" transform="translate(56.6, 50.4)">
+          <circle id="s4-prado-halo" r="9.5" fill="rgba(242, 196, 107, 0.25)" stroke="#F2C46B" stroke-width="1.2" />
+          <circle id="s4-prado-core" r="3.8" fill="#F2C46B" stroke="#0B1220" stroke-width="1.2" />
+        </g>
+        <g id="s4-active-pulse" transform="translate(266.5, 185.5)">
+          <circle r="7.2" fill="rgba(242, 196, 107, 0.30)" stroke="#F2C46B" stroke-width="1.1" />
+          <circle r="3.4" fill="#F2E9D8" stroke="#0B1220" stroke-width="1.2" />
         </g>
       </svg>
-
-      <div id="s4-lbl-portuaria" class="s4-zone-pill">
-        <span class="s4-zone-dot"></span><span>ZONA PORTUARIA</span>
-      </div>
-      <div id="s4-lbl-san-nicolas" class="s4-zone-pill">
-        <span class="s4-zone-dot"></span><span>SAN NICOLÁS</span>
-      </div>
-      <div id="s4-lbl-paseo" class="s4-zone-pill">
-        <span class="s4-zone-dot"></span><span>PASEO BOLÍVAR</span>
-      </div>
-      <div id="s4-lbl-cra54" class="s4-zone-pill">
-        <span class="s4-zone-dot"></span><span>CARRERA 54</span>
-      </div>
-      <div id="s4-lbl-prado" class="s4-zone-pill">
-        <span class="s4-zone-dot"></span><span>EL PRADO</span>
-      </div>
     </div>
 
-    <div id="s4-vignette" data-layout-ignore="true"></div>
-
-    <div id="s4-kicker">LA RUTA EN LAS CALLES · 13 PARADAS</div>
-
-    <div id="s4-card-1" class="s4-card" data-layout-allow-overlap="true">
-      <div class="s4-card-sub">DEL PUERTO AL CENTRO HISTÓRICO</div>
-      <p class="s4-card-line">Del río al barrio-jardín, calle por calle.</p>
+    <div id="s4-compass-wrap" data-layout-ignore="true">
+      <svg id="s4-compass-svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="#F2C46B" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="146" stroke="#F2C46B" stroke-width="1.2" stroke-dasharray="6 6" />
+        <circle cx="200" cy="200" r="92" stroke="#F2C46B" stroke-width="1.0" />
+        <line x1="200" y1="0" x2="200" y2="400" stroke="#F2C46B" stroke-width="1.2" />
+        <line x1="0" y1="200" x2="400" y2="200" stroke="#F2C46B" stroke-width="1.2" />
+        <polygon points="200,12 193,34 207,34" fill="#F2C46B" />
+        <g id="s4-compass-ticks"></g>
+      </svg>
     </div>
 
-    <div id="s4-card-2" class="s4-card" data-layout-allow-overlap="true">
-      <div class="s4-card-sub">ASCENSO URBANO · AÑOS TREINTA</div>
-      <p class="s4-card-line">Por la Carrera 54, la ciudad subió hacia El Prado.</p>
+    <div id="s4-top-plate" data-hold="true">
+      <div id="s4-kicker">ASCENSO POR LA CARRERA 54</div>
+      <h2 id="s4-title">Acto III · Vértigo déco</h2>
     </div>
+
+    <div id="s4-telemetry-plate" data-hold="true">
+      <div id="s4-coords-row">
+        <span>WGS84</span>
+        <span id="s4-coords-live" data-layout-ignore="true">10.9952° N · 74.7925° O</span>
+      </div>
+      <p id="s4-subline">Del puerto al barrio-jardín El Prado (1920 – 1930).</p>
+    </div>
+
+    <div id="s4-iris-out" data-layout-ignore="true"></div>
   </div>
 
   <script>
     (function () {
-      // Exact street-routed MAP_ROUTE_LEGS from recorrido-narrativo/highlights.js
-      const LEGS_ACTIVE = [
-        // Leg 0: estacion-montoya -> iglesia-san-nicolas
-        [
-          [151.4, 291.7],
-          [154.5, 278.1],
-          [176.6, 276.1],
-          [177.4, 272.0],
-          [191.3, 275.4],
-          [228.3, 272.9],
-          [234.5, 253.8],
-          [243.4, 256.4],
-          [249.6, 233.6],
-          [252.9, 232.4],
-        ],
-        // Leg 1: iglesia-san-nicolas -> antigua-aduana
-        [
-          [252.9, 232.4],
-          [244.9, 230.9],
-          [238.0, 237.3],
-          [206.9, 228.3],
-        ],
-        // Leg 2: antigua-aduana -> banco-dugand
-        [
-          [206.9, 228.3],
-          [219.3, 232.0],
-          [224.1, 215.2],
-          [235.8, 197.0],
-          [239.8, 200.8],
-          [260.9, 179.3],
-          [266.5, 185.5],
-        ],
-        // Leg 3: banco-dugand -> carrera 54 -> hotel-el-prado
-        [
-          [266.5, 185.5],
-          [260.9, 179.3],
-          [251.9, 188.3],
-          [241.8, 178.8],
-          [239.3, 174.5],
-          [234.3, 177.5],
-          [218.4, 166.6],
-          [207.3, 160.9],
-          [152.2, 138.3],
-          [144.9, 133.2],
-          [138.1, 125.9],
-          [98.1, 71.3],
-          [92.8, 72.1],
-          [57.1, 58.9],
-          [56.6, 55.4],
-          [58.7, 50.1],
-          [56.6, 50.4],
-        ],
-      ];
+      const ticksGroup = document.getElementById("s4-compass-ticks");
+      for (let deg = 0; deg < 360; deg += 10) {
+        const rad = (deg * Math.PI) / 180;
+        const rInner = deg % 30 === 0 ? 172 : 180;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", (200 + rInner * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y1", (200 + rInner * Math.sin(rad)).toFixed(2));
+        line.setAttribute("x2", (200 + 190 * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y2", (200 + 190 * Math.sin(rad)).toFixed(2));
+        line.setAttribute("stroke", "#F2C46B");
+        line.setAttribute("stroke-width", deg % 30 === 0 ? "1.8" : "1.2");
+        ticksGroup.appendChild(line);
+      }
 
-      const LEGS_PREVIEW = [
-        // Leg 4: hotel-el-prado -> estadio-romelio-martinez
-        [
-          [56.6, 50.4],
-          [58.7, 50.1],
-          [56.6, 55.4],
-          [57.1, 58.9],
-          [92.8, 72.1],
-          [98.1, 71.3],
-          [143.3, 131.5],
-          [174.0, 108.8],
-          [171.7, 105.5],
-        ],
-        // Leg 5: estadio-romelio-martinez -> cine-rex
-        [
-          [171.7, 105.5],
-          [187.2, 126.7],
-          [196.5, 119.8],
-          [197.8, 120.7],
-          [199.9, 119.0],
-          [226.5, 155.3],
-          [236.8, 147.9],
-          [238.6, 150.3],
-          [248.3, 143.2],
-          [261.1, 158.6],
-          [272.0, 164.9],
-        ],
-        // Leg 6: cine-rex -> edificio-scadta
-        [
-          [272.0, 164.9],
-          [284.0, 160.8],
-          [287.1, 155.0],
-          [305.7, 165.8],
-          [307.4, 174.5],
-        ],
-        // Leg 7: edificio-scadta -> intendencia-fluvial
-        [
-          [307.4, 174.5],
-          [282.3, 183.1],
-          [275.0, 191.0],
-          [272.6, 190.7],
-          [260.9, 179.3],
-          [251.9, 188.3],
-          [241.8, 178.8],
-          [239.3, 174.5],
-          [196.2, 201.0],
-          [185.2, 195.2],
-        ],
-        // Leg 8: intendencia-fluvial -> teatro-colon
-        [
-          [185.2, 195.2],
-          [196.2, 201.0],
-          [239.3, 174.5],
-          [241.8, 178.8],
-          [251.9, 188.3],
-          [260.9, 179.3],
-          [272.6, 190.7],
-          [275.0, 191.0],
-          [282.3, 183.1],
-          [289.2, 171.7],
-        ],
-        // Leg 9: teatro-colon -> edificio-garcia
-        [
-          [289.2, 171.7],
-          [305.7, 165.8],
-          [283.9, 151.0],
-        ],
-        // Leg 10: edificio-garcia -> bellas-artes
-        [
-          [283.9, 151.0],
-          [273.6, 143.3],
-          [252.6, 112.9],
-          [244.7, 120.0],
-        ],
-        // Leg 11: bellas-artes -> caja-agraria
-        [
-          [244.7, 120.0],
-          [251.3, 113.1],
-          [261.1, 111.7],
-        ],
+      const LEGS_PAST = [
+        [[151.4, 291.7], [154.5, 278.1], [176.6, 276.1], [177.4, 272.0], [191.3, 275.4], [228.3, 272.9], [234.5, 253.8], [243.4, 256.4], [249.6, 233.6], [252.9, 232.4]],
+        [[252.9, 232.4], [244.9, 230.9], [238.0, 237.3], [206.9, 228.3]],
+        [[206.9, 228.3], [219.3, 232.0], [224.1, 215.2], [235.8, 197.0], [239.8, 200.8], [260.9, 179.3], [266.5, 185.5]],
+      ];
+      const LEG_3 = [[266.5, 185.5], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [234.3, 177.5], [218.4, 166.6], [207.3, 160.9], [152.2, 138.3], [144.9, 133.2], [138.1, 125.9], [98.1, 71.3], [92.8, 72.1], [57.1, 58.9], [56.6, 55.4], [58.7, 50.1], [56.6, 50.4]];
+      const LEGS_FUTURE = [
+        [[56.6, 50.4], [58.7, 50.1], [56.6, 55.4], [57.1, 58.9], [92.8, 72.1], [98.1, 71.3], [143.3, 131.5], [174.0, 108.8], [171.7, 105.5]],
+        [[171.7, 105.5], [187.2, 126.7], [196.5, 119.8], [197.8, 120.7], [199.9, 119.0], [226.5, 155.3], [236.8, 147.9], [238.6, 150.3], [248.3, 143.2], [261.1, 158.6], [272.0, 164.9]],
+        [[272.0, 164.9], [284.0, 160.8], [287.1, 155.0], [305.7, 165.8], [307.4, 174.5]],
+        [[307.4, 174.5], [282.3, 183.1], [275.0, 191.0], [272.6, 190.7], [260.9, 179.3], [251.9, 188.3], [241.8, 178.8], [239.3, 174.5], [196.2, 201.0], [185.2, 195.2]],
+        [[185.2, 195.2], [196.2, 201.0], [239.3, 174.5], [241.8, 178.8], [251.9, 188.3], [260.9, 179.3], [272.6, 190.7], [275.0, 191.0], [282.3, 183.1], [289.2, 171.7]],
+        [[289.2, 171.7], [305.7, 165.8], [283.9, 151.0]],
+        [[283.9, 151.0], [273.6, 143.3], [252.6, 112.9], [244.7, 120.0]],
+        [[244.7, 120.0], [251.3, 113.1], [261.1, 111.7]],
       ];
 
       function mergeLegs(legs) {
         const pts = [];
         for (let i = 0; i < legs.length; i++) {
-          const leg = legs[i];
-          for (let j = i === 0 ? 0 : 1; j < leg.length; j++) {
-            pts.push(leg[j]);
-          }
+          for (let j = i === 0 ? 0 : 1; j < legs[i].length; j++) pts.push(legs[i][j]);
         }
         return pts;
       }
-
       function toPathD(pts) {
         let d = "";
-        for (let i = 0; i < pts.length; i++) {
-          d += (i === 0 ? "M " : " L ") + pts[i][0] + " " + pts[i][1];
-        }
+        for (let i = 0; i < pts.length; i++) d += (i === 0 ? "M " : " L ") + pts[i][0] + " " + pts[i][1];
         return d;
       }
 
-      const activePts = mergeLegs(LEGS_ACTIVE);
-      const previewPts = mergeLegs(LEGS_PREVIEW);
+      document.getElementById("s4-legs-past").setAttribute("d", toPathD(mergeLegs(LEGS_PAST)));
+      document.getElementById("s4-legs-future").setAttribute("d", toPathD(mergeLegs(LEGS_FUTURE)));
 
-      // Compute exact cumulative Euclidean arc lengths and leg milestones synchronously
+      const leg3D = toPathD(LEG_3);
+      const leg3Gold = document.getElementById("s4-leg3-gold");
+      const leg3Casing = document.getElementById("s4-leg3-casing");
+      const pulseEl = document.getElementById("s4-active-pulse");
+      const coordsEl = document.getElementById("s4-coords-live");
+      leg3Gold.setAttribute("d", leg3D);
+      leg3Casing.setAttribute("d", leg3D);
+
       const cumLen = [0];
-      for (let i = 1; i < activePts.length; i++) {
-        const dx = activePts[i][0] - activePts[i - 1][0];
-        const dy = activePts[i][1] - activePts[i - 1][1];
-        cumLen.push(cumLen[i - 1] + Math.hypot(dx, dy));
+      for (let i = 1; i < LEG_3.length; i++) {
+        cumLen.push(cumLen[i - 1] + Math.hypot(LEG_3[i][0] - LEG_3[i - 1][0], LEG_3[i][1] - LEG_3[i - 1][1]));
       }
       const totalLen = cumLen[cumLen.length - 1];
-
-      // Vertex indices at the end of each active leg
-      const idxLeg0 = LEGS_ACTIVE[0].length - 1;
-      const idxLeg1 = idxLeg0 + LEGS_ACTIVE[1].length - 1;
-      const idxLeg2 = idxLeg1 + LEGS_ACTIVE[2].length - 1;
-      const dLeg0 = cumLen[idxLeg0];
-      const dLeg1 = cumLen[idxLeg1];
-      const dLeg2 = cumLen[idxLeg2];
-      const dLeg3 = totalLen;
-
-      const streetRoute = document.getElementById("street-route");
-      const streetCasing = document.getElementById("s4-street-casing");
-      const previewRoute = document.getElementById("s4-route-preview");
-      const pulseEl = document.getElementById("s4-active-pulse");
-
-      const activeD = toPathD(activePts);
-      streetRoute.setAttribute("d", activeD);
-      streetCasing.setAttribute("d", activeD);
-      previewRoute.setAttribute("d", toPathD(previewPts));
-
       const dashSpan = totalLen + 4;
-      streetRoute.style.strokeDasharray = dashSpan + " " + dashSpan;
-      streetCasing.style.strokeDasharray = dashSpan + " " + dashSpan;
+      leg3Gold.style.strokeDasharray = dashSpan + " " + dashSpan;
+      leg3Casing.style.strokeDasharray = dashSpan + " " + dashSpan;
 
-      function applyRouteDist(dist) {
-        const clamped = Math.max(0, Math.min(totalLen, dist));
-        const offset = dashSpan - clamped;
-        streetRoute.style.strokeDashoffset = String(offset);
-        streetCasing.style.strokeDashoffset = String(offset);
-
+      function applyProgress(u) {
+        const p = Math.max(0, Math.min(1, u));
+        const dist = p * totalLen;
+        leg3Gold.style.strokeDashoffset = String(dashSpan - dist);
+        leg3Casing.style.strokeDashoffset = String(dashSpan - dist);
         let seg = 0;
-        while (seg < cumLen.length - 2 && cumLen[seg + 1] < clamped) {
-          seg++;
-        }
-        const segStart = cumLen[seg];
-        const segLen = Math.max(0.0001, cumLen[seg + 1] - segStart);
-        const f = Math.max(0, Math.min(1, (clamped - segStart) / segLen));
-        const px = activePts[seg][0] + (activePts[seg + 1][0] - activePts[seg][0]) * f;
-        const py = activePts[seg][1] + (activePts[seg + 1][1] - activePts[seg][1]) * f;
+        while (seg < cumLen.length - 2 && cumLen[seg + 1] < dist) seg++;
+        const f = Math.max(0, Math.min(1, (dist - cumLen[seg]) / Math.max(0.0001, cumLen[seg + 1] - cumLen[seg])));
+        const px = LEG_3[seg][0] + (LEG_3[seg + 1][0] - LEG_3[seg][0]) * f;
+        const py = LEG_3[seg][1] + (LEG_3[seg + 1][1] - LEG_3[seg][1]) * f;
         pulseEl.setAttribute("transform", "translate(" + px.toFixed(2) + "," + py.toFixed(2) + ")");
+        coordsEl.textContent = (10.9952 + 0.0098 * p).toFixed(4) + "° N · " + (74.7925 + 0.0155 * p).toFixed(4) + "° O";
       }
+      applyProgress(0);
 
-      applyRouteDist(0);
-
-      const routeState = { dist: 0 };
+      const routeState = { u: 0 };
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#map-world", { scale: 1.25, x: -80, y: -480 }, { scale: 1.25, x: -80, y: -480, duration: 0.001 }, 0);
+      tl.fromTo(routeState, { u: 0 }, { u: 0, duration: 0.001, onUpdate: function () { applyProgress(routeState.u); } }, 0);
+      tl.fromTo("#s4-compass-wrap", { rotation: 0 }, { rotation: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s4-top-plate", { opacity: 0, y: -14 }, { opacity: 0, y: -14, duration: 0.001 }, 0);
+      tl.fromTo("#s4-telemetry-plate", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
+      tl.fromTo("#s4-prado-halo", { opacity: 0, scale: 0.6 }, { opacity: 0, scale: 0.6, duration: 0.001 }, 0);
+      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 652px 581px)" }, { clipPath: "circle(0px at 652px 581px)", duration: 0.001 }, 0);
 
-      // Initial deterministic states at t = 0
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.55, x: -60, y: -1650 },
-        { scale: 1.55, x: -60, y: -1650, duration: 0.001 },
-        0
-      );
-      tl.fromTo(
-        routeState,
-        { dist: 0 },
-        {
-          dist: 0,
-          duration: 0.001,
-          onUpdate: function () {
-            applyRouteDist(routeState.dist);
-          },
-        },
-        0
-      );
-
-      tl.fromTo("#s4-kicker", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
-      tl.fromTo("#s4-card-1", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-      tl.fromTo("#s4-card-2", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-
-      // Neighborhood labels start subdued and light up as pulse enters each sector
-      const zoneIds = [
-        "#s4-lbl-portuaria",
-        "#s4-lbl-san-nicolas",
-        "#s4-lbl-paseo",
-        "#s4-lbl-cra54",
-        "#s4-lbl-prado",
-      ];
-      for (let i = 0; i < zoneIds.length; i++) {
-        tl.fromTo(
-          zoneIds[i],
-          { opacity: 0.24, scale: 0.94 },
-          { opacity: 0.24, scale: 0.94, duration: 0.001 },
-          0
-        );
-      }
-
-      // Stop rings start hidden
-      const ringIds = [
-        "#s4-ring-montoya",
-        "#s4-ring-san-nicolas",
-        "#s4-ring-aduana",
-        "#s4-ring-dugand",
-        "#s4-ring-prado",
-      ];
-      for (let i = 0; i < ringIds.length; i++) {
-        tl.fromTo(ringIds[i], { opacity: 0 }, { opacity: 0, duration: 0.001 }, 0);
-      }
-
-      // Kicker enters and stays steady
-      tl.fromTo(
-        "#s4-kicker",
-        { opacity: 0, y: -12 },
-        { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false },
-        0.14
-      );
-
-      // Card 1: 0.4s -> 6.4s
-      tl.fromTo(
-        "#s4-card-1",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.44, ease: "power3.out", immediateRender: false },
-        0.4
-      );
-      tl.fromTo(
-        "#s4-card-1",
-        { opacity: 1, y: 0 },
-        { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-        6.12
-      );
-
-      // Card 2: 6.8s -> 12.6s
-      tl.fromTo(
-        "#s4-card-2",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.44, ease: "power3.out", immediateRender: false },
-        6.8
-      );
-      tl.fromTo(
-        "#s4-card-2",
-        { opacity: 1, y: 0 },
-        { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-        12.35
-      );
-      tl.fromTo(
-        "#s4-kicker",
-        { opacity: 1, y: 0 },
-        { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-        12.45
-      );
-
-      // Street route progression across Legs 0..3
-      tl.fromTo(
-        routeState,
-        { dist: 0 },
-        {
-          dist: dLeg0,
-          duration: 2.8,
-          ease: "sine.inOut",
-          immediateRender: false,
-          onUpdate: function () {
-            applyRouteDist(routeState.dist);
-          },
-        },
-        0.4
-      );
-      tl.fromTo(
-        routeState,
-        { dist: dLeg0 },
-        {
-          dist: dLeg1,
-          duration: 2.1,
-          ease: "sine.inOut",
-          immediateRender: false,
-          onUpdate: function () {
-            applyRouteDist(routeState.dist);
-          },
-        },
-        3.2
-      );
-      tl.fromTo(
-        routeState,
-        { dist: dLeg1 },
-        {
-          dist: dLeg2,
-          duration: 2.1,
-          ease: "sine.inOut",
-          immediateRender: false,
-          onUpdate: function () {
-            applyRouteDist(routeState.dist);
-          },
-        },
-        5.3
-      );
-      tl.fromTo(
-        routeState,
-        { dist: dLeg2 },
-        {
-          dist: dLeg3,
-          duration: 4.5,
-          ease: "power1.inOut",
-          immediateRender: false,
-          onUpdate: function () {
-            applyRouteDist(routeState.dist);
-          },
-        },
-        7.4
-      );
-
-      // Clamped camera flight (2800x1800 scaled 1.55 -> 1.85 -> 1.48; zero exposed edges at every frame)
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.55, x: -60, y: -1650 },
-        {
-          scale: 1.78,
-          x: -1020,
-          y: -1510,
-          duration: 3.1,
-          ease: "sine.inOut",
-          immediateRender: false,
-        },
-        0.2
-      );
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.78, x: -1020, y: -1510 },
-        {
-          scale: 1.85,
-          x: -760,
-          y: -1560,
-          duration: 2.1,
-          ease: "sine.inOut",
-          immediateRender: false,
-        },
-        3.3
-      );
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.85, x: -760, y: -1560 },
-        {
-          scale: 1.74,
-          x: -1060,
-          y: -1070,
-          duration: 2.1,
-          ease: "sine.inOut",
-          immediateRender: false,
-        },
-        5.4
-      );
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.74, x: -1060, y: -1070 },
-        {
-          scale: 1.6,
-          x: -140,
-          y: -580,
-          duration: 2.5,
-          ease: "sine.inOut",
-          immediateRender: false,
-        },
-        7.5
-      );
-      tl.fromTo(
-        "#map-world",
-        { scale: 1.6, x: -140, y: -580 },
-        {
-          scale: 1.48,
-          x: 0,
-          y: 0,
-          duration: 2.3,
-          ease: "power2.out",
-          immediateRender: false,
-        },
-        10.0
-      );
-
-      // Neighborhood labels & stop rings light up in sync with route arrival
-      tl.fromTo(
-        "#s4-lbl-portuaria",
-        { opacity: 0.24, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false },
-        0.3
-      );
-      tl.fromTo(
-        "#s4-ring-montoya",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
-        0.35
-      );
-      tl.fromTo(
-        "#s4-dot-montoya",
-        { fill: "#e8decb" },
-        { fill: "#f0be58", duration: 0.25, immediateRender: false },
-        0.35
-      );
-
-      tl.fromTo(
-        "#s4-lbl-san-nicolas",
-        { opacity: 0.24, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false },
-        2.8
-      );
-      tl.fromTo(
-        "#s4-ring-san-nicolas",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
-        3.15
-      );
-      tl.fromTo(
-        "#s4-dot-san-nicolas",
-        { fill: "#e8decb" },
-        { fill: "#f0be58", duration: 0.25, immediateRender: false },
-        3.15
-      );
-
-      tl.fromTo(
-        "#s4-ring-aduana",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
-        5.25
-      );
-      tl.fromTo(
-        "#s4-dot-aduana",
-        { fill: "#e8decb" },
-        { fill: "#f0be58", duration: 0.25, immediateRender: false },
-        5.25
-      );
-
-      tl.fromTo(
-        "#s4-lbl-paseo",
-        { opacity: 0.24, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false },
-        6.9
-      );
-      tl.fromTo(
-        "#s4-ring-dugand",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
-        7.35
-      );
-      tl.fromTo(
-        "#s4-dot-dugand",
-        { fill: "#e8decb" },
-        { fill: "#f0be58", duration: 0.25, immediateRender: false },
-        7.35
-      );
-
-      tl.fromTo(
-        "#s4-lbl-cra54",
-        { opacity: 0.24, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false },
-        9.2
-      );
-
-      tl.fromTo(
-        "#s4-lbl-prado",
-        { opacity: 0.24, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.38, ease: "power3.out", immediateRender: false },
-        11.5
-      );
-      tl.fromTo(
-        "#s4-ring-prado",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false },
-        11.8
-      );
-      tl.fromTo(
-        "#s4-dot-prado",
-        { fill: "#e8decb" },
-        { fill: "#f0be58", duration: 0.3, immediateRender: false },
-        11.8
-      );
+      tl.fromTo("#s4-top-plate", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.06);
+      tl.fromTo("#s4-telemetry-plate", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out", immediateRender: false }, 0.10);
+      tl.fromTo("#s4-compass-wrap", { rotation: 0 }, { rotation: 28, duration: 6.95, ease: "sine.inOut", immediateRender: false }, 0);
+      tl.fromTo(routeState, { u: 0 }, { u: 1, duration: 5.15, ease: "sine.inOut", immediateRender: false, onUpdate: function () { applyProgress(routeState.u); } }, 0.25);
+      tl.fromTo("#map-world", { scale: 1.25, x: -80, y: -480 }, { scale: 2.88, x: 0, y: 0, duration: 5.45, ease: "sine.inOut", immediateRender: false }, 0.20);
+      tl.fromTo("#s4-prado-halo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.55, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 5.55);
+      tl.fromTo("#s4-top-plate", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.20, ease: "power2.in", immediateRender: false }, 5.92);
+      tl.fromTo("#s4-telemetry-plate", { opacity: 1, y: 0 }, { opacity: 0, y: 10, duration: 0.20, ease: "power2.in", immediateRender: false }, 5.92);
+      tl.fromTo("#s4-iris-out", { clipPath: "circle(0px at 652px 581px)" }, { clipPath: "circle(2400px at 652px 581px)", duration: 0.82, ease: "expo.in", immediateRender: false }, 6.15);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["s4-mapa"] = tl;

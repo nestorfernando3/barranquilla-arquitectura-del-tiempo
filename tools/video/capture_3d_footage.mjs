@@ -13,7 +13,8 @@ const { chromium } = require(
 const REPO = "/Users/nestor/Documents/barranquilla-arquitectura-del-tiempo";
 const OUT_9x16 = path.join(REPO, "video-lanzamiento/vertical-9x16/assets/footage");
 const OUT_16x9 = path.join(REPO, "video-lanzamiento/horizontal-16x9/assets/footage");
-const TMP = "/Users/nestor/.gemini/antigravity/brain/00ee6837-0c77-4036-a94d-ce2fdaad5e4d/scratch/raw_frames_90s";
+const TMP = "/Users/nestor/.gemini/antigravity/brain/00ee6837-0c77-4036-a94d-ce2fdaad5e4d/scratch/raw_frames_v2";
+const AUDIT_DIR = "/Users/nestor/.gemini/antigravity/brain/00ee6837-0c77-4036-a94d-ce2fdaad5e4d/scratch/v2_footage_audit";
 const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}/recorrido-narrativo`;
 
@@ -21,6 +22,8 @@ fs.mkdirSync(OUT_9x16, { recursive: true });
 fs.mkdirSync(OUT_16x9, { recursive: true });
 fs.rmSync(TMP, { recursive: true, force: true });
 fs.mkdirSync(TMP, { recursive: true });
+fs.rmSync(AUDIT_DIR, { recursive: true, force: true });
+fs.mkdirSync(AUDIT_DIR, { recursive: true });
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -58,136 +61,177 @@ function startServer() {
   return new Promise((resolve) => server.listen(PORT, "127.0.0.1", () => resolve(server)));
 }
 
-/* 15 deterministic 30fps WebGL takes covering all 13 buildings across the 90.0s film */
-const CLIPS = [
+/* 14 calibrated zero-pedestal 3D takes (OPUS_VISUAL_V2_FINAL.md) covering all 13 buildings */
+const TAKES = [
   {
-    id: "estacion-montoya-alba",
+    id: "t01-montoya",
     slug: "estacion-montoya",
-    frames: 246, // 8.2s for 01-obertura
-    mode: "obertura",
-    az0: 36, az1: 50,
-    el0: 11, el1: 15,
-    distMul0: 1.04, distMul1: 0.94,
+    kind: "dual", // 1080x1920 + 1920x1080
+    frames: 180,  // 6.0s
+    el0: 3.5, el1: 5.5,
+    distMul0: 0.56, distMul1: 0.51,
+    az0: -14, az1: 12,
+    fov: 35,
+    tyMul0: 1.15, tyMul1: 1.22,
+    offX16: -0.15, offY9: 0.13, offY16: -0.08,
   },
   {
-    id: "estacion-montoya",
-    slug: "estacion-montoya",
-    frames: 204, // 6.8s for 02-acto-i
-    mode: "single",
-    az0: -26, az1: 12,
-    el0: 14, el1: 19,
-    distMul0: 0.84, distMul1: 0.78,
-  },
-  {
-    id: "iglesia-san-nicolas",
+    id: "t02-san-nicolas",
     slug: "iglesia-san-nicolas",
-    frames: 156, // 5.2s for 02-acto-i
-    mode: "single",
-    az0: 24, az1: -10,
-    el0: 10, el1: 20,
-    distMul0: 0.88, distMul1: 0.80,
+    kind: "dual",
+    frames: 180,  // 6.0s
+    el0: 3.5, el1: 11.5,
+    distMul9_0: 0.72, distMul9_1: 0.68,
+    distMul16_0: 0.88, distMul16_1: 0.84,
+    az0: 14, az1: -8,
+    fov: 36,
+    tyMul0: 1.04, tyMul1: 1.16,
+    offX16: -0.15, offY9: 0.13, offY16: -0.02,
   },
   {
-    id: "antigua-aduana",
+    id: "t03-aduana",
     slug: "antigua-aduana",
-    frames: 222, // 7.4s for 03-acto-ii
-    mode: "single",
-    az0: -28, az1: 18,
-    el0: 11, el1: 17,
-    distMul0: 0.86, distMul1: 0.78,
+    kind: "plate", // 1440x1200 shared catalogue window master
+    frames: 225,   // 7.5s
+    el0: 4.0, el1: 4.8,
+    distMul0: 0.62, distMul1: 0.56,
+    az0: -5, az1: 5,
+    fov: 34,
+    tyMul0: 1.12, tyMul1: 1.16,
+    offX: 0, offY: -0.03,
   },
   {
-    id: "banco-dugand",
+    id: "t04-dugand",
     slug: "banco-dugand",
-    frames: 144, // 4.8s for 03-acto-ii
-    mode: "single",
-    az0: 28, az1: -16,
-    el0: 11, el1: 16,
-    distMul0: 0.82, distMul1: 0.76,
+    kind: "plate", // 1440x1200 raking Corinthian colonnade
+    frames: 225,   // 7.5s
+    el0: 4.5, el1: 5.5,
+    distMul0: 0.52, distMul1: 0.48,
+    az0: 58, az1: 42,
+    fov: 31,
+    tyMul0: 1.16, tyMul1: 1.20,
+    offX: 0, offY: -0.06,
   },
   {
-    id: "hotel-el-prado",
+    id: "t05-el-prado",
     slug: "hotel-el-prado",
-    frames: 180, // 6.0s for 05-acto-iii-a (golden hour palms + pool!)
-    mode: "single",
-    az0: 32, az1: -14,
-    el0: 24, el1: 14,
-    distMul0: 0.90, distMul1: 0.80,
+    kind: "dual", // 40 -> 32 deg plunge onto courtyard pool
+    frames: 210,  // 7.0s
+    el0: 39.0, el1: 32.0,
+    distMul9_0: 0.62, distMul9_1: 0.57,
+    distMul16_0: 0.58, distMul16_1: 0.53,
+    az0: -32, az1: -14,
+    fov: 28,
+    tyMul0: 0.88, tyMul1: 0.92,
+    offX16: 0.15, offY9: 0.14, offY16: 0.0,
   },
   {
-    id: "estadio-romelio-martinez",
+    id: "t06-romelio",
     slug: "estadio-romelio-martinez",
-    frames: 105, // 3.5s for 05-acto-iii-a
-    mode: "single",
-    az0: -22, az1: 14,
-    el0: 10, el1: 18,
-    distMul0: 0.82, distMul1: 0.75,
+    kind: "dual",
+    frames: 180,  // 6.0s
+    el0: 3.5, el1: 7.0,
+    distMul0: 0.60, distMul1: 0.54,
+    az0: 22, az1: 34,
+    fov: 35,
+    tyMul0: 1.18, tyMul1: 1.24,
+    offX9: 0.11, offX16: 0.15, offY9: 0.13, offY16: -0.08,
   },
   {
-    id: "cine-rex",
-    slug: "cine-rex",
-    frames: 156, // 5.2s for 05-acto-iii-a
-    mode: "single",
-    az0: 36, az1: -12,
-    el0: 13, el1: 18,
-    distMul0: 0.84, distMul1: 0.77,
-  },
-  {
-    id: "edificio-scadta",
+    id: "t07-scadta",
     slug: "edificio-scadta",
-    frames: 174, // 5.8s diptych for 06-acto-iii-b
-    mode: "diptych",
-    az0: 34, az1: -14,
-    el0: 13, el1: 17,
-    distMul0: 0.86, distMul1: 0.79,
+    kind: "triptych", // 720x1280 vertical Art Deco panel 1
+    frames: 375,      // 12.5s
+    el0: 5.0, el1: 9.0,
+    distMul0: 0.52, distMul1: 0.48,
+    az0: 36, az1: 50,
+    fov: 31,
+    tyMul0: 1.14, tyMul1: 1.22,
+    offX: 0, offY: 0.02,
   },
   {
-    id: "intendencia-fluvial",
+    id: "t08-intendencia",
     slug: "intendencia-fluvial",
-    frames: 174, // 5.8s diptych for 06-acto-iii-b
-    mode: "diptych",
-    az0: -28, az1: 20,
-    el0: 12, el1: 16,
-    distMul0: 0.86, distMul1: 0.79,
+    kind: "triptych", // 720x1280 vertical Art Deco panel 2
+    frames: 255,      // 8.5s
+    el0: 4.5, el1: 5.5,
+    distMul0: 0.54, distMul1: 0.49,
+    az0: 54, az1: 40,
+    fov: 31,
+    tyMul0: 1.16, tyMul1: 1.20,
+    offX: 0, offY: 0.02,
   },
   {
-    id: "teatro-colon",
+    id: "t09-colon",
     slug: "teatro-colon",
-    frames: 105, // 3.5s for 06-acto-iii-b
-    mode: "single",
-    az0: 30, az1: -8,
-    el0: 11, el1: 19,
-    distMul0: 0.84, distMul1: 0.77,
+    kind: "triptych", // 720x1280 vertical Art Deco panel 3
+    frames: 150,      // 5.0s
+    el0: 3.5, el1: 8.5,
+    distMul0: 0.54, distMul1: 0.49,
+    az0: -28, az1: -14,
+    fov: 32,
+    tyMul0: 1.12, tyMul1: 1.24,
+    offX: 0, offY: 0.02,
   },
   {
-    id: "edificio-garcia",
+    id: "t10-rex",
+    slug: "cine-rex",
+    kind: "dual",
+    frames: 180,  // 6.0s
+    el0: 5.0, el1: 6.2,
+    distMul0: 0.52, distMul1: 0.48,
+    az0: 28, az1: 42,
+    fov: 32,
+    tyMul0: 1.16, tyMul1: 1.22,
+    offX9: 0.10, offX16: 0.14, offY9: 0.14, offY16: -0.07,
+  },
+  {
+    id: "t11-garcia",
     slug: "edificio-garcia",
-    frames: 162, // 5.4s heroic ascent for 06-acto-iii-b
-    mode: "single",
-    az0: 38, az1: 8,
-    el0: 9, el1: 20,
-    distMul0: 0.85, distMul1: 0.75,
+    kind: "dual",
+    frames: 180,  // 6.0s
+    el0: 3.5, el1: 8.0,
+    distMul0: 0.52, distMul1: 0.47,
+    az0: 32, az1: 44,
+    fov: 34,
+    tyMul0: 1.12, tyMul1: 1.28,
+    offX16: 0.14, offY9: 0.14, offY16: -0.07,
   },
   {
-    id: "edificio-garcia-focus",
-    slug: "edificio-garcia",
-    frames: 246, // 8.2s live focus transitions for 07-interfaz
-    mode: "focus-choreo",
-  },
-  {
-    id: "bellas-artes",
+    id: "t12-bellas-artes",
     slug: "bellas-artes",
-    frames: 105, // 3.5s diptych for 08-acto-iv
-    mode: "diptych",
-    az0: -24, az1: 16,
-    el0: 12, el1: 16,
-    distMul0: 0.86, distMul1: 0.80,
+    kind: "plate", // 1440x1200 elevation window
+    frames: 210,   // 7.0s
+    el0: 4.5, el1: 7.5,
+    distMul0: 0.58, distMul1: 0.52,
+    az0: -5, az1: 8,
+    fov: 34,
+    tyMul0: 1.18, tyMul1: 1.24,
+    offX: 0, offY: -0.05,
   },
   {
-    id: "caja-agraria",
+    id: "t13-caja-louvers",
     slug: "caja-agraria",
-    frames: 342, // 11.4s covers 08-acto-iv (0..6s) + 09-cierre pullback & still crown (6..11.4s)
-    mode: "finale",
+    kind: "plate", // 1440x1200 raking concrete brise-soleil louvers
+    frames: 150,   // 5.0s
+    el0: 4.5, el1: 5.5,
+    distMul0: 0.50, distMul1: 0.47,
+    az0: 68, az1: 56,
+    fov: 30,
+    tyMul0: 1.25, tyMul1: 1.32,
+    offX: 0, offY: -0.07,
+  },
+  {
+    id: "t14-caja-front",
+    slug: "caja-agraria",
+    kind: "plate", // 1440x1200 full modernist louvered facade + sky crown
+    frames: 150,   // 5.0s
+    el0: 5.0, el1: 8.5,
+    distMul0: 0.72, distMul1: 0.64,
+    az0: 106, az1: 92,
+    fov: 35,
+    tyMul0: 1.08, tyMul1: 1.18,
+    offX: 0, offY: -0.04,
   },
 ];
 
@@ -225,13 +269,14 @@ function encodeClip(framePattern, outMp4) {
   }
 }
 
-async function captureOneClip(browser, formatLabel, width, height, outDir, clip) {
+async function captureJob(browser, job) {
+  const { take, label, width, height, outTargets } = job;
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  const dir = path.join(TMP, `${formatLabel}-${clip.id}`);
+  const dir = path.join(TMP, `${label}-${take.id}`);
   fs.mkdirSync(dir, { recursive: true });
 
-  await page.goto(`${BASE}/edificio-garcia.html?modelo=${clip.slug}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/edificio-garcia.html?modelo=${take.slug}`, { waitUntil: "networkidle" });
   await page.waitForFunction(
     () => {
       if (!window.modelLoaded || !window.__inspector) return false;
@@ -249,145 +294,94 @@ async function captureOneClip(browser, formatLabel, width, height, outDir, clip)
   );
 
   await page.addStyleTag({
-    content: `
-      body > :not(#inspector-stage) {
-        display: none !important;
-        opacity: 0 !important;
-      }
-    `,
+    content: `body > :not(#inspector-stage) { display: none !important; opacity: 0 !important; }`,
   });
 
-  // Pause internal animation loop so we drive deterministic 30fps stepping cleanly
-  await page.evaluate(() => {
-    const { renderer, controls } = window.__inspector;
+  await page.evaluate((fov) => {
+    const { camera, renderer, controls, scene } = window.__inspector;
     renderer.setAnimationLoop(null);
     controls.autoRotate = false;
     controls.enableDamping = false;
-  });
+    // Remove circular turntable coaster edge and concentric rings completely
+    scene.traverse((o) => {
+      if (o.geometry && o.geometry.type === "RingGeometry") o.visible = false;
+      if (o.geometry && o.geometry.type === "CircleGeometry") o.scale.setScalar(8);
+    });
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }, take.fov);
 
-  const isPortrait = height > width;
-  for (let f = 0; f < clip.frames; f++) {
-    const tNorm = clip.frames > 1 ? f / (clip.frames - 1) : 0;
+  const isPortraitDual = label === "9x16";
+  for (let f = 0; f < take.frames; f++) {
+    const tNorm = take.frames > 1 ? f / (take.frames - 1) : 0;
     const sec = f / 30;
 
     await page.evaluate(
-      ({ clip, tNorm, sec, width, height, isPortrait }) => {
+      ({ take, tNorm, sec, width, height, isPortraitDual }) => {
         const { camera, controls, defaultCam, env, renderer, scene } = window.__inspector;
         const DEG = Math.PI / 180;
         const smooth = (x) => {
           const c = Math.max(0, Math.min(1, x));
           return c * c * (3 - 2 * c);
         };
-        const lerp = (a, b, t) => a + (b - a) * t;
-        const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+        const lerp = (a, b, k) => a + (b - a) * k;
+        const easeT = 0.25 * tNorm + 0.75 * smooth(tNorm);
 
-        // Architectural shift-lens framing per format & mode
-        let offX = 0;
-        let offY = 0;
-        if (clip.mode === "obertura") {
-          offX = isPortrait ? 0 : -Math.round(width * 0.14);
-          offY = isPortrait ? -Math.round(height * 0.11) : -Math.round(height * 0.04);
-        } else if (clip.mode === "diptych") {
-          offX = 0;
-          offY = isPortrait ? Math.round(height * 0.02) : Math.round(height * 0.03);
-        } else if (clip.mode === "focus-choreo") {
-          offX = isPortrait ? 0 : -Math.round(width * 0.14);
-          offY = isPortrait ? -Math.round(height * 0.08) : 0;
-        } else if (clip.mode === "finale") {
-          const cPhase = smooth((sec - 6.0) / 2.2);
-          offX = isPortrait ? 0 : Math.round(lerp(-width * 0.11, -width * 0.15, cPhase));
-          offY = isPortrait
-            ? Math.round(lerp(height * 0.06, -height * 0.13, cPhase))
-            : Math.round(lerp(height * 0.02, -height * 0.05, cPhase));
+        let offXFrac = 0;
+        let offYFrac = 0;
+        if (take.kind === "dual") {
+          offXFrac = isPortraitDual ? (take.offX9 || 0) : take.offX16;
+          offYFrac = isPortraitDual ? take.offY9 : take.offY16;
         } else {
-          offX = isPortrait ? 0 : -Math.round(width * 0.115);
-          offY = isPortrait ? Math.round(height * 0.085) : Math.round(height * 0.015);
+          offXFrac = take.offX || 0;
+          offYFrac = take.offY || 0;
         }
-        camera.setViewOffset(width, height, offX, offY, width, height);
+        camera.setViewOffset(
+          width,
+          height,
+          Math.round(offXFrac * width),
+          Math.round(offYFrac * height),
+          width,
+          height
+        );
 
-        if (clip.mode === "focus-choreo") {
-          // Matches Scene 7 beats: wide -> Torre escalonada (at 1.0s) -> Marquesina y esquina (at 2.6s) -> Crown/Dial view (at 4.2s)
-          const widePos = isPortrait ? [3.6, 2.3, 5.8] : [3.2, 2.1, 4.9];
-          const wideTgt = [0.0, 1.15, 0.0];
-          const f1Pos = isPortrait ? [2.8, 2.35, 4.3] : [2.5, 2.25, 3.5];
-          const f1Tgt = [0.0, 1.45, 0.2];
-          const f2Pos = isPortrait ? [-3.8, 1.75, 4.1] : [-3.4, 1.6, 3.2];
-          const f2Tgt = [0.0, 0.82, 0.25];
-          const f3Pos = isPortrait ? [2.9, 1.95, 4.8] : [2.6, 1.85, 4.1];
-          const f3Tgt = [0.0, 1.18, 0.15];
+        const dm0 = isPortraitDual && take.distMul9_0 ? take.distMul9_0 : (!isPortraitDual && take.distMul16_0 ? take.distMul16_0 : take.distMul0);
+        const dm1 = isPortraitDual && take.distMul9_1 ? take.distMul9_1 : (!isPortraitDual && take.distMul16_1 ? take.distMul16_1 : take.distMul1);
 
-          let pos, tgt;
-          if (sec < 1.0) {
-            pos = widePos; tgt = wideTgt;
-          } else if (sec < 2.6) {
-            const k = smooth((sec - 1.0) / 0.7);
-            pos = lerp3(widePos, f1Pos, k); tgt = lerp3(wideTgt, f1Tgt, k);
-          } else if (sec < 4.2) {
-            const k = smooth((sec - 2.6) / 0.75);
-            pos = lerp3(f1Pos, f2Pos, k); tgt = lerp3(f1Tgt, f2Tgt, k);
-          } else {
-            const k = smooth((sec - 4.2) / 0.8);
-            pos = lerp3(f2Pos, f3Pos, k); tgt = lerp3(f2Tgt, f3Tgt, k);
-          }
-          // Subtle living drift
-          const drift = Math.sin(sec * 0.6) * 0.08;
-          controls.target.set(tgt[0], tgt[1], tgt[2]);
-          camera.position.set(pos[0] + drift, pos[1], pos[2]);
-        } else if (clip.mode === "finale") {
-          // 0..6.0s: sweep brise-soleil tower (Scene 8); 6.0..8.2s: crane back into 1961 sky; 8.2..11.4s: serene hold (Scene 9)
-          const baseDist = defaultCam.dist;
-          let az, el, dist, ty;
-          if (sec <= 6.0) {
-            const u = smooth(sec / 6.0);
-            az = lerp(-28, 18, u) * DEG;
-            el = lerp(11, 18, u) * DEG;
-            dist = baseDist * lerp(0.84, 0.76, u);
-            ty = defaultCam.targetY * lerp(0.92, 1.06, u);
-          } else {
-            const u = smooth((sec - 6.0) / 2.2);
-            const micro = Math.min(1, Math.max(0, (sec - 8.2) / 3.2)) * 0.012;
-            az = (lerp(18, 28, u) + micro * 18) * DEG;
-            el = lerp(18, 12, u) * DEG;
-            dist = baseDist * lerp(0.76, 1.02, u);
-            ty = defaultCam.targetY * lerp(1.06, 0.98, u);
-          }
-          controls.target.set(0, ty, 0);
-          camera.position.set(
-            Math.sin(az) * Math.cos(el) * dist,
-            ty + Math.sin(el) * dist,
-            Math.cos(az) * Math.cos(el) * dist
-          );
-        } else {
-          const easeT = 0.25 * tNorm + 0.75 * smooth(tNorm);
-          const az = lerp(clip.az0, clip.az1, easeT) * DEG;
-          const el = lerp(clip.el0, clip.el1, easeT) * DEG;
-          const dist = defaultCam.dist * lerp(clip.distMul0, clip.distMul1, easeT);
-          const ty = defaultCam.targetY;
-          controls.target.set(0, ty, 0);
-          camera.position.set(
-            Math.sin(az) * Math.cos(el) * dist,
-            ty + Math.sin(el) * dist,
-            Math.cos(az) * Math.cos(el) * dist
-          );
-        }
+        const az = lerp(take.az0, take.az1, easeT) * DEG;
+        const el = lerp(take.el0, take.el1, easeT) * DEG;
+        const dist = defaultCam.dist * lerp(dm0, dm1, easeT);
+        const ty = defaultCam.targetY * lerp(take.tyMul0, take.tyMul1, easeT);
+
+        controls.target.set(0, ty, 0);
+        camera.position.set(
+          Math.sin(az) * Math.cos(el) * dist,
+          ty + Math.sin(el) * dist,
+          Math.cos(az) * Math.cos(el) * dist
+        );
 
         controls.update();
         env.update(1 / 30, sec + 4.0);
         renderer.render(scene, camera);
       },
-      { clip, tNorm, sec, width, height, isPortrait }
+      { take, tNorm, sec, width, height, isPortraitDual }
     );
 
     const file = path.join(dir, `f-${String(f).padStart(4, "0")}.jpg`);
     await page.screenshot({ path: file, type: "jpeg", quality: 93 });
+    if (f === 0) fs.copyFileSync(file, path.join(AUDIT_DIR, `${take.id}-${label}-start.jpg`));
+    if (f === take.frames - 1) fs.copyFileSync(file, path.join(AUDIT_DIR, `${take.id}-${label}-end.jpg`));
   }
 
   await ctx.close();
-  const outMp4 = path.join(outDir, `${clip.id}.mp4`);
-  encodeClip(path.join(dir, "f-%04d.jpg"), outMp4);
+  const primaryOut = outTargets[0];
+  encodeClip(path.join(dir, "f-%04d.jpg"), primaryOut);
+  for (let i = 1; i < outTargets.length; i++) {
+    fs.copyFileSync(primaryOut, outTargets[i]);
+  }
   fs.rmSync(dir, { recursive: true, force: true });
-  const sz = Math.round(fs.statSync(outMp4).size / 1024);
-  console.log(`  ✓ [${formatLabel}] ${clip.id}.mp4 (${clip.frames}f, ${sz} KB)`);
+  const sz = Math.round(fs.statSync(primaryOut).size / 1024);
+  console.log(`  ✓ [${label}] ${take.id}.mp4 (${take.frames}f, ${sz} KB) -> ${outTargets.length} target(s)`);
 }
 
 async function runPool(tasks, concurrency) {
@@ -409,14 +403,67 @@ const browser = await chromium.launch({
 });
 
 try {
-  const allTasks = [];
-  for (const clip of CLIPS) {
-    allTasks.push(() => captureOneClip(browser, "9x16", 1080, 1920, OUT_9x16, clip));
-    allTasks.push(() => captureOneClip(browser, "16x9", 1920, 1080, OUT_16x9, clip));
+  const jobs = [];
+  for (const take of TAKES) {
+    if (take.kind === "dual") {
+      jobs.push({
+        take,
+        label: "9x16",
+        width: 1080,
+        height: 1920,
+        outTargets: [path.join(OUT_9x16, `${take.id}.mp4`)],
+      });
+      jobs.push({
+        take,
+        label: "16x9",
+        width: 1920,
+        height: 1080,
+        outTargets: [path.join(OUT_16x9, `${take.id}.mp4`)],
+      });
+    } else if (take.kind === "plate") {
+      jobs.push({
+        take,
+        label: "plate",
+        width: 1440,
+        height: 1200,
+        outTargets: [path.join(OUT_9x16, `${take.id}.mp4`), path.join(OUT_16x9, `${take.id}.mp4`)],
+      });
+    } else if (take.kind === "triptych") {
+      jobs.push({
+        take,
+        label: "trip",
+        width: 720,
+        height: 1280,
+        outTargets: [path.join(OUT_9x16, `${take.id}.mp4`), path.join(OUT_16x9, `${take.id}.mp4`)],
+      });
+    }
   }
-  console.log(`=== Capturing ${allTasks.length} HD WebGL clips across 4 parallel workers ===`);
-  await runPool(allTasks, 4);
-  console.log("All 30 WebGL clips encoded cleanly!");
+
+  console.log(`=== Capturing ${jobs.length} V2 pedestal-free WebGL takes across 6 parallel Metal workers ===`);
+  await runPool(jobs.map((j) => () => captureJob(browser, j)), 6);
+
+  spawnSync("python3", ["-c", `
+import glob, os
+from PIL import Image, ImageDraw
+files = sorted(glob.glob("${AUDIT_DIR}/*.jpg"))
+cols = 5
+tw, th = 380, 260
+rows = (len(files) + cols - 1) // cols
+sheet = Image.new("RGB", (cols * tw, rows * th), (15, 22, 34))
+draw = ImageDraw.Draw(sheet)
+for idx, f in enumerate(files):
+    r, c = divmod(idx, cols)
+    im = Image.open(f)
+    im.thumbnail((tw - 14, th - 32))
+    x = c * tw + (tw - im.width) // 2
+    y = r * th + 26 + (th - 32 - im.height) // 2
+    sheet.paste(im, (x, y))
+    draw.text((c * tw + 10, r * th + 6), os.path.basename(f).replace(".jpg",""), fill=(242, 233, 216))
+sheet.save("${AUDIT_DIR}/v2_footage_contact_sheet.jpg", quality=90)
+print("Audit sheet ready:", len(files), "frames")
+`], { stdio: "inherit" });
+
+  console.log("All V2 WebGL clips encoded and verified!");
 } finally {
   await browser.close();
   server.close();

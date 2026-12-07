@@ -1,272 +1,133 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
 
-    @font-face {
-      font-family: "Piazzolla";
-      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: italic;
-      font-display: block;
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F2E9D8; }
+    #s3-turn-stage { position: absolute; inset: 0; overflow: hidden; z-index: 6; pointer-events: none; }
+    .s3-spread {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background-color: #F2E9D8;
+      background-image: linear-gradient(to right, rgba(19, 28, 43, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(19, 28, 43, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px; overflow: hidden;
     }
-
-    @font-face {
-      font-family: "Jost";
-      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
+    #s3-spread-2 { z-index: 2; }
+    #s3-spread-1 { z-index: 6; box-shadow: inset -3px 0 0 rgba(19, 28, 43, 0.35); }
+    .s3-spine { position: absolute; left: 960px; top: 0; width: 1.5px; height: 1080px; background: rgba(19, 28, 43, 0.22); pointer-events: none; }
+    .s3-video-frame { position: absolute; top: 140px; width: 800px; height: 740px; overflow: hidden; background: #131C2B; }
+    #s3-win-left { left: 100px; }
+    #s3-win-right { left: 1020px; }
+    .s3-vid { width: 800px; height: 740px; object-fit: cover; display: block; }
+    .s3-cota-svg { position: absolute; top: 900px; width: 800px; height: 24px; pointer-events: none; }
+    #s3-cota-svg-1 { left: 100px; }
+    #s3-cota-svg-2 { left: 1020px; }
+    .s3-cota-caption {
+      position: absolute; top: 932px; width: 800px;
+      font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase; color: #7A2E1E;
+      line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; z-index: 8;
     }
-
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #0d1826;
-    }
-
-    .s3-video {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      object-fit: cover;
-    }
-
-    #v-aduana {
-      z-index: 1;
-    }
-
-    #v-dugand {
-      z-index: 2;
-    }
-
-    #s3-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(12, 22, 35, 0.52) 0%,
-        rgba(12, 22, 35, 0.18) 42%,
-        rgba(12, 22, 35, 0) 66%
-      );
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    #s3-act-pill {
-      position: absolute;
-      left: 110px;
-      top: 88px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.2;
-      z-index: 12;
-    }
-
-    .s3-card {
-      position: absolute;
-      left: 110px;
-      bottom: 96px;
-      width: 720px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 30px 36px 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    #s3-card-a {
-      z-index: 8;
-    }
-
-    #s3-card-b {
-      z-index: 9;
-      width: 690px;
-    }
-
-    .s3-meta {
-      font-family: "Jost", sans-serif;
-      font-size: 28.5px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #f0be58;
-      line-height: 1.25;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    .s3-title {
-      margin-top: 10px;
-      font-family: "Piazzolla", serif;
-      font-size: 62px;
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
-    }
-
-    .s3-rule {
-      margin-top: 16px;
-      width: 108px;
-      height: 2px;
-      background: rgba(240, 190, 88, 0.55);
-    }
-
-    .s3-essay {
-      margin-top: 16px;
-      font-family: "Jost", sans-serif;
-      font-size: 34px;
-      font-weight: 450;
-      line-height: 1.3;
-      color: #f4ecdc;
-    }
-
-    #s3-curtain {
-      position: absolute;
-      inset: 0;
-      background: #f0be58;
-      z-index: 20;
-      pointer-events: none;
-    }
+    #s3-cota-cap-1 { left: 100px; }
+    #s3-cota-cap-2 { left: 1020px; }
+    .s3-editorial { position: absolute; top: 148px; width: 800px; display: flex; flex-direction: column; align-items: flex-start; z-index: 8; }
+    #s3-edit-1 { left: 1020px; }
+    #s3-edit-2 { left: 100px; }
+    .s3-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7A2E1E; line-height: 1.25; }
+    .s3-year-big { margin-top: 22px; font-family: "Piazzolla", serif; font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; color: #7A2E1E; font-variant-numeric: lining-nums tabular-nums; }
+    #s3-year-wheel { margin-top: 22px; height: 116px; display: flex; flex-direction: row; align-items: flex-start; overflow: hidden; }
+    .s3-year-static, .s3-year-roll-cell { height: 116px; line-height: 112px; font-family: "Piazzolla", serif; font-size: 112px; font-weight: 700; letter-spacing: -0.025em; color: #7A2E1E; font-variant-numeric: lining-nums tabular-nums; }
+    #s3-year-roll-track { display: flex; flex-direction: column; }
+    .s3-title-1 { margin-top: 18px; font-family: "Piazzolla", serif; font-size: 68px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #131C2B; }
+    .s3-title-2 { margin-top: 18px; font-family: "Piazzolla", serif; font-size: 64px; font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; color: #131C2B; }
+    .s3-rule { margin-top: 24px; width: 118px; height: 2px; background: #7A2E1E; }
+    .s3-narrative { margin-top: 24px; font-family: "Piazzolla", serif; font-style: italic; font-size: 36px; font-weight: 400; line-height: 1.32; color: #131C2B; }
+    .s3-monument { margin-top: 26px; font-family: "Jost", sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.04em; color: #7A2E1E; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
+    #s3-dossier-fold { position: absolute; inset: 0; background: #0F3A3C; z-index: 20; pointer-events: none; }
   </style>
 
   <div id="root" data-composition-id="s3-acto-ii" data-width="1920" data-height="1080">
-    <video
-      id="v-aduana"
-      class="clip s3-video"
-      src="assets/footage/antigua-aduana.mp4"
-      data-start="0"
-      data-duration="7.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <video
-      id="v-dugand"
-      class="clip s3-video"
-      src="assets/footage/banco-dugand.mp4"
-      data-start="7.0"
-      data-duration="4.5"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <div id="s3-scrim" data-layout-ignore="true"></div>
-
-    <div id="s3-act-pill">ACTO II · LA PUERTA DEL ESTADO</div>
-
-    <div id="s3-card-a" class="s3-card" data-layout-allow-overlap="true">
-      <div class="s3-meta">1919–1921 · LESLIE O. ARBOUIN</div>
-      <h2 class="s3-title">Antigua Aduana</h2>
-      <div class="s3-rule" data-layout-ignore="true"></div>
-      <p class="s3-essay">
-        Aquí se pesaba, sellaba y tasaba lo que subía desde Bocas de Ceniza. Mostrador del Estado
-        frente al agua.
-      </p>
+    <div id="s3-spread-2" class="s3-spread">
+      <div class="s3-spine" data-layout-ignore="true"></div>
+      <div id="s3-edit-2" class="s3-editorial" data-hold="true">
+        <div class="s3-kicker">ACTO II · LA PUERTA DEL ESTADO</div>
+        <div id="s3-year-wheel" data-layout-ignore="true">
+          <div class="s3-year-static">19</div>
+          <div id="s3-year-roll-track"><div class="s3-year-roll-cell">19</div><div class="s3-year-roll-cell">20</div></div>
+        </div>
+        <h2 class="s3-title-2">Edificio Banco Dugand</h2>
+        <div class="s3-rule" data-layout-ignore="true"></div>
+        <p class="s3-narrative">Columnata corintia para hacer visible la confianza. El banco se liquidó en 1925.</p>
+        <div class="s3-monument">Monumento nacional 1996 · Restaurado 2016–2020</div>
+      </div>
+      <div id="s3-win-right" class="s3-video-frame">
+        <video id="v-dugand" class="clip s3-vid" src="assets/footage/t04-dugand.mp4" data-start="6.15" data-hf-media-start-basis="local" data-duration="6.85" data-media-start="0.3" data-track-index="2" muted playsinline></video>
+      </div>
+      <svg id="s3-cota-svg-2" class="s3-cota-svg" viewBox="0 0 800 24" fill="none" data-layout-ignore="true">
+        <line x1="0" y1="2" x2="0" y2="22" stroke="#131C2B" stroke-width="1.5" /><line x1="800" y1="2" x2="800" y2="22" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="0" y1="12" x2="800" y2="12" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="-6" y1="18" x2="6" y2="6" stroke="#131C2B" stroke-width="2" /><line x1="794" y1="18" x2="806" y2="6" stroke="#131C2B" stroke-width="2" />
+      </svg>
+      <div id="s3-cota-cap-2" class="s3-cota-caption">1920 – 1922 · LESLIE O. ARBOUIN</div>
     </div>
 
-    <div id="s3-card-b" class="s3-card" data-layout-allow-overlap="true">
-      <div class="s3-meta">1920–1922 · LESLIE ARBOUIN</div>
-      <h2 class="s3-title">Banco Dugand</h2>
-      <div class="s3-rule" data-layout-ignore="true"></div>
-      <p class="s3-essay">Columnas corintias para construir confianza. Se liquidó en 1925.</p>
+    <div id="s3-turn-stage" data-layout-allow-overflow="true">
+      <div id="s3-spread-1" class="s3-spread">
+        <div class="s3-spine" data-layout-ignore="true"></div>
+        <div id="s3-win-left" class="s3-video-frame">
+          <video id="v-aduana" class="clip s3-vid" src="assets/footage/t03-aduana.mp4" data-start="0" data-duration="6.85" data-media-start="0.2" data-track-index="1" muted playsinline></video>
+        </div>
+        <svg id="s3-cota-svg-1" class="s3-cota-svg" viewBox="0 0 800 24" fill="none" data-layout-ignore="true">
+          <line x1="0" y1="2" x2="0" y2="22" stroke="#131C2B" stroke-width="1.5" /><line x1="800" y1="2" x2="800" y2="22" stroke="#131C2B" stroke-width="1.5" />
+          <line x1="0" y1="12" x2="800" y2="12" stroke="#131C2B" stroke-width="1.5" />
+          <line x1="-6" y1="18" x2="6" y2="6" stroke="#131C2B" stroke-width="2" /><line x1="794" y1="18" x2="806" y2="6" stroke="#131C2B" stroke-width="2" />
+        </svg>
+      </div>
     </div>
 
-    <div id="s3-curtain" data-layout-ignore="true"></div>
+    <div id="s3-cota-cap-1" class="s3-cota-caption">1919 – 1921 · LESLIE O. ARBOUIN</div>
+    <div id="s3-edit-1" class="s3-editorial" data-hold="true">
+      <div class="s3-kicker">ACTO II · LA PUERTA DEL ESTADO</div>
+      <div class="s3-year-big" data-layout-ignore="true">1919</div>
+      <h2 class="s3-title-1">Antigua Aduana</h2>
+      <div class="s3-rule" data-layout-ignore="true"></div>
+      <p class="s3-narrative">Aquí se pesaba, sellaba y tasaba cuanto subía desde Bocas de Ceniza.</p>
+      <div class="s3-monument">Monumento nacional 1984</div>
+    </div>
+
+    <div id="s3-dossier-fold" data-layout-ignore="true"></div>
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-spread-1", { x: 0 }, { x: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s3-edit-1", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
+      tl.fromTo("#s3-cota-cap-1", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      tl.fromTo("#s3-edit-2", { opacity: 0, y: 18 }, { opacity: 0, y: 18, duration: 0.001 }, 0);
+      tl.fromTo("#s3-cota-cap-2", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      tl.fromTo("#s3-year-roll-track", { y: 0 }, { y: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s3-dossier-fold", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.001 }, 0);
 
-    // Initial states at t = 0
-    tl.fromTo("#s3-act-pill", { opacity: 0, y: -12 }, { opacity: 0, y: -12, duration: 0.001 }, 0);
-    tl.fromTo("#s3-card-a", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-    tl.fromTo("#s3-card-b", { opacity: 0, y: 20 }, { opacity: 0, y: 20, duration: 0.001 }, 0);
-    tl.fromTo(
-      "#s3-curtain",
-      { clipPath: "inset(0 100% 0 0)" },
-      { clipPath: "inset(0 100% 0 0)", duration: 0.001 },
-      0
-    );
+      tl.fromTo("#s3-edit-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out", immediateRender: false }, 0.10);
+      tl.fromTo("#s3-cota-cap-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.14);
 
-    // Act II pill
-    tl.fromTo(
-      "#s3-act-pill",
-      { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false },
-      0.12
-    );
+      tl.fromTo("#s3-edit-1", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.18, ease: "power2.in", immediateRender: false }, 5.74);
+      tl.fromTo("#s3-cota-cap-1", { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.18, ease: "power2.in", immediateRender: false }, 5.74);
 
-    // Shot A card: Antigua Aduana (0.22s -> 6.82s)
-    tl.fromTo(
-      "#s3-card-a",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false },
-      0.22
-    );
-    tl.fromTo(
-      "#s3-card-a",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
-      6.56
-    );
+      tl.fromTo("#s3-spread-1", { x: 0 }, { x: -1960, duration: 0.52, ease: "power2.inOut", immediateRender: false }, 5.95);
 
-    // Left-to-right gold editorial curtain (6.85s -> 7.25s) across the 7.0s cut
-    tl.fromTo(
-      "#s3-curtain",
-      { clipPath: "inset(0 100% 0 0)" },
-      { clipPath: "inset(0 0% 0 0%)", duration: 0.18, ease: "power3.in", immediateRender: false },
-      6.85
-    );
-    tl.fromTo(
-      "#s3-curtain",
-      { clipPath: "inset(0 0% 0 0%)" },
-      { clipPath: "inset(0 0% 0 100%)", duration: 0.2, ease: "power3.out", immediateRender: false },
-      7.05
-    );
+      tl.fromTo("#s3-edit-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, 6.32);
+      tl.fromTo("#s3-cota-cap-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, 6.36);
+      tl.fromTo("#s3-year-roll-track", { y: 0 }, { y: -116, duration: 0.56, ease: "expo.out", immediateRender: false }, 6.36);
 
-    // Shot B card: Banco Dugand (7.20s -> 11.40s)
-    tl.fromTo(
-      "#s3-card-b",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.44, ease: "power3.out", immediateRender: false },
-      7.2
-    );
-    tl.fromTo(
-      "#s3-card-b",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
-      11.14
-    );
-    tl.fromTo(
-      "#s3-act-pill",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
-      11.14
-    );
+      tl.fromTo("#s3-edit-2", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.18, ease: "power2.in", immediateRender: false }, 12.10);
+      tl.fromTo("#s3-cota-cap-2", { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.18, ease: "power2.in", immediateRender: false }, 12.10);
+      tl.fromTo("#s3-dossier-fold", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.68, ease: "power3.inOut", immediateRender: false }, 12.30);
 
-    window.__timelines = window.__timelines || {};
-    window.__timelines["s3-acto-ii"] = tl;
-    tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3-acto-ii"] = tl;
+      tl.seek(0);
+    })();
   </script>
 </template>

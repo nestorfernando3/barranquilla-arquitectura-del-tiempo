@@ -1,0 +1,500 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #E5AA3E;
+    }
+
+    #s6-header {
+      position: absolute;
+      left: 84px;
+      top: 224px;
+      width: 912px;
+      z-index: 6;
+    }
+
+    #s6-kicker {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #131C2B;
+      opacity: 0;
+    }
+
+    #s6-title {
+      margin-top: 6px;
+      font-family: "Piazzolla", serif;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
+      color: #131C2B;
+      opacity: 0;
+    }
+
+    #s6-grid-decor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .s6-panel-slot {
+      position: absolute;
+      top: 386px;
+      width: 284px;
+      height: 750px;
+      z-index: 5;
+      transform-origin: center center;
+      opacity: 0;
+    }
+
+    #s6-panel-1 { left: 84px; }
+    #s6-panel-2 { left: 398px; }
+    #s6-panel-3 { left: 712px; }
+
+    .s6-ziggurat-clip {
+      position: absolute;
+      inset: 0;
+      background: #131C2B;
+      clip-path: polygon(
+        16% 0%,
+        84% 0%,
+        84% 4%,
+        94% 4%,
+        94% 8%,
+        100% 8%,
+        100% 100%,
+        0% 100%,
+        0% 8%,
+        6% 8%,
+        6% 4%,
+        16% 4%
+      );
+      overflow: hidden;
+    }
+
+    .s6-ziggurat-clip video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 284px;
+      height: 750px;
+      object-fit: cover;
+    }
+
+    .s6-panel-outline {
+      position: absolute;
+      inset: 0;
+      width: 284px;
+      height: 750px;
+      pointer-events: none;
+    }
+
+    .s6-active-bar {
+      position: absolute;
+      top: 1146px;
+      width: 284px;
+      height: 8px;
+      background: #131C2B;
+      z-index: 6;
+      opacity: 0;
+      transform-origin: center center;
+    }
+
+    #s6-bar-1 { left: 84px; }
+    #s6-bar-2 { left: 398px; }
+    #s6-bar-3 { left: 712px; }
+
+    #s6-disc-wrap {
+      position: absolute;
+      left: 84px;
+      top: 1200px;
+      width: 200px;
+      height: 200px;
+      z-index: 7;
+      transform-origin: 100px 100px;
+    }
+
+    .s6-readout {
+      position: absolute;
+      left: 312px;
+      top: 1180px;
+      width: 678px;
+      z-index: 8;
+      opacity: 0;
+    }
+
+    .s6-readout-kicker {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #131C2B;
+    }
+
+    .s6-readout-building {
+      margin-top: 6px;
+      font-family: "Piazzolla", serif;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1.05;
+      letter-spacing: -0.016em;
+      color: #131C2B;
+    }
+
+    .s6-readout-copy {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 34px;
+      line-height: 1.24;
+      color: #131C2B;
+    }
+
+    .s6-shutter {
+      position: absolute;
+      top: 0;
+      width: 544px;
+      height: 1920px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #s6-shutter-left { left: 0; }
+    #s6-shutter-right { right: 0; }
+
+    .s6-shutter-coral {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 544px;
+      height: 1180px;
+      background-color: #B84A32;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(19, 28, 43, 0.06) 0px,
+        rgba(19, 28, 43, 0.06) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+    }
+
+    .s6-shutter-ink {
+      position: absolute;
+      left: 0;
+      top: 1180px;
+      width: 544px;
+      height: 740px;
+      background: #131C2B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-triptico-deco" data-width="1080" data-height="1920">
+    <!-- Art Déco architectural rules + ziggurat placeholder motifs for Panels 2 & 3 before stamp -->
+    <svg id="s6-grid-decor" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <line x1="84" y1="356" x2="996" y2="356" stroke="#131C2B" stroke-width="2" />
+      <line x1="84" y1="362" x2="996" y2="362" stroke="#131C2B" stroke-width="1" opacity="0.55" />
+
+      <!-- 2px vertical Art Déco alley rules -->
+      <line x1="383" y1="416" x2="383" y2="1136" stroke="#131C2B" stroke-width="2" />
+      <line x1="697" y1="416" x2="697" y2="1136" stroke="#131C2B" stroke-width="2" />
+
+      <!-- Placeholder Deco motif in Slot 2 -->
+      <g transform="translate(398, 386)" opacity="0.34" stroke="#131C2B" fill="none" stroke-width="1.8">
+        <polygon points="45.4,0 238.6,0 238.6,30 267,30 267,60 284,60 284,750 0,750 0,60 17,60 17,30 45.4,30" />
+        <line x1="142" y1="60" x2="142" y2="690" />
+        <line x1="112" y1="120" x2="172" y2="120" />
+        <line x1="92" y1="160" x2="192" y2="160" />
+      </g>
+
+      <!-- Placeholder Deco motif in Slot 3 -->
+      <g transform="translate(712, 386)" opacity="0.34" stroke="#131C2B" fill="none" stroke-width="1.8">
+        <polygon points="45.4,0 238.6,0 238.6,30 267,30 267,60 284,60 284,750 0,750 0,60 17,60 17,30 45.4,30" />
+        <line x1="142" y1="60" x2="142" y2="690" />
+        <line x1="112" y1="120" x2="172" y2="120" />
+        <line x1="92" y1="160" x2="192" y2="160" />
+      </g>
+
+      <line x1="84" y1="1166" x2="996" y2="1166" stroke="#131C2B" stroke-width="2" />
+    </svg>
+
+    <div id="s6-header" data-layout-allow-safe-zone="true">
+      <div id="s6-kicker">ACTO III · SIMULTANEIDAD MODERNA</div>
+      <h2 id="s6-title">Vértigo déco · 1935–1937</h2>
+    </div>
+
+    <!-- Panel 1: Edificio Scadta -->
+    <div id="s6-panel-1" class="s6-panel-slot">
+      <div class="s6-ziggurat-clip">
+        <video
+          id="v-s6-scadta"
+          class="clip"
+          src="assets/footage/t07-scadta.mp4"
+          data-start="0"
+          data-media-start="0.25"
+          data-duration="12"
+          data-track-index="1"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <svg class="s6-panel-outline" viewBox="0 0 284 750" data-layout-ignore="true">
+        <polygon
+          points="45.4,1.5 238.6,1.5 238.6,30 267,30 267,60 282.5,60 282.5,748.5 1.5,748.5 1.5,60 17,60 17,30 45.4,30"
+          fill="none"
+          stroke="#131C2B"
+          stroke-width="3"
+        />
+      </svg>
+    </div>
+
+    <!-- Panel 2: Intendencia Fluvial -->
+    <div id="s6-panel-2" class="s6-panel-slot">
+      <div class="s6-ziggurat-clip">
+        <video
+          id="v-s6-intendencia"
+          class="clip"
+          src="assets/footage/t08-intendencia.mp4"
+          data-start="3.8"
+          data-hf-media-start-basis="local"
+          data-media-start="0.15"
+          data-duration="8.2"
+          data-track-index="2"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <svg class="s6-panel-outline" viewBox="0 0 284 750" data-layout-ignore="true">
+        <polygon
+          points="45.4,1.5 238.6,1.5 238.6,30 267,30 267,60 282.5,60 282.5,748.5 1.5,748.5 1.5,60 17,60 17,30 45.4,30"
+          fill="none"
+          stroke="#131C2B"
+          stroke-width="3"
+        />
+      </svg>
+    </div>
+
+    <!-- Panel 3: Teatro Colón -->
+    <div id="s6-panel-3" class="s6-panel-slot">
+      <div class="s6-ziggurat-clip">
+        <video
+          id="v-s6-colon"
+          class="clip"
+          src="assets/footage/t09-colon.mp4"
+          data-start="8"
+          data-hf-media-start-basis="local"
+          data-media-start="0.4"
+          data-duration="4"
+          data-beat="colon"
+          data-track-index="3"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <svg class="s6-panel-outline" viewBox="0 0 284 750" data-layout-ignore="true">
+        <polygon
+          points="45.4,1.5 238.6,1.5 238.6,30 267,30 267,60 282.5,60 282.5,748.5 1.5,748.5 1.5,60 17,60 17,30 45.4,30"
+          fill="none"
+          stroke="#131C2B"
+          stroke-width="3"
+        />
+      </svg>
+    </div>
+
+    <div id="s6-bar-1" class="s6-active-bar" data-layout-ignore="true"></div>
+    <div id="s6-bar-2" class="s6-active-bar" data-layout-ignore="true"></div>
+    <div id="s6-bar-3" class="s6-active-bar" data-layout-ignore="true"></div>
+
+    <!-- Spinning 78 rpm Brunswick shellac disc at exact 468 deg/s -->
+    <div id="s6-disc-wrap" data-layout-ignore="true">
+      <svg viewBox="0 0 200 200" width="200" height="200">
+        <circle cx="100" cy="100" r="98" fill="#131C2B" />
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(242,233,216,0.18)" stroke-width="1.2" stroke-dasharray="110 28" />
+        <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(242,233,216,0.22)" stroke-width="1.2" stroke-dasharray="84 34" />
+        <circle cx="100" cy="100" r="64" fill="none" stroke="rgba(242,233,216,0.18)" stroke-width="1.2" stroke-dasharray="68 24" />
+        <circle cx="100" cy="100" r="52" fill="none" stroke="rgba(242,233,216,0.24)" stroke-width="1.2" stroke-dasharray="48 22" />
+        <circle cx="100" cy="100" r="40" fill="#F2C46B" stroke="#E5AA3E" stroke-width="2" />
+        <rect x="74" y="79" width="52" height="2" fill="#131C2B" />
+        <text x="100" y="73" text-anchor="middle" font-family="Jost, sans-serif" font-weight="700" font-size="11" fill="#131C2B" letter-spacing="1.2">78 RPM</text>
+        <text id="s6-disc-year" x="100" y="125" text-anchor="middle" font-family="Piazzolla, serif" font-weight="800" font-size="17" fill="#131C2B">1935</text>
+        <circle cx="100" cy="100" r="6" fill="#E5AA3E" stroke="#131C2B" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- Three sequential non-overlapping #131C2B editorial readouts -->
+    <div id="s6-readout-1" class="s6-readout" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div class="s6-readout-kicker">1935 · MANUEL CARRERÁ</div>
+      <h3 class="s6-readout-building">Edificio Scadta</h3>
+      <p class="s6-readout-copy">
+        Esquinas curvas como fuselajes en la primera capital aerocomercial de América.
+      </p>
+    </div>
+
+    <div id="s6-readout-2" class="s6-readout" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div class="s6-readout-kicker">1935 · GALERÍAS AL RÍO</div>
+      <h3 class="s6-readout-building">Intendencia Fluvial</h3>
+      <p class="s6-readout-copy">
+        Galerías sombreadas para vigilar el Magdalena sin quemarse. Hoy vigila memoria.
+      </p>
+    </div>
+
+    <div id="s6-readout-3" class="s6-readout" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div class="s6-readout-kicker">DISEÑADO EN 1937 · MANUEL CARRERÁ</div>
+      <h3 class="s6-readout-building">Teatro Colón</h3>
+      <p class="s6-readout-copy">
+        Planos que evocan carabelas y una torre-lámpara para ópera, cine y galas.
+      </p>
+    </div>
+
+    <!-- Exit shutters matching Scene 7 bicolor split -->
+    <div id="s6-shutter-left" class="s6-shutter" data-layout-ignore="true">
+      <div class="s6-shutter-coral"></div>
+      <div class="s6-shutter-ink"></div>
+    </div>
+    <div id="s6-shutter-right" class="s6-shutter" data-layout-ignore="true">
+      <div class="s6-shutter-coral"></div>
+      <div class="s6-shutter-ink"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const discYearEl = document.getElementById("s6-disc-year");
+
+    // Header entrance
+    tl.fromTo(
+      "#s6-kicker",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" },
+      0.06
+    );
+    tl.fromTo(
+      "#s6-title",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
+      0.12
+    );
+    tl.fromTo(
+      "#s6-header",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false },
+      11.38
+    );
+
+    // Three stepped-ziggurat panels stamp in on musical downbeats
+    tl.fromTo(
+      "#s6-panel-1",
+      { opacity: 0, scale: 0.88, y: 24 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.35)" },
+      0.05
+    );
+    tl.fromTo(
+      "#s6-panel-2",
+      { opacity: 0, scale: 0.88, y: 24 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.35)" },
+      4.00
+    );
+    tl.fromTo(
+      "#s6-panel-3",
+      { opacity: 0, scale: 0.88, y: 24 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.35)" },
+      8.00
+    );
+
+    // Active panel indicator bar highlights Panel 1 (0..4s), Panel 2 (4..8s), Panel 3 (8..11.45s)
+    tl.fromTo("#s6-bar-1", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.24, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s6-bar-1", { opacity: 1 }, { opacity: 0, duration: 0.12, immediateRender: false }, 3.88);
+
+    tl.fromTo("#s6-bar-2", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.24, ease: "power3.out" }, 4.00);
+    tl.fromTo("#s6-bar-2", { opacity: 1 }, { opacity: 0, duration: 0.12, immediateRender: false }, 7.88);
+
+    tl.fromTo("#s6-bar-3", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.24, ease: "power3.out" }, 8.00);
+    tl.fromTo("#s6-bar-3", { opacity: 1 }, { opacity: 0, duration: 0.12, immediateRender: false }, 11.40);
+
+    // Exact 78 rpm = 468 deg/s forward spin (0 to 11.25s = 5265 deg), then -360 deg rewind (11.25 to 12.0s)
+    tl.fromTo(
+      "#s6-disc-wrap",
+      { rotation: 0 },
+      { rotation: 5265, duration: 11.25, ease: "none" },
+      0.0
+    );
+    tl.fromTo(
+      "#s6-disc-wrap",
+      { rotation: 5265 },
+      { rotation: 4905, duration: 0.75, ease: "power2.inOut", immediateRender: false },
+      11.25
+    );
+
+    // Sequential editorial readouts (non-overlapping, ample reading time)
+    tl.fromTo("#s6-readout-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s6-readout-1", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in", immediateRender: false }, 3.84);
+
+    tl.fromTo("#s6-readout-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 4.04);
+    tl.fromTo("#s6-readout-2", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in", immediateRender: false }, 7.84);
+
+    tl.fromTo("#s6-readout-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 8.02);
+    tl.fromTo("#s6-readout-3", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in", immediateRender: false }, 11.42);
+
+    // Deterministic year mark on spinning disc label
+    tl.eventCallback("onUpdate", function () {
+      const t = tl.time();
+      if (t >= 8.0 && t < 11.45) {
+        discYearEl.textContent = "1937";
+      } else {
+        discYearEl.textContent = "1935";
+      }
+    });
+
+    // Coral & Ink shutters close inward from left and right (11.40s to 12.00s)
+    tl.fromTo(
+      "#s6-shutter-left",
+      { x: -548 },
+      { x: 0, duration: 0.60, ease: "power3.inOut" },
+      11.40
+    );
+    tl.fromTo(
+      "#s6-shutter-right",
+      { x: 548 },
+      { x: 0, duration: 0.60, ease: "power3.inOut" },
+      11.40
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s6-triptico-deco"] = tl;
+    tl.seek(0);
+  </script>
+</template>

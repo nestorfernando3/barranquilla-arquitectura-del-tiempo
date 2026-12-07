@@ -26,324 +26,350 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background-color: #F2E9D8;
+      background-image:
+        linear-gradient(to right, rgba(19, 28, 43, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 28, 43, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
-    #s8-bg {
+    #s8-header {
       position: absolute;
-      inset: 0;
-      background: #0d1826;
-      z-index: 1;
-    }
-
-    /* 0.0–3.0s Vertical Diptych */
-    #v-bellas-artes {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1080px;
-      height: 958px;
-      object-fit: cover;
-      z-index: 2;
-    }
-
-    #v-caja-diptych {
-      position: absolute;
-      left: 0;
-      top: 962px;
-      width: 1080px;
-      height: 958px;
-      object-fit: cover;
-      z-index: 3;
-    }
-
-    #s8-diptych-rule {
-      position: absolute;
-      left: 0;
-      top: 958px;
-      width: 1080px;
-      height: 4px;
-      background: #f0be58;
-      z-index: 9;
-    }
-
-    /* 3.0–6.0s Full-Screen Expansion */
-    #s8-caja-expand-wrap {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
+      left: 84px;
+      top: 224px;
+      width: 912px;
       z-index: 6;
-      transform-origin: center bottom;
     }
 
-    #v-caja-full {
+    #s8-kicker {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7A2E1E;
+      opacity: 0;
+    }
+
+    #s8-header-rule {
+      margin-top: 14px;
+      width: 912px;
+      height: 1.5px;
+      background: #131C2B;
+      transform-origin: left center;
+    }
+
+    #s8-elevation-window {
+      position: absolute;
+      left: 84px;
+      top: 306px;
+      width: 912px;
+      height: 724px;
+      overflow: hidden;
+      background: #131C2B;
+      z-index: 4;
+    }
+
+    #s8-elevation-window video {
       position: absolute;
       left: 0;
       top: 0;
-      width: 1080px;
-      height: 1920px;
+      width: 912px;
+      height: 724px;
       object-fit: cover;
     }
 
-    #s8-act-badge {
+    #s8-win-louvers {
       position: absolute;
-      left: 88px;
-      top: 230px;
-      background: rgba(18, 18, 28, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.34);
-      border-radius: 999px;
-      padding: 14px 28px;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .s8-win-slat {
+      position: absolute;
+      top: 0;
+      width: 77px;
+      height: 724px;
+      background: #131C2B;
+      transform-origin: left center;
+    }
+
+    .s8-win-slat::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 4px;
+      height: 724px;
+      background: #7A2E1E;
+    }
+
+    #s8-cota-wrap {
+      position: absolute;
+      left: 84px;
+      top: 1044px;
+      width: 912px;
+      z-index: 6;
+      opacity: 0;
+    }
+
+    #s8-cota-svg {
+      width: 912px;
+      height: 24px;
+      display: block;
+      overflow: visible;
+    }
+
+    #s8-cota-labels {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 906px;
+    }
+
+    .s8-cota-num {
       font-family: "Jost", sans-serif;
-      font-size: 30px;
       font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 30px;
       line-height: 1.2;
-      color: #f0be58;
-      z-index: 20;
-      opacity: 0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: #7A2E1E;
     }
 
-    #s8-card-bellas {
-      position: absolute;
-      left: 88px;
-      width: 892px;
-      top: 616px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 22px 32px 24px;
-      z-index: 12;
-      opacity: 0;
-    }
-
-    #s8-tag-caja-preview {
-      position: absolute;
-      left: 88px;
-      top: 1384px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.34);
-      border-radius: 999px;
-      padding: 12px 28px;
+    .s8-cota-mid {
       font-family: "Jost", sans-serif;
+      font-weight: 500;
       font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       line-height: 1.2;
-      color: #f0be58;
-      z-index: 12;
-      opacity: 0;
+      color: #7A2E1E;
     }
 
-    #s8-card-caja {
+    .s8-card {
       position: absolute;
-      left: 88px;
-      width: 892px;
-      top: 1110px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 28px 36px 32px;
-      z-index: 14;
+      left: 84px;
+      top: 1126px;
+      width: 906px;
+      z-index: 7;
       opacity: 0;
     }
 
     .s8-meta {
       font-family: "Jost", sans-serif;
-      font-size: 30px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 30px;
+      line-height: 1.22;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      line-height: 1.24;
-      color: #f0be58;
+      color: #7A2E1E;
     }
 
-    #s8-meta-caja {
-      color: #85cbd4;
-    }
-
-    #s8-title-bellas {
+    .s8-building {
       margin-top: 8px;
       font-family: "Piazzolla", serif;
-      font-size: 64px;
       font-weight: 600;
+      font-size: 62px;
       line-height: 1.04;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
+      letter-spacing: -0.018em;
+      color: #131C2B;
     }
 
-    #s8-essay-bellas {
-      margin-top: 10px;
-      font-family: "Jost", sans-serif;
-      font-size: 40px;
-      font-weight: 400;
-      line-height: 1.22;
-      color: #f3ead8;
+    #s8-building-2 {
+      font-size: 58px;
     }
 
-    #s8-title-caja {
+    .s8-narrative {
       margin-top: 10px;
       font-family: "Piazzolla", serif;
-      font-size: 68px;
-      font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
-    }
-
-    #s8-rule-caja {
-      width: 100%;
-      height: 1px;
-      margin: 16px 0;
-      background: rgba(240, 190, 88, 0.24);
-    }
-
-    #s8-essay-caja {
-      font-family: "Jost", sans-serif;
-      font-size: 40px;
       font-weight: 400;
-      line-height: 1.25;
-      color: #f3ead8;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.24;
+      color: #131C2B;
+    }
+
+    #s8-exit-louvers {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .s8-exit-slat {
+      position: absolute;
+      top: 0;
+      width: 91px;
+      height: 1920px;
+      background: #0F3A3C;
+      transform-origin: left center;
     }
   </style>
 
   <div id="root" data-composition-id="s8-acto-iv" data-width="1080" data-height="1920">
-    <div id="s8-bg" data-layout-ignore="true"></div>
+    <div id="s8-header" data-layout-allow-safe-zone="true">
+      <div id="s8-kicker">ACTO IV · LA CIUDAD INSTITUCIONAL</div>
+      <div id="s8-header-rule" data-layout-ignore="true"></div>
+    </div>
 
-    <!-- 0.0–3.0s Vertical Diptych -->
-    <video
-      id="v-bellas-artes"
-      class="clip"
-      src="assets/footage/bellas-artes.mp4"
-      data-start="0"
-      data-duration="3.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <video
-      id="v-caja-diptych"
-      class="clip"
-      src="assets/footage/caja-agraria.mp4"
-      data-start="0"
-      data-media-start="0"
-      data-duration="3.0"
-      data-track-index="2"
-      muted
-      playsinline
-    ></video>
-
-    <!-- 3.0–6.0s Full-Screen Expansion -->
-    <div id="s8-caja-expand-wrap" data-layout-allow-overflow="true">
+    <div id="s8-elevation-window">
       <video
-        id="v-caja-full"
+        id="v-s8-bellas"
         class="clip"
-        src="assets/footage/caja-agraria.mp4"
-        data-start="3.0"
-        data-media-start="3.0"
-        data-duration="3.0"
-        data-track-index="3"
+        src="assets/footage/t12-bellas-artes.mp4"
+        data-start="0"
+        data-media-start="0.4"
+        data-duration="6.1"
+        data-track-index="1"
         muted
         playsinline
       ></video>
+
+      <video
+        id="v-s8-caja-louvers"
+        class="clip"
+        src="assets/footage/t13-caja-louvers.mp4"
+        data-start="5.95"
+        data-hf-media-start-basis="local"
+        data-media-start="0.4"
+        data-duration="4.05"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+
+      <video
+        id="v-s8-caja-front"
+        class="clip"
+        src="assets/footage/t14-caja-front.mp4"
+        data-start="10"
+        data-hf-media-start-basis="local"
+        data-media-start="0.5"
+        data-duration="4"
+        data-beat="caja-front"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+
+      <!-- 12 vertical architectural brise-soleil slats across the 912px window -->
+      <div id="s8-win-louvers" data-layout-ignore="true"></div>
     </div>
 
-    <div id="s8-diptych-rule" data-layout-ignore="true"></div>
+    <!-- Horizontal Time Dimension Line (1939 — s. XX — 1961) -->
+    <div id="s8-cota-wrap" data-layout-allow-safe-zone="true">
+      <svg id="s8-cota-svg" viewBox="0 0 912 24" data-layout-ignore="true">
+        <line x1="0" y1="12" x2="912" y2="12" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="0" y1="3" x2="0" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="-7" y1="19" x2="7" y2="5" stroke="#131C2B" stroke-width="1.5" />
 
-    <div id="s8-act-badge">ACTO IV · LA CIUDAD INSTITUCIONAL</div>
+        <line x1="456" y1="4" x2="456" y2="20" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="449" y1="19" x2="463" y2="5" stroke="#131C2B" stroke-width="1.5" />
 
-    <div id="s8-card-bellas">
-      <div id="s8-meta-bellas" class="s8-meta">
-        MEDIADOS DEL SIGLO XX · REGISTRO PARCIALMENTE ABIERTO
+        <line x1="912" y1="3" x2="912" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="905" y1="19" x2="919" y2="5" stroke="#131C2B" stroke-width="1.5" />
+
+        <circle id="s8-cota-marker" cx="456" cy="12" r="5.5" fill="#7A2E1E" />
+      </svg>
+
+      <div id="s8-cota-labels">
+        <span class="s8-cota-num">1939</span>
+        <span class="s8-cota-mid">s. XX</span>
+        <span class="s8-cota-num">1961</span>
       </div>
-      <h2 id="s8-title-bellas">Palacio de Bellas Artes</h2>
-      <p id="s8-essay-bellas">Patios y arcadas para artistas costeños.</p>
     </div>
 
-    <div id="s8-tag-caja-preview" data-layout-allow-caption-zone="true">
-      1961 · CAJA AGRARIA
+    <div id="s8-card-1" class="s8-card" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div class="s8-meta">MEDIADOS DEL SIGLO XX · REGISTRO PARCIALMENTE ABIERTO</div>
+      <h2 id="s8-building-1" class="s8-building">Palacio de Bellas Artes</h2>
+      <p class="s8-narrative">
+        Pórtico, teja y patios abiertos: la cultura pensada como taller.
+      </p>
     </div>
 
-    <div id="s8-card-caja" data-layout-allow-caption-zone="true">
-      <div id="s8-meta-caja" class="s8-meta">
-        CONCURSO PREMIADO EN 1961 · FERNANDO MARTÍNEZ SANABRIA
-      </div>
-      <h2 id="s8-title-caja">Caja Agraria</h2>
-      <div id="s8-rule-caja" data-layout-ignore="true"></div>
-      <p id="s8-essay-caja">Quiebrasoles de concreto frente al sol de la tarde.</p>
+    <div id="s8-card-2" class="s8-card" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div class="s8-meta">CONCURSO PREMIADO EN 1961 · FERNANDO MARTÍNEZ SANABRIA</div>
+      <h2 id="s8-building-2" class="s8-building">Edificio de la Caja Agraria</h2>
+      <p class="s8-narrative">
+        Quiebrasoles de concreto contra el sol de la tarde. La confianza, construida con losas.
+      </p>
     </div>
+
+    <div id="s8-exit-louvers" data-layout-ignore="true"></div>
   </div>
 
   <script>
+    // Populate 12 window louvers (76px pitch) and 12 full-screen exit louvers (90px pitch)
+    (function buildLouvers() {
+      const winContainer = document.getElementById("s8-win-louvers");
+      for (let i = 0; i < 12; i++) {
+        const d = document.createElement("div");
+        d.className = "s8-win-slat";
+        d.style.left = i * 76 + "px";
+        winContainer.appendChild(d);
+      }
+
+      const exitContainer = document.getElementById("s8-exit-louvers");
+      for (let i = 0; i < 12; i++) {
+        const d = document.createElement("div");
+        d.className = "s8-exit-slat";
+        d.style.left = i * 90 + "px";
+        exitContainer.appendChild(d);
+      }
+    })();
+
     const tl = gsap.timeline({ paused: true });
 
-    // Top Act IV badge
+    // Header & dimension line entrance
+    tl.fromTo("#s8-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s8-header-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.08);
+    tl.fromTo("#s8-cota-wrap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.12);
+
+    // 12 vertical brise-soleil louvers close across window at t = 6.0s and part onto Caja Agraria
     tl.fromTo(
-      "#s8-act-badge",
-      { opacity: 0, y: -14 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
-      0.08
+      ".s8-win-slat",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.24, stagger: 0.022, ease: "power2.in" },
+      5.74
     );
     tl.fromTo(
-      "#s8-act-badge",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", immediateRender: false },
-      5.68
+      ".s8-win-slat",
+      { scaleX: 1 },
+      { scaleX: 0, duration: 0.28, stagger: 0.022, ease: "power2.out", immediateRender: false },
+      6.02
     );
 
-    // 0.0–3.0s Vertical diptych rule & Bellas Artes card
+    // Dimension marker advances from s. XX (x=456) to 1961 (x=912)
     tl.fromTo(
-      "#s8-diptych-rule",
-      { opacity: 1, scaleX: 0, y: 0 },
-      { opacity: 1, scaleX: 1, y: 0, duration: 0.3, ease: "power3.out" },
-      0.0
-    );
-    tl.fromTo(
-      "#s8-card-bellas",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
-      0.16
-    );
-    tl.fromTo(
-      "#s8-tag-caja-preview",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
-      0.28
-    );
-    tl.fromTo(
-      ["#s8-card-bellas", "#s8-tag-caja-preview"],
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.2, ease: "power2.in", immediateRender: false },
-      2.72
+      "#s8-cota-marker",
+      { attr: { cx: 456 } },
+      { attr: { cx: 912 }, duration: 0.55, ease: "expo.out" },
+      6.0
     );
 
-    // 3.0s Full-Screen Expansion: gold horizon sweeps upward as Caja Agraria settles full-bleed
+    // Card 1: Palacio de Bellas Artes (0.15s to 5.80s)
+    tl.fromTo("#s8-card-1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s8-card-1", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 5.64);
+
+    // Card 2: Edificio de la Caja Agraria (6.18s to 13.38s)
+    tl.fromTo("#s8-card-2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 6.18);
+    tl.fromTo("#s8-card-2", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 13.24);
+
     tl.fromTo(
-      "#s8-diptych-rule",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -958, duration: 0.4, ease: "power4.out", immediateRender: false },
-      2.98
-    );
-    tl.fromTo(
-      "#s8-caja-expand-wrap",
-      { scale: 1.07 },
-      { scale: 1, duration: 0.44, ease: "power4.out" },
-      3.0
+      ["#s8-header", "#s8-cota-wrap"],
+      { opacity: 1 },
+      { opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false },
+      13.26
     );
 
-    // Lower Caja Agraria card (3.16–5.92s)
+    // Exit (13.45s to 14.00s): 12 full-screen #0F3A3C louvers close across 1080x1920
     tl.fromTo(
-      "#s8-card-caja",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
-      3.16
-    );
-    tl.fromTo(
-      "#s8-card-caja",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.24, ease: "power2.in", immediateRender: false },
-      5.68
+      ".s8-exit-slat",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.32, stagger: 0.02, ease: "power2.inOut" },
+      13.45
     );
 
     window.__timelines = window.__timelines || {};

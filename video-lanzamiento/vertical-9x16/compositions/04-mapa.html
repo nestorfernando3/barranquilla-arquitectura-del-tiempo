@@ -26,7 +26,7 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #0a1724;
+      background: #0F3A3C;
     }
 
     #s4-viewport {
@@ -36,7 +36,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #0a1724;
+      background: #0F3A3C;
       z-index: 1;
     }
 
@@ -63,157 +63,165 @@
       overflow: visible;
     }
 
-    #s4-route-network {
+    #s4-legs-past {
       fill: none;
-      stroke: rgba(232, 222, 203, 0.28);
-      stroke-width: 1.8;
-      stroke-dasharray: 3.5 4.5;
+      stroke: rgba(242, 233, 216, 0.52);
+      stroke-width: 2.8;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    #s4-route-preview {
+    #s4-legs-future {
       fill: none;
-      stroke: rgba(240, 190, 88, 0.38);
-      stroke-width: 2.1;
+      stroke: rgba(242, 196, 107, 0.28);
+      stroke-width: 1.8;
       stroke-dasharray: 4 5;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    #street-route-glow {
+    #s4-leg3-glow {
       fill: none;
-      stroke: rgba(240, 190, 88, 0.34);
-      stroke-width: 6.8;
+      stroke: rgba(242, 196, 107, 0.34);
+      stroke-width: 7.4;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 1000;
       stroke-dashoffset: 1000;
     }
 
-    #street-route {
+    #s4-leg3-active {
       fill: none;
-      stroke: #f0be58;
-      stroke-width: 3.1;
+      stroke: #F2C46B;
+      stroke-width: 3.4;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 1000;
       stroke-dashoffset: 1000;
     }
 
-    .s4-stop-dot {
-      fill: #d8ceba;
-      stroke: #0a1724;
+    .s4-past-dot {
+      fill: #F2E9D8;
+      stroke: #0F3A3C;
       stroke-width: 1.8;
     }
 
-    .s4-stop-ring {
+    .s4-future-dot {
+      fill: rgba(242, 233, 216, 0.65);
+      stroke: #0F3A3C;
+      stroke-width: 1.5;
+    }
+
+    #s4-prado-ring {
       fill: none;
-      stroke: #f0be58;
-      stroke-width: 1.8;
+      stroke: #F2C46B;
+      stroke-width: 2.2;
       opacity: 0;
+      transform-origin: 56.6px 50.4px;
+    }
+
+    #s4-prado-dot {
+      fill: #F2E9D8;
+      stroke: #0F3A3C;
+      stroke-width: 2.0;
     }
 
     #s4-runner-halo {
-      fill: rgba(240, 190, 88, 0.28);
-      stroke: #f0be58;
+      fill: rgba(242, 196, 107, 0.30);
+      stroke: #F2C46B;
       stroke-width: 1.6;
       transform-origin: 0px 0px;
     }
 
     #s4-runner-core {
-      fill: #fff9ee;
-      stroke: #f0be58;
+      fill: #F2E9D8;
+      stroke: #F2C46B;
       stroke-width: 2.2;
     }
 
-    #s4-map-vignette {
+    #s4-compass-wrap {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(8, 18, 29, 0.46) 0%,
-        rgba(8, 18, 29, 0.06) 24%,
-        rgba(8, 18, 29, 0.08) 62%,
-        rgba(8, 18, 29, 0.56) 100%
-      );
+      left: 540px;
+      top: 834px;
+      width: 740px;
+      height: 740px;
+      margin-left: -370px;
+      margin-top: -370px;
       z-index: 4;
       pointer-events: none;
+      transform-origin: 370px 370px;
     }
 
-    #s4-kicker {
+    #s4-top-plate {
       position: absolute;
-      left: 88px;
-      top: 230px;
-      background: rgba(11, 22, 35, 0.94);
-      border: 1px solid rgba(240, 190, 88, 0.36);
-      border-radius: 999px;
-      padding: 14px 28px;
-      font-family: "Jost", sans-serif;
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      color: #f0be58;
+      left: 84px;
+      top: 228px;
+      width: 906px;
+      background: #0F3A3C;
+      border: 1.5px solid rgba(242, 196, 107, 0.55);
+      padding: 20px 32px 22px;
       z-index: 10;
       opacity: 0;
     }
 
-    .s4-zone-pill {
-      position: absolute;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(11, 22, 35, 0.94);
-      border: 1px solid rgba(240, 190, 88, 0.48);
-      border-radius: 999px;
-      padding: 12px 26px;
+    #s4-kicker {
       font-family: "Jost", sans-serif;
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.2;
-      color: #fff9ee;
-      z-index: 9;
-      opacity: 0;
-    }
-
-    .s4-zone-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #f0be58;
-      flex: none;
-    }
-
-    #s4-zone-portuaria { left: 456px; top: 960px; }
-    #s4-zone-san-nicolas { left: 472px; top: 584px; }
-    #s4-zone-paseo { left: 446px; top: 584px; }
-    #s4-zone-cra54 { left: 468px; top: 584px; }
-    #s4-zone-prado { left: 484px; top: 368px; }
-
-    .s4-bottom-card {
-      position: absolute;
-      left: 88px;
-      width: 892px;
-      top: 1210px;
-      background: rgba(11, 22, 35, 0.94);
-      border: 1px solid rgba(240, 190, 88, 0.30);
-      border-radius: 6px;
-      padding: 34px 40px;
-      z-index: 11;
-      opacity: 0;
-    }
-
-    .s4-bottom-copy {
-      font-family: "Piazzolla", serif;
-      font-size: 54px;
       font-weight: 500;
-      line-height: 1.16;
-      letter-spacing: -0.015em;
-      color: #fff9ee;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #F2C46B;
+    }
+
+    #s4-title {
+      margin-top: 6px;
+      font-family: "Piazzolla", serif;
+      font-weight: 600;
+      font-size: 60px;
+      line-height: 1.06;
+      letter-spacing: -0.016em;
+      color: #F2E9D8;
+    }
+
+    #s4-bottom-plate {
+      position: absolute;
+      left: 84px;
+      top: 1290px;
+      width: 906px;
+      background: #0F3A3C;
+      border: 1.5px solid rgba(242, 196, 107, 0.55);
+      padding: 24px 32px 26px;
+      z-index: 10;
+      opacity: 0;
+    }
+
+    #s4-coords {
+      font-family: "Jost", sans-serif;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: #F2C46B;
+    }
+
+    #s4-subline {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.24;
+      color: #F2E9D8;
+    }
+
+    #s4-iris-exit {
+      position: absolute;
+      inset: 0;
+      background: #0B1220;
+      z-index: 18;
+      pointer-events: none;
     }
   </style>
 
@@ -222,143 +230,113 @@
       <div id="map-world" data-layout-ignore="true">
         <img
           id="s4-map-img"
-          src="assets/map/barranquilla-map.webp"
-          alt="Mapa histórico de calles de Barranquilla"
+          class="clip"
+          src="assets/map/barranquilla-map-dossier.webp"
+          data-start="0"
+          data-duration="7"
+          data-track-index="1"
+          alt="Dossier cartográfico de Barranquilla"
         />
         <svg id="s4-map-svg" viewBox="0 0 560 360">
-          <!-- Faint dashed base guide under legs 0..3 -->
+          <!-- Legs 0..2 already completed from Estación Montoya to Banco Dugand -->
           <path
-            id="s4-route-network"
-            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4"
+            id="s4-legs-past"
+            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5"
           />
 
-          <!-- Dashed preview of legs 4..11 (Hotel El Prado -> Caja Agraria) -->
+          <!-- Dashed preview of legs 4..11 across Barranquilla -->
           <path
-            id="s4-route-preview"
+            id="s4-legs-future"
             d="M56.6,50.4 L58.7,50.1 L56.6,55.4 L57.1,58.9 L92.8,72.1 L98.1,71.3 L143.3,131.5 L174.0,108.8 L171.7,105.5 L187.2,126.7 L196.5,119.8 L197.8,120.7 L199.9,119.0 L226.5,155.3 L236.8,147.9 L238.6,150.3 L248.3,143.2 L261.1,158.6 L272.0,164.9 L284.0,160.8 L287.1,155.0 L305.7,165.8 L307.4,174.5 L282.3,183.1 L275.0,191.0 L272.6,190.7 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L196.2,201.0 L185.2,195.2 L196.2,201.0 L239.3,174.5 L241.8,178.8 L251.9,188.3 L260.9,179.3 L272.6,190.7 L275.0,191.0 L282.3,183.1 L289.2,171.7 L305.7,165.8 L283.9,151.0 L273.6,143.3 L252.6,112.9 L244.7,120.0 L251.3,113.1 L261.1,111.7"
           />
 
-          <!-- Soft gold street glow + active street-routed path (legs 0..3) -->
+          <!-- Leg 3 active ascent up Carrera 54 from Banco Dugand to Hotel El Prado -->
           <path
-            id="street-route-glow"
+            id="s4-leg3-glow"
             pathLength="1000"
-            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4"
+            d="M266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4"
           />
           <path
-            id="street-route"
+            id="s4-leg3-active"
             pathLength="1000"
-            d="M151.4,291.7 L154.5,278.1 L176.6,276.1 L177.4,272.0 L191.3,275.4 L228.3,272.9 L234.5,253.8 L243.4,256.4 L249.6,233.6 L252.9,232.4 L244.9,230.9 L238.0,237.3 L206.9,228.3 L219.3,232.0 L224.1,215.2 L235.8,197.0 L239.8,200.8 L260.9,179.3 L266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4"
+            d="M266.5,185.5 L260.9,179.3 L251.9,188.3 L241.8,178.8 L239.3,174.5 L234.3,177.5 L218.4,166.6 L207.3,160.9 L152.2,138.3 L144.9,133.2 L138.1,125.9 L98.1,71.3 L92.8,72.1 L57.1,58.9 L56.6,55.4 L58.7,50.1 L56.6,50.4"
           />
 
-          <!-- All 13 STOPS_GEO markers -->
           <g id="s4-stops-layer">
-            <!-- 0: Estación Montoya -->
-            <g id="s4-pin-montoya">
-              <circle id="s4-ring-montoya" class="s4-stop-ring" cx="151.4" cy="291.7" r="9.5" />
-              <circle id="s4-dot-montoya" class="s4-stop-dot" cx="151.4" cy="291.7" r="4.6" />
-            </g>
-            <!-- 1: Iglesia de San Nicolás -->
-            <g id="s4-pin-san-nicolas">
-              <circle id="s4-ring-san-nicolas" class="s4-stop-ring" cx="252.9" cy="232.4" r="9.5" />
-              <circle id="s4-dot-san-nicolas" class="s4-stop-dot" cx="252.9" cy="232.4" r="4.6" />
-            </g>
-            <!-- 2: Antigua Aduana -->
-            <g id="s4-pin-aduana">
-              <circle id="s4-ring-aduana" class="s4-stop-ring" cx="206.9" cy="228.3" r="9.5" />
-              <circle id="s4-dot-aduana" class="s4-stop-dot" cx="206.9" cy="228.3" r="4.6" />
-            </g>
-            <!-- 3: Banco Dugand -->
-            <g id="s4-pin-dugand">
-              <circle id="s4-ring-dugand" class="s4-stop-ring" cx="266.5" cy="185.5" r="9.5" />
-              <circle id="s4-dot-dugand" class="s4-stop-dot" cx="266.5" cy="185.5" r="4.6" />
-            </g>
-            <!-- 4: Hotel El Prado -->
-            <g id="s4-pin-prado">
-              <circle id="s4-ring-prado" class="s4-stop-ring" cx="56.6" cy="50.4" r="10.5" />
-              <circle id="s4-dot-prado" class="s4-stop-dot" cx="56.6" cy="50.4" r="5.0" />
-            </g>
-            <!-- 5: Estadio Romelio Martínez -->
-            <circle id="s4-dot-romelio" class="s4-stop-dot" cx="171.7" cy="105.5" r="4.0" />
-            <!-- 6: Cine Rex -->
-            <circle id="s4-dot-rex" class="s4-stop-dot" cx="272.0" cy="164.9" r="4.0" />
-            <!-- 7: Edificio Scadta -->
-            <circle id="s4-dot-scadta" class="s4-stop-dot" cx="307.4" cy="174.5" r="4.0" />
-            <!-- 8: Intendencia Fluvial -->
-            <circle id="s4-dot-intendencia" class="s4-stop-dot" cx="185.2" cy="195.2" r="4.0" />
-            <!-- 9: Teatro Colón -->
-            <circle id="s4-dot-colon" class="s4-stop-dot" cx="289.2" cy="171.7" r="4.0" />
-            <!-- 10: Edificio García -->
-            <circle id="s4-dot-garcia" class="s4-stop-dot" cx="283.9" cy="151.0" r="4.0" />
-            <!-- 11: Palacio de Bellas Artes -->
-            <circle id="s4-dot-bellas" class="s4-stop-dot" cx="244.7" cy="120.0" r="4.0" />
-            <!-- 12: Caja Agraria -->
-            <circle id="s4-dot-caja" class="s4-stop-dot" cx="261.1" cy="111.7" r="4.0" />
+            <circle class="s4-past-dot" cx="151.4" cy="291.7" r="4.4" />
+            <circle class="s4-past-dot" cx="252.9" cy="232.4" r="4.4" />
+            <circle class="s4-past-dot" cx="206.9" cy="228.3" r="4.4" />
+            <circle class="s4-past-dot" cx="266.5" cy="185.5" r="5.0" />
+
+            <circle id="s4-prado-ring" cx="56.6" cy="50.4" r="11.5" />
+            <circle id="s4-prado-dot" cx="56.6" cy="50.4" r="5.4" />
+
+            <circle class="s4-future-dot" cx="171.7" cy="105.5" r="3.6" />
+            <circle class="s4-future-dot" cx="272.0" cy="164.9" r="3.6" />
+            <circle class="s4-future-dot" cx="307.4" cy="174.5" r="3.6" />
+            <circle class="s4-future-dot" cx="185.2" cy="195.2" r="3.6" />
+            <circle class="s4-future-dot" cx="289.2" cy="171.7" r="3.6" />
+            <circle class="s4-future-dot" cx="283.9" cy="151.0" r="3.6" />
+            <circle class="s4-future-dot" cx="244.7" cy="120.0" r="3.6" />
+            <circle class="s4-future-dot" cx="261.1" cy="111.7" r="3.6" />
           </g>
 
-          <!-- Moving active pulse dot -->
           <g id="s4-runner">
-            <circle id="s4-runner-halo" cx="0" cy="0" r="11.5" />
-            <circle id="s4-runner-core" cx="0" cy="0" r="5.2" />
+            <circle id="s4-runner-halo" cx="0" cy="0" r="11.0" />
+            <circle id="s4-runner-core" cx="0" cy="0" r="5.0" />
           </g>
         </svg>
       </div>
     </div>
 
-    <div id="s4-map-vignette" data-layout-ignore="true"></div>
+    <!-- Rotating 1.5px gold drafting compass rings with 10-degree ticks -->
+    <svg id="s4-compass-wrap" viewBox="0 0 740 740" data-layout-ignore="true">
+      <g opacity="0.38" stroke="#F2C46B" fill="none">
+        <circle cx="370" cy="370" r="310" stroke-width="1.5" />
+        <circle cx="370" cy="370" r="350" stroke-width="1.5" />
+        <line x1="370" y1="6" x2="370" y2="44" stroke-width="1.5" />
+        <line x1="370" y1="696" x2="370" y2="734" stroke-width="1.5" />
+        <line x1="6" y1="370" x2="44" y2="370" stroke-width="1.5" />
+        <line x1="696" y1="370" x2="734" y2="370" stroke-width="1.5" />
+        <g id="s4-compass-ticks" stroke-width="1.5"></g>
+      </g>
+    </svg>
 
-    <div id="s4-kicker">LA RUTA EN LAS CALLES · 13 PARADAS</div>
-
-    <div id="s4-zone-portuaria" class="s4-zone-pill" data-layout-allow-overlap="true">
-      <span id="s4-zdot-1" class="s4-zone-dot" data-layout-ignore="true"></span>ZONA PORTUARIA
-    </div>
-    <div id="s4-zone-san-nicolas" class="s4-zone-pill" data-layout-allow-overlap="true">
-      <span id="s4-zdot-2" class="s4-zone-dot" data-layout-ignore="true"></span>SAN NICOLÁS
-    </div>
-    <div id="s4-zone-paseo" class="s4-zone-pill" data-layout-allow-overlap="true">
-      <span id="s4-zdot-3" class="s4-zone-dot" data-layout-ignore="true"></span>PASEO BOLÍVAR
-    </div>
-    <div id="s4-zone-cra54" class="s4-zone-pill" data-layout-allow-overlap="true">
-      <span id="s4-zdot-4" class="s4-zone-dot" data-layout-ignore="true"></span>CARRERA 54
-    </div>
-    <div id="s4-zone-prado" class="s4-zone-pill" data-layout-allow-overlap="true">
-      <span id="s4-zdot-5" class="s4-zone-dot" data-layout-ignore="true"></span>EL PRADO
+    <div id="s4-top-plate" data-hold="true" data-layout-allow-safe-zone="true">
+      <div id="s4-kicker">ASCENSO POR LA CARRERA 54</div>
+      <h2 id="s4-title">Acto III · Vértigo déco</h2>
     </div>
 
-    <div id="s4-card-1" class="s4-bottom-card" data-hold="true" data-layout-allow-caption-zone="true">
-      <p id="s4-copy-1" class="s4-bottom-copy">
-        Del río al barrio-jardín, calle por calle.
-      </p>
+    <div id="s4-bottom-plate" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div id="s4-coords">10.9952° N · 74.7925° O</div>
+      <p id="s4-subline">Del puerto al barrio-jardín El Prado (1920 – 1930).</p>
     </div>
-    <div id="s4-card-2" class="s4-bottom-card" data-hold="true" data-layout-allow-caption-zone="true">
-      <p id="s4-copy-2" class="s4-bottom-copy">
-        Por la Carrera 54, la ciudad subió hacia El Prado.
-      </p>
-    </div>
+
+    <div id="s4-iris-exit" data-layout-ignore="true"></div>
   </div>
 
   <script>
+    // Build deterministic 10-degree drafting compass ticks statically at load
+    (function buildCompassTicks() {
+      const g = document.getElementById("s4-compass-ticks");
+      const ns = "http://www.w3.org/2000/svg";
+      for (let deg = 0; deg < 360; deg += 10) {
+        const rad = (deg * Math.PI) / 180;
+        const rIn = deg % 30 === 0 ? 330 : 338;
+        const rOut = 350;
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", (370 + Math.cos(rad) * rIn).toFixed(2));
+        line.setAttribute("y1", (370 + Math.sin(rad) * rIn).toFixed(2));
+        line.setAttribute("x2", (370 + Math.cos(rad) * rOut).toFixed(2));
+        line.setAttribute("y2", (370 + Math.sin(rad) * rOut).toFixed(2));
+        g.appendChild(line);
+      }
+    })();
+
     const tl = gsap.timeline({ paused: true });
 
-    // Exact street-routed polyline vertices for legs 0..3 (MAP_ROUTE_LEGS)
-    const ROUTE_PTS = [
-      [151.4, 291.7],
-      [154.5, 278.1],
-      [176.6, 276.1],
-      [177.4, 272.0],
-      [191.3, 275.4],
-      [228.3, 272.9],
-      [234.5, 253.8],
-      [243.4, 256.4],
-      [249.6, 233.6],
-      [252.9, 232.4],
-      [244.9, 230.9],
-      [238.0, 237.3],
-      [206.9, 228.3],
-      [219.3, 232.0],
-      [224.1, 215.2],
-      [235.8, 197.0],
-      [239.8, 200.8],
-      [260.9, 179.3],
+    // Exact MAP_ROUTE_LEGS Leg 3 vertices: Dugand (266.5, 185.5) up Carrera 54 to Hotel El Prado (56.6, 50.4)
+    const LEG3_PTS = [
       [266.5, 185.5],
       [260.9, 179.3],
       [251.9, 188.3],
@@ -379,179 +357,130 @@
     ];
 
     const cumDist = [0];
-    for (let i = 1; i < ROUTE_PTS.length; i++) {
-      const dx = ROUTE_PTS[i][0] - ROUTE_PTS[i - 1][0];
-      const dy = ROUTE_PTS[i][1] - ROUTE_PTS[i - 1][1];
+    for (let i = 1; i < LEG3_PTS.length; i++) {
+      const dx = LEG3_PTS[i][0] - LEG3_PTS[i - 1][0];
+      const dy = LEG3_PTS[i][1] - LEG3_PTS[i - 1][1];
       cumDist.push(cumDist[i - 1] + Math.hypot(dx, dy));
     }
     const totalDist = cumDist[cumDist.length - 1];
     const T_START = 0.25;
-    const T_DRAW = 11.6;
+    const T_DRAW = 5.15;
 
-    // 1. Progressive street-route draw (0.25s -> 11.85s)
     tl.fromTo(
-      ["#street-route", "#street-route-glow"],
+      ["#s4-leg3-active", "#s4-leg3-glow"],
       { strokeDashoffset: 1000 },
-      { strokeDashoffset: 0, duration: T_DRAW, ease: "none" },
+      { strokeDashoffset: 0, duration: T_DRAW, ease: "sine.inOut" },
       T_START
     );
 
-    // 2. Exact arc-length runner tracking along all 35 street vertices
-    for (let i = 0; i < ROUTE_PTS.length - 1; i++) {
-      const t0 = T_START + T_DRAW * (cumDist[i] / totalDist);
-      const t1 = T_START + T_DRAW * (cumDist[i + 1] / totalDist);
-      tl.fromTo(
-        "#s4-runner",
-        { x: ROUTE_PTS[i][0], y: ROUTE_PTS[i][1] },
-        {
-          x: ROUTE_PTS[i + 1][0],
-          y: ROUTE_PTS[i + 1][1],
-          duration: Math.max(0.001, t1 - t0),
-          ease: "none",
-          immediateRender: i === 0,
-        },
-        t0
-      );
+    // Deterministic progress proxy driving both arc-length runner and live WGS84 readout
+    const coordsEl = document.getElementById("s4-coords");
+    const runnerEl = document.getElementById("s4-runner");
+    const routeProxy = { p: 0 };
+
+    function applyRouteProgress(p) {
+      const clamped = Math.max(0, Math.min(1, p));
+      const targetDist = clamped * totalDist;
+      let seg = 0;
+      while (seg < cumDist.length - 2 && cumDist[seg + 1] < targetDist) {
+        seg++;
+      }
+      const segLen = Math.max(0.0001, cumDist[seg + 1] - cumDist[seg]);
+      const localT = (targetDist - cumDist[seg]) / segLen;
+      const rx = LEG3_PTS[seg][0] + (LEG3_PTS[seg + 1][0] - LEG3_PTS[seg][0]) * localT;
+      const ry = LEG3_PTS[seg][1] + (LEG3_PTS[seg + 1][1] - LEG3_PTS[seg][1]) * localT;
+      gsap.set(runnerEl, { x: rx, y: ry });
+
+      const lat = (10.9952 + (11.0050 - 10.9952) * clamped).toFixed(4);
+      const lon = (74.7925 + (74.8080 - 74.7925) * clamped).toFixed(4);
+      coordsEl.textContent = lat + "° N · " + lon + "° O";
     }
 
-    // Rhythmic deterministic pulse on the moving runner halo (24 finite half-beats, zero repeat:-1)
-    for (let b = 0; b < 24; b++) {
-      const bt = b * 0.52;
-      tl.fromTo(
-        "#s4-runner-halo",
-        { scale: 0.78, opacity: 0.92 },
-        {
-          scale: 1.68,
-          opacity: 0.22,
-          duration: 0.5,
-          ease: "sine.out",
-          immediateRender: b === 0,
-        },
-        bt
-      );
-    }
-
-    // 3. Stop marker ignitions as the street line reaches each stop
-    const stopHits = [
-      { dot: "#s4-dot-montoya", ring: "#s4-ring-montoya", t: 0.25 },
-      { dot: "#s4-dot-san-nicolas", ring: "#s4-ring-san-nicolas", t: 3.25 },
-      { dot: "#s4-dot-aduana", ring: "#s4-ring-aduana", t: 4.26 },
-      { dot: "#s4-dot-dugand", ring: "#s4-ring-dugand", t: 6.21 },
-      { dot: "#s4-dot-prado", ring: "#s4-ring-prado", t: 11.82 },
-    ];
-    for (let s = 0; s < stopHits.length; s++) {
-      const hit = stopHits[s];
-      tl.fromTo(
-        hit.dot,
-        { fill: "#d8ceba" },
-        { fill: "#f0be58", duration: 0.24, ease: "power2.out" },
-        hit.t
-      );
-      tl.fromTo(
-        hit.ring,
-        { opacity: 0 },
-        { opacity: 0.92, duration: 0.28, ease: "power2.out" },
-        hit.t
-      );
-    }
-
-    // 4. Full-bleed camera flight on #map-world (scale: 2.15 -> 2.35 -> 2.32 -> 2.25 -> 2.12 -> 1.95)
-    // Every keyframe obeys 1080 - 2240*S <= x <= 0 and 1920 - 1440*S <= y <= 0 (zero exposed borders!)
-    const CAM_KF = [
-      { t: 0.0, scale: 2.15, x: -964.8, y: -1176.0, ease: "sine.inOut" },
-      { t: 3.25, scale: 2.35, x: -1857.3, y: -1464.0, ease: "sine.inOut" },
-      { t: 4.3, scale: 2.32, x: -1430.0, y: -1398.6, ease: "sine.inOut" },
-      { t: 6.25, scale: 2.25, x: -1858.5, y: -949.5, ease: "sine.inOut" },
-      { t: 9.0, scale: 2.12, x: -770.7, y: -452.8, ease: "sine.inOut" },
-      { t: 11.85, scale: 1.95, x: 0.0, y: 0.0, ease: "power2.out" },
-      { t: 13.0, scale: 1.95, x: 0.0, y: 0.0, ease: "none" },
-    ];
-
-    for (let k = 0; k < CAM_KF.length - 1; k++) {
-      const a = CAM_KF[k];
-      const b = CAM_KF[k + 1];
-      tl.fromTo(
-        "#map-world",
-        { x: a.x, y: a.y, scale: a.scale },
-        {
-          x: b.x,
-          y: b.y,
-          scale: b.scale,
-          duration: b.t - a.t,
-          ease: b.ease,
-          immediateRender: k === 0,
-        },
-        a.t
-      );
-    }
-
-    // 5. Top kicker
     tl.fromTo(
-      "#s4-kicker",
-      { opacity: 0, y: -14 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      routeProxy,
+      { p: 0 },
+      {
+        p: 1,
+        duration: T_DRAW,
+        ease: "sine.inOut",
+        onUpdate: function () {
+          applyRouteProgress(routeProxy.p);
+        },
+      },
+      T_START
+    );
+
+    // Full-bleed camera flight from Dugand to Hotel El Prado obeying 1080 - 2240*S <= x <= 0 and 1920 - 1440*S <= y <= 0
+    // At t = 5.4s (S = 2.05, x = 0, y = 0), El Prado (226.4, 201.6) lands cleanly at screen (464px, 413px)
+    tl.fromTo(
+      "#map-world",
+      { x: -1758.5, y: -709.5, scale: 2.25 },
+      { x: 0, y: 0, scale: 2.05, duration: 5.20, ease: "sine.inOut" },
+      0.20
+    );
+
+    // Drafting compass smooth 28-degree rotation
+    tl.fromTo(
+      "#s4-compass-wrap",
+      { rotation: 0 },
+      { rotation: 28, duration: 6.8, ease: "sine.inOut" },
+      0.0
+    );
+
+    // Finite runner pulse (11 cycles, deterministic)
+    tl.fromTo(
+      "#s4-runner-halo",
+      { scale: 0.82, opacity: 0.9 },
+      { scale: 1.65, opacity: 0.2, duration: 0.54, repeat: 10, ease: "sine.out" },
+      0.0
+    );
+
+    // Hotel El Prado pin ignition + pulse before iris
+    tl.fromTo(
+      "#s4-prado-dot",
+      { fill: "#F2E9D8" },
+      { fill: "#F2C46B", duration: 0.24, ease: "power2.out" },
+      5.40
+    );
+    tl.fromTo(
+      "#s4-prado-ring",
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1.55, duration: 0.65, ease: "power2.out" },
+      5.45
+    );
+
+    // Top and bottom river-green plates
+    tl.fromTo(
+      "#s4-top-plate",
+      { opacity: 0, y: -16 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" },
       0.12
     );
     tl.fromTo(
-      "#s4-kicker",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.3, ease: "power2.in", immediateRender: false },
-      12.58
-    );
-
-    // 6. Sequential zone callout pills
-    const zones = [
-      { sel: "#s4-zone-portuaria", tIn: 0.3, tOut: 2.72 },
-      { sel: "#s4-zone-san-nicolas", tIn: 2.86, tOut: 5.42 },
-      { sel: "#s4-zone-paseo", tIn: 5.56, tOut: 7.92 },
-      { sel: "#s4-zone-cra54", tIn: 8.06, tOut: 10.94 },
-      { sel: "#s4-zone-prado", tIn: 11.08, tOut: 12.64 },
-    ];
-    for (let z = 0; z < zones.length; z++) {
-      const zn = zones[z];
-      tl.fromTo(
-        zn.sel,
-        { opacity: 0, y: 14, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" },
-        zn.tIn
-      );
-      tl.fromTo(
-        zn.sel,
-        { opacity: 1, y: 0, scale: 1 },
-        { opacity: 0, y: -8, scale: 0.98, duration: 0.24, ease: "power2.in", immediateRender: false },
-        zn.tOut
-      );
-    }
-
-    // 7. Two independent bottom editorial cards (0.38–6.16s and 6.44–12.64s, zero overlap!)
-    tl.fromTo(
-      "#s4-card-1",
-      { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
-      0.38
-    );
-    tl.fromTo(
-      "#s4-card-1",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.24, ease: "power2.in", immediateRender: false },
-      5.92
+      "#s4-bottom-plate",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" },
+      0.18
     );
 
     tl.fromTo(
-      "#s4-card-2",
-      { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
-      6.44
+      ["#s4-top-plate", "#s4-bottom-plate"],
+      { opacity: 1 },
+      { opacity: 0, duration: 0.20, ease: "power2.in", immediateRender: false },
+      6.02
     );
+
+    // Exit (6.15s to 7.00s): Iris expands directly from the Hotel El Prado pin at (464px, 413px)
     tl.fromTo(
-      "#s4-card-2",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.26, ease: "power2.in", immediateRender: false },
-      12.40
+      "#s4-iris-exit",
+      { clipPath: "circle(0px at 464px 413px)" },
+      { clipPath: "circle(2200px at 464px 413px)", duration: 0.85, ease: "power3.in" },
+      6.15
     );
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4-mapa"] = tl;
     tl.seek(0);
+    applyRouteProgress(0);
   </script>
 </template>

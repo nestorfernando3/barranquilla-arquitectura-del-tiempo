@@ -26,245 +26,333 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background-color: #F2E9D8;
     }
 
-    #s3-bg {
+    .s3-paper-sheet {
       position: absolute;
       inset: 0;
-      background: #0d1826;
-      z-index: 1;
+      background-color: #F2E9D8;
+      background-image:
+        linear-gradient(to right, rgba(19, 28, 43, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 28, 43, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform-origin: 540px 960px;
     }
 
-    .s3-video {
+    #s3-sheet-2 {
+      z-index: 3;
+      opacity: 0;
+    }
+
+    #s3-sheet-1 {
+      z-index: 6;
+      box-shadow: 18px 0 36px rgba(19, 28, 43, 0.16);
+    }
+
+    #s3-header {
+      position: absolute;
+      left: 84px;
+      top: 228px;
+      width: 912px;
+      z-index: 10;
+    }
+
+    #s3-kicker {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7A2E1E;
+      opacity: 0;
+    }
+
+    #s3-header-rule {
+      margin-top: 16px;
+      width: 912px;
+      height: 1.5px;
+      background: #131C2B;
+      transform-origin: left center;
+    }
+
+    .s3-window {
+      position: absolute;
+      left: 84px;
+      top: 322px;
+      width: 912px;
+      height: 664px;
+      overflow: hidden;
+      background: #131C2B;
+    }
+
+    .s3-window video {
       position: absolute;
       left: 0;
       top: 0;
-      width: 1080px;
-      height: 1920px;
+      width: 912px;
+      height: 664px;
       object-fit: cover;
     }
 
-    #v-aduana { z-index: 2; }
-    #v-dugand { z-index: 3; }
-
-    #s3-act-badge {
+    .s3-cota-svg {
       position: absolute;
-      left: 88px;
-      top: 230px;
-      background: rgba(18, 18, 28, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.32);
-      border-radius: 999px;
-      padding: 14px 28px;
+      left: 84px;
+      top: 996px;
+      width: 912px;
+      height: 24px;
+      overflow: visible;
+    }
+
+    .s3-editorial {
+      position: absolute;
+      left: 84px;
+      top: 1024px;
+      width: 904px;
+      opacity: 0;
+    }
+
+    .s3-cota-label {
       font-family: "Jost", sans-serif;
+      font-weight: 500;
       font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       line-height: 1.2;
-      color: #f0be58;
-      z-index: 12;
-      opacity: 0;
-    }
-
-    .s3-card {
-      position: absolute;
-      left: 88px;
-      width: 892px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 30px 36px 34px;
-      opacity: 0;
-    }
-
-    #s3-card-a {
-      top: 1090px;
-      z-index: 8;
-    }
-
-    #s3-card-b {
-      top: 1130px;
-      z-index: 9;
-    }
-
-    .s3-meta {
-      font-family: "Jost", sans-serif;
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.24;
+      font-variant-numeric: tabular-nums;
+      color: #7A2E1E;
     }
 
-    #s3-meta-a { color: #85cbd4; }
-    #s3-meta-b { color: #ecc268; }
+    .s3-year-wrap {
+      margin-top: 12px;
+      height: 92px;
+      overflow: hidden;
+    }
 
-    .s3-title {
-      margin-top: 10px;
+    .s3-year {
+      font-family: "Piazzolla", serif;
+      font-weight: 700;
+      font-size: 96px;
+      line-height: 92px;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: #7A2E1E;
+    }
+
+    #s3-year-strip-2 {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s3-building {
+      margin-top: 8px;
       font-family: "Piazzolla", serif;
       font-weight: 600;
+      font-size: 64px;
       line-height: 1.04;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
+      letter-spacing: -0.018em;
+      color: #131C2B;
     }
 
-    #s3-title-a { font-size: 68px; }
-    #s3-title-b { font-size: 66px; }
-
-    .s3-rule {
-      width: 100%;
-      height: 1px;
-      margin: 16px 0;
-      background: rgba(240, 190, 88, 0.24);
+    #s3-building-2 {
+      font-size: 62px;
     }
 
-    .s3-essay {
-      font-family: "Jost", sans-serif;
-      font-size: 40px;
+    .s3-narrative {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
       font-weight: 400;
-      line-height: 1.25;
-      color: #f3ead8;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.24;
+      color: #131C2B;
     }
 
-    #s3-curtain {
+    .s3-footer-tag {
+      margin-top: 14px;
+      font-family: "Jost", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      color: #7A2E1E;
+    }
+
+    #s3-map-fold {
       position: absolute;
       inset: 0;
-      background: #e2ca8a;
+      background: #0F3A3C;
       z-index: 15;
-      opacity: 0;
       pointer-events: none;
     }
   </style>
 
   <div id="root" data-composition-id="s3-acto-ii" data-width="1080" data-height="1920">
-    <div id="s3-bg" data-layout-ignore="true"></div>
-
-    <video
-      id="v-aduana"
-      class="clip s3-video"
-      src="assets/footage/antigua-aduana.mp4"
-      data-start="0"
-      data-duration="7.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <video
-      id="v-dugand"
-      class="clip s3-video"
-      src="assets/footage/banco-dugand.mp4"
-      data-start="7.0"
-      data-duration="4.5"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <div id="s3-act-badge">ACTO II · LA PUERTA DEL ESTADO</div>
-
-    <div id="s3-card-a" class="s3-card" data-layout-allow-caption-zone="true">
-      <div id="s3-meta-a" class="s3-meta">1919–1921 · LESLIE O. ARBOUIN</div>
-      <h2 id="s3-title-a" class="s3-title">Antigua Aduana</h2>
-      <div id="s3-rule-a" class="s3-rule" data-layout-ignore="true"></div>
-      <p id="s3-essay-a" class="s3-essay">
-        Aquí se pesaba, sellaba y tasaba lo que subía desde Bocas de Ceniza. Mostrador del Estado frente al agua.
-      </p>
+    <div id="s3-header" data-layout-allow-safe-zone="true">
+      <div id="s3-kicker">ACTO II · LA PUERTA DEL ESTADO</div>
+      <div id="s3-header-rule" data-layout-ignore="true"></div>
     </div>
 
-    <div id="s3-card-b" class="s3-card" data-layout-allow-caption-zone="true">
-      <div id="s3-meta-b" class="s3-meta">1920–1922 · LESLIE ARBOUIN</div>
-      <h2 id="s3-title-b" class="s3-title">Banco Dugand</h2>
-      <div id="s3-rule-b" class="s3-rule" data-layout-ignore="true"></div>
-      <p id="s3-essay-b" class="s3-essay">
-        Columnas corintias para construir confianza. Se liquidó en 1925.
-      </p>
+    <!-- Sheet 2 underneath: Edificio Banco Dugand -->
+    <div id="s3-sheet-2" class="s3-paper-sheet">
+      <div id="s3-win-2" class="s3-window">
+        <video
+          id="v-s3-dugand"
+          class="clip"
+          src="assets/footage/t04-dugand.mp4"
+          data-start="6.45"
+          data-hf-media-start-basis="local"
+          data-media-start="0.4"
+          data-duration="6.55"
+          data-beat="banco-dugand"
+          data-track-index="2"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <svg id="s3-cota-2" class="s3-cota-svg" viewBox="0 0 912 24" data-layout-ignore="true">
+        <line x1="0" y1="12" x2="912" y2="12" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="0" y1="3" x2="0" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="-7" y1="19" x2="7" y2="5" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="912" y1="3" x2="912" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="905" y1="19" x2="919" y2="5" stroke="#131C2B" stroke-width="1.5" />
+      </svg>
+
+      <div id="s3-copy-2" class="s3-editorial" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+        <div id="s3-cota-label-2" class="s3-cota-label">1920 – 1922 · LESLIE O. ARBOUIN</div>
+        <div class="s3-year-wrap" data-layout-ignore="true">
+          <div id="s3-year-strip-2">
+            <span class="s3-year">1919</span>
+            <span class="s3-year">1920</span>
+          </div>
+        </div>
+        <h2 id="s3-building-2" class="s3-building">Edificio Banco Dugand</h2>
+        <p id="s3-text-2" class="s3-narrative">
+          Columnata corintia para hacer visible la confianza. El banco se liquidó en 1925.
+        </p>
+        <div id="s3-foot-2" class="s3-footer-tag">Monumento nacional 1996 · Restaurado 2016–2020</div>
+      </div>
     </div>
 
-    <div id="s3-curtain" data-layout-ignore="true"></div>
+    <!-- Sheet 1 on top: Antigua Aduana -->
+    <div id="s3-sheet-1" class="s3-paper-sheet" data-layout-allow-overflow="true">
+      <div id="s3-win-1" class="s3-window">
+        <video
+          id="v-s3-aduana"
+          class="clip"
+          src="assets/footage/t03-aduana.mp4"
+          data-start="0"
+          data-media-start="0.4"
+          data-duration="7.0"
+          data-track-index="1"
+          muted
+          playsinline
+        ></video>
+      </div>
+
+      <svg id="s3-cota-1" class="s3-cota-svg" viewBox="0 0 912 24" data-layout-ignore="true">
+        <line x1="0" y1="12" x2="912" y2="12" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="0" y1="3" x2="0" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="-7" y1="19" x2="7" y2="5" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="912" y1="3" x2="912" y2="21" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="905" y1="19" x2="919" y2="5" stroke="#131C2B" stroke-width="1.5" />
+      </svg>
+
+      <div id="s3-copy-1" class="s3-editorial" data-hold="true" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+        <div id="s3-cota-label-1" class="s3-cota-label">1919 – 1921 · LESLIE O. ARBOUIN</div>
+        <div class="s3-year-wrap" data-layout-ignore="true">
+          <div id="s3-year-1" class="s3-year">1919</div>
+        </div>
+        <h2 id="s3-building-1" class="s3-building">Antigua Aduana</h2>
+        <p id="s3-text-1" class="s3-narrative">
+          Aquí se pesaba, sellaba y tasaba cuanto subía desde Bocas de Ceniza.
+        </p>
+        <div id="s3-foot-1" class="s3-footer-tag">Monumento nacional 1984</div>
+      </div>
+    </div>
+
+    <div id="s3-map-fold" data-layout-ignore="true"></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Top Act II badge
+    // Top persistent header
     tl.fromTo(
-      "#s3-act-badge",
-      { opacity: 0, y: -14 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      "#s3-kicker",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
       0.08
     );
     tl.fromTo(
-      "#s3-act-badge",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
-      11.12
-    );
-
-    // Shot A: Antigua Aduana (0.0–7.0s)
-    tl.fromTo(
-      "#s3-card-a",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
-      0.22
+      "#s3-header-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.48, ease: "expo.out" },
+      0.08
     );
     tl.fromTo(
-      "#s3-essay-a",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
-      0.4
-    );
-    tl.fromTo(
-      "#s3-card-a",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.24, ease: "power2.in", immediateRender: false },
-      6.56
-    );
-
-    // Editorial gold curtain wipe top-to-bottom (6.85–7.25s)
-    tl.fromTo(
-      "#s3-curtain",
-      { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
-      { opacity: 1, clipPath: "inset(0% 0% 100% 0%)", duration: 0.001, ease: "none" },
-      6.84
-    );
-    tl.fromTo(
-      "#s3-curtain",
-      { clipPath: "inset(0% 0% 100% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power3.in", immediateRender: false },
-      6.85
-    );
-    tl.fromTo(
-      "#s3-curtain",
-      { clipPath: "inset(0% 0% 0% 0%)" },
-      { clipPath: "inset(100% 0% 0% 0%)", duration: 0.2, ease: "power3.out", immediateRender: false },
-      7.05
-    );
-    tl.fromTo(
-      "#s3-curtain",
+      "#s3-header",
       { opacity: 1 },
-      { opacity: 0, duration: 0.001, ease: "none", immediateRender: false },
-      7.26
+      { opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false },
+      12.18
     );
 
-    // Shot B: Banco Dugand (7.0–11.5s)
+    // Sheet 1 editorial block: Antigua Aduana (0.14s to 6.40s)
     tl.fromTo(
-      "#s3-card-b",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
-      7.18
+      "#s3-copy-1",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" },
+      0.14
     );
     tl.fromTo(
-      "#s3-essay-b",
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
-      7.34
-    );
-    tl.fromTo(
-      "#s3-card-b",
+      "#s3-copy-1",
       { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.28, ease: "power2.in", immediateRender: false },
-      11.12
+      { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false },
+      6.26
+    );
+
+    // Activate Sheet 2 right at the page-turn and slide Sheet 1 away with -1.8deg page angle
+    tl.fromTo(
+      "#s3-sheet-2",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.02, ease: "none" },
+      6.44
+    );
+    tl.fromTo(
+      "#s3-sheet-1",
+      { x: 0, rotation: 0 },
+      { x: -1160, rotation: -1.8, duration: 0.56, ease: "power2.inOut" },
+      6.45
+    );
+
+    // Sheet 2 editorial block: Edificio Banco Dugand (6.52s to 12.26s) + year roll 1919 to 1920
+    tl.fromTo(
+      "#s3-copy-2",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      6.52
+    );
+    tl.fromTo(
+      "#s3-year-strip-2",
+      { y: 0 },
+      { y: -92, duration: 0.52, ease: "expo.out" },
+      6.54
+    );
+    tl.fromTo(
+      "#s3-copy-2",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.18, ease: "power2.in", immediateRender: false },
+      12.14
+    );
+
+    // Exit (12.30s to 13.00s): Deep #0F3A3C cartographic sheet folds in from the right edge
+    tl.fromTo(
+      "#s3-map-fold",
+      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.70, ease: "power2.inOut" },
+      12.30
     );
 
     window.__timelines = window.__timelines || {};

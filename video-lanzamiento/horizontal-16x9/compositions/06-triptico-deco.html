@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Piazzolla"; src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+    @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #E5AA3E; }
+    #s6-solar-field { position: absolute; inset: 0; background: #E5AA3E; z-index: 1; }
+    #s6-header { position: absolute; left: 100px; top: 96px; width: 500px; display: flex; flex-direction: column; align-items: flex-start; z-index: 6; }
+    #s6-kicker { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: #131C2B; line-height: 1.2; }
+    #s6-title { margin-top: 10px; font-family: "Piazzolla", serif; font-size: 58px; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; color: #131C2B; font-variant-numeric: lining-nums tabular-nums; }
+    #s6-header-rule { margin-top: 18px; width: 500px; height: 2px; background: #131C2B; }
+    .s6-readout { position: absolute; left: 100px; top: 308px; width: 500px; display: flex; flex-direction: column; align-items: flex-start; z-index: 6; }
+    .s6-meta { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #131C2B; line-height: 1.22; font-variant-numeric: lining-nums tabular-nums; }
+    .s6-bldg-56 { margin-top: 10px; font-family: "Piazzolla", serif; font-size: 56px; font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; color: #131C2B; }
+    .s6-bldg-54 { margin-top: 10px; font-family: "Piazzolla", serif; font-size: 54px; font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; color: #131C2B; }
+    .s6-essay { margin-top: 16px; font-family: "Piazzolla", serif; font-style: italic; font-size: 34px; font-weight: 400; line-height: 1.28; color: #131C2B; }
+    #s6-record-zone { position: absolute; left: 100px; top: 706px; width: 500px; height: 256px; z-index: 6; pointer-events: none; }
+    #s6-record-disc { position: absolute; left: 0; top: 0; width: 250px; height: 250px; transform-origin: 125px 125px; }
+    #s6-rpm-badge { position: absolute; left: 274px; top: 72px; display: flex; flex-direction: column; gap: 6px; }
+    .s6-rpm-tag { font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.10em; color: #131C2B; line-height: 1.15; }
+    #s6-rpm-year { font-family: "Piazzolla", serif; font-size: 56px; font-weight: 800; line-height: 1; color: #131C2B; font-variant-numeric: lining-nums tabular-nums; }
+    .s6-alley-rule { position: absolute; top: 96px; width: 2px; height: 804px; background: #131C2B; transform-origin: center top; z-index: 4; }
+    #s6-alley-1 { left: 1033px; }
+    #s6-alley-2 { left: 1435px; }
+    .s6-ziggurat-slot {
+      position: absolute; top: 96px; width: 366px; height: 804px; background: rgba(19, 28, 43, 0.14);
+      clip-path: polygon(16% 0%, 84% 0%, 84% 4%, 94% 4%, 94% 8%, 100% 8%, 100% 100%, 0% 100%, 0% 8%, 6% 8%, 6% 4%, 16% 4%); z-index: 2;
+    }
+    .s6-panel {
+      position: absolute; top: 96px; width: 366px; height: 804px; padding: 4px; background: #131C2B;
+      clip-path: polygon(16% 0%, 84% 0%, 84% 4%, 94% 4%, 94% 8%, 100% 8%, 100% 100%, 0% 100%, 0% 8%, 6% 8%, 6% 4%, 16% 4%);
+      transform-origin: center 65%; z-index: 5;
+    }
+    .s6-panel-inner {
+      width: 100%; height: 100%; overflow: hidden; background: #0B1220;
+      clip-path: polygon(16% 0%, 84% 0%, 84% 4%, 94% 4%, 94% 8%, 100% 8%, 100% 100%, 0% 100%, 0% 8%, 6% 8%, 6% 4%, 16% 4%);
+    }
+    #s6-slot-1, #s6-panel-1 { left: 650px; }
+    #s6-slot-2, #s6-panel-2 { left: 1052px; }
+    #s6-slot-3, #s6-panel-3 { left: 1454px; }
+    .s6-vid { width: 358px; height: 796px; object-fit: cover; display: block; }
+    .s6-caption {
+      position: absolute; top: 920px; width: 366px; text-align: center;
+      font-family: "Jost", sans-serif; font-size: 30px; font-weight: 600;
+      letter-spacing: 0.10em; text-transform: uppercase; color: #131C2B;
+      line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; z-index: 6;
+    }
+    #s6-cap-1 { left: 650px; }
+    #s6-cap-2 { left: 1052px; }
+    #s6-cap-3 { left: 1454px; }
+    #s6-shutter-coral {
+      position: absolute; left: 0; top: 0; width: 1240px; height: 1080px;
+      background-color: #B84A32;
+      background-image: repeating-linear-gradient(-45deg, rgba(19, 28, 43, 0.06) 0px, rgba(19, 28, 43, 0.06) 2px, transparent 2px, transparent 18px);
+      transform-origin: left center; z-index: 20; pointer-events: none;
+    }
+    #s6-shutter-ink { position: absolute; left: 1240px; top: 0; width: 680px; height: 1080px; background: #131C2B; transform-origin: right center; z-index: 20; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="s6-triptico-deco" data-width="1920" data-height="1080">
+    <div id="s6-solar-field" data-layout-ignore="true"></div>
+
+    <div id="s6-header">
+      <div id="s6-kicker">ACTO III · SIMULTANEIDAD</div>
+      <h2 id="s6-title">Vértigo déco · 1935–1937</h2>
+      <div id="s6-header-rule" data-layout-ignore="true"></div>
+    </div>
+
+    <div id="s6-readout-1" class="s6-readout" data-hold="true">
+      <div class="s6-meta">1935 · MANUEL CARRERÁ</div>
+      <h3 class="s6-bldg-56">Edificio Scadta</h3>
+      <p class="s6-essay">Esquinas curvas como fuselajes en la primera capital aerocomercial de América.</p>
+    </div>
+
+    <div id="s6-readout-2" class="s6-readout" data-hold="true">
+      <div class="s6-meta">1935 · GALERÍAS AL RÍO</div>
+      <h3 class="s6-bldg-54">Intendencia Fluvial</h3>
+      <p class="s6-essay">Galerías sombreadas para vigilar el Magdalena sin quemarse. Hoy vigila memoria.</p>
+    </div>
+
+    <div id="s6-readout-3" class="s6-readout" data-hold="true">
+      <div class="s6-meta">DISEÑADO EN 1937 · CARRERÁ</div>
+      <h3 class="s6-bldg-56">Teatro Colón</h3>
+      <p class="s6-essay">Planos que evocan carabelas y una torre-lámpara para ópera, cine y galas.</p>
+    </div>
+
+    <div id="s6-record-zone" data-layout-ignore="true">
+      <svg id="s6-record-disc" width="250" height="250" viewBox="0 0 250 250" fill="none">
+        <circle cx="125" cy="125" r="122" fill="#131C2B" />
+        <circle cx="125" cy="125" r="114" stroke="#E5AA3E" stroke-opacity="0.22" stroke-width="1.2" />
+        <circle cx="125" cy="125" r="102" stroke="#F2C46B" stroke-opacity="0.30" stroke-width="1.4" stroke-dasharray="48 26 70 30" />
+        <circle cx="125" cy="125" r="88" stroke="#E5AA3E" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="64 34 40 28" />
+        <circle cx="125" cy="125" r="72" stroke="#F2C46B" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="36 22 58 24" />
+        <circle cx="125" cy="125" r="56" stroke="#E5AA3E" stroke-opacity="0.25" stroke-width="1.2" />
+        <circle cx="125" cy="125" r="44" fill="#F2C46B" stroke="#131C2B" stroke-width="2" />
+        <polygon points="125,86 158,105 158,145 125,164 92,145 92,105" fill="none" stroke="#131C2B" stroke-width="1.5" />
+        <line x1="96" y1="125" x2="154" y2="125" stroke="#131C2B" stroke-width="1.5" />
+        <circle cx="125" cy="125" r="6.5" fill="#131C2B" />
+      </svg>
+      <div id="s6-rpm-badge"><div class="s6-rpm-tag">78 RPM</div><div id="s6-rpm-year">1935</div></div>
+    </div>
+
+    <div id="s6-slot-1" class="s6-ziggurat-slot" data-layout-ignore="true"></div>
+    <div id="s6-slot-2" class="s6-ziggurat-slot" data-layout-ignore="true"></div>
+    <div id="s6-slot-3" class="s6-ziggurat-slot" data-layout-ignore="true"></div>
+    <div id="s6-alley-1" class="s6-alley-rule" data-layout-ignore="true"></div>
+    <div id="s6-alley-2" class="s6-alley-rule" data-layout-ignore="true"></div>
+
+    <div id="s6-panel-1" class="s6-panel"><div class="s6-panel-inner"><video id="v-scadta" class="clip s6-vid" src="assets/footage/t07-scadta.mp4" data-start="0" data-duration="12" data-media-start="0.25" data-track-index="1" muted playsinline></video></div></div>
+    <div id="s6-cap-1" class="s6-caption">08 · SCADTA</div>
+
+    <div id="s6-panel-2" class="s6-panel"><div class="s6-panel-inner"><video id="v-intendencia" class="clip s6-vid" src="assets/footage/t08-intendencia.mp4" data-start="3.8" data-hf-media-start-basis="local" data-duration="8.2" data-media-start="0.15" data-track-index="2" muted playsinline></video></div></div>
+    <div id="s6-cap-2" class="s6-caption">09 · INTENDENCIA</div>
+
+    <div id="s6-panel-3" class="s6-panel"><div class="s6-panel-inner"><video id="v-colon" class="clip s6-vid" src="assets/footage/t09-colon.mp4" data-start="7.8" data-hf-media-start-basis="local" data-beat="colon" data-duration="4.2" data-media-start="0.35" data-track-index="3" muted playsinline></video></div></div>
+    <div id="s6-cap-3" class="s6-caption">10 · COLÓN</div>
+
+    <div id="s6-shutter-coral" data-layout-ignore="true"></div>
+    <div id="s6-shutter-ink" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const rpmYearEl = document.getElementById("s6-rpm-year");
+      const yearState = { val: 1935 };
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s6-header", { opacity: 0, y: -14 }, { opacity: 0, y: -14, duration: 0.001 }, 0);
+      tl.fromTo("#s6-alley-1", { scaleY: 0 }, { scaleY: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s6-alley-2", { scaleY: 0 }, { scaleY: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s6-readout-1", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
+      tl.fromTo("#s6-readout-2", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
+      tl.fromTo("#s6-readout-3", { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.001 }, 0);
+      tl.fromTo("#s6-panel-1", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 0, scale: 0.90, y: 26, duration: 0.001 }, 0);
+      tl.fromTo("#s6-panel-2", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 0, scale: 0.90, y: 26, duration: 0.001 }, 0);
+      tl.fromTo("#s6-panel-3", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 0, scale: 0.90, y: 26, duration: 0.001 }, 0);
+      tl.fromTo("#s6-cap-1", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      tl.fromTo("#s6-cap-2", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      tl.fromTo("#s6-cap-3", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.001 }, 0);
+      tl.fromTo("#s6-record-zone", { opacity: 0, scale: 0.92 }, { opacity: 0, scale: 0.92, duration: 0.001 }, 0);
+      tl.fromTo("#s6-record-disc", { rotation: 0 }, { rotation: 0, duration: 0.001 }, 0);
+      tl.fromTo(yearState, { val: 1935 }, { val: 1935, duration: 0.001, onUpdate: function () { rpmYearEl.textContent = String(Math.round(yearState.val)); } }, 0);
+      tl.fromTo("#s6-shutter-coral", { scaleX: 0 }, { scaleX: 0, duration: 0.001 }, 0);
+      tl.fromTo("#s6-shutter-ink", { scaleX: 0 }, { scaleX: 0, duration: 0.001 }, 0);
+
+      tl.fromTo("#s6-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out", immediateRender: false }, 0.04);
+      tl.fromTo("#s6-alley-1", { scaleY: 0 }, { scaleY: 1, duration: 0.44, ease: "expo.out", immediateRender: false }, 0.06);
+      tl.fromTo("#s6-alley-2", { scaleY: 0 }, { scaleY: 1, duration: 0.44, ease: "expo.out", immediateRender: false }, 0.12);
+      tl.fromTo("#s6-record-zone", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, 0.08);
+      tl.fromTo("#s6-record-disc", { rotation: 0 }, { rotation: 5241.6, duration: 11.20, ease: "none", immediateRender: false }, 0);
+
+      tl.fromTo("#s6-panel-1", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.35)", immediateRender: false }, 0.05);
+      tl.fromTo("#s6-cap-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, 0.14);
+      tl.fromTo("#s6-readout-1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 0.08);
+      tl.fromTo("#s6-readout-1", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.18, ease: "power2.in", immediateRender: false }, 3.72);
+
+      tl.fromTo("#s6-panel-2", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.35)", immediateRender: false }, 3.96);
+      tl.fromTo("#s6-cap-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, 4.04);
+      tl.fromTo("#s6-readout-2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 3.96);
+      tl.fromTo("#s6-readout-2", { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.18, ease: "power2.in", immediateRender: false }, 7.66);
+
+      tl.fromTo("#s6-panel-3", { opacity: 0, scale: 0.90, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.35)", immediateRender: false }, 7.88);
+      tl.fromTo("#s6-cap-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, 7.94);
+      tl.fromTo("#s6-readout-3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.20, ease: "power3.out", immediateRender: false }, 7.90);
+      tl.fromTo(yearState, { val: 1935 }, { val: 1937, duration: 0.28, ease: "power2.out", immediateRender: false, onUpdate: function () { rpmYearEl.textContent = String(Math.round(yearState.val)); } }, 7.90);
+
+      tl.fromTo("#s6-record-disc", { rotation: 5241.6 }, { rotation: 4881.6, duration: 0.72, ease: "power2.inOut", immediateRender: false }, 11.20);
+      tl.fromTo(yearState, { val: 1937 }, { val: 1935, duration: 0.45, ease: "power2.inOut", immediateRender: false, onUpdate: function () { rpmYearEl.textContent = String(Math.round(yearState.val)); } }, 11.20);
+
+      tl.fromTo("#s6-readout-3", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 11.46);
+      tl.fromTo("#s6-header", { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 11.46);
+      tl.fromTo("#s6-cap-1", { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 11.46);
+      tl.fromTo("#s6-cap-2", { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 11.46);
+      tl.fromTo("#s6-cap-3", { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 11.46);
+
+      tl.fromTo("#s6-shutter-coral", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power3.inOut", immediateRender: false }, 11.56);
+      tl.fromTo("#s6-shutter-ink", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power3.inOut", immediateRender: false }, 11.56);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6-triptico-deco"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

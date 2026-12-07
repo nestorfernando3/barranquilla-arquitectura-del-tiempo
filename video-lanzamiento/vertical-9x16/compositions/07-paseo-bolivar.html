@@ -1,0 +1,492 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Piazzolla";
+      src: url("assets/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #131C2B;
+    }
+
+    #s7-coral-field {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1180px;
+      background-color: #B84A32;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(19, 28, 43, 0.06) 0px,
+        rgba(19, 28, 43, 0.06) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+      z-index: 1;
+    }
+
+    #s7-digits-backing {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1180px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #s7-masked-video-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1180px;
+      clip-path: url(#rex-digits-clip);
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    #v-s7-rex,
+    #v-s7-garcia {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+
+    #s7-hero-window {
+      position: absolute;
+      left: 84px;
+      top: 270px;
+      width: 912px;
+      height: 840px;
+      border: 3px solid #131C2B;
+      overflow: hidden;
+      z-index: 6;
+      background: #0B1220;
+    }
+
+    #v-s7-rex-win,
+    #v-s7-garcia-win {
+      position: absolute;
+      left: -84px;
+      top: -270px;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+
+    #s7-garcia-reticle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 912px;
+      height: 840px;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #s7-ink-block {
+      position: absolute;
+      left: 0;
+      top: 1180px;
+      width: 1080px;
+      height: 740px;
+      background: #131C2B;
+      z-index: 9;
+    }
+
+    #s7-ink-rule {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 2px;
+      background: #F2C46B;
+    }
+
+    #s7-kicker {
+      position: absolute;
+      left: 88px;
+      top: 32px;
+      width: 900px;
+      font-family: "Jost", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #F2C46B;
+      opacity: 0;
+    }
+
+    .s7-card {
+      position: absolute;
+      left: 88px;
+      top: 82px;
+      width: 900px;
+      opacity: 0;
+    }
+
+    .s7-meta {
+      font-family: "Jost", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F2C46B;
+    }
+
+    .s7-building {
+      margin-top: 6px;
+      font-family: "Piazzolla", serif;
+      font-weight: 600;
+      font-size: 66px;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
+      color: #F2E9D8;
+    }
+
+    .s7-narrative {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.24;
+      color: #F2E9D8;
+    }
+
+    #s7-drafting-sheet-rise {
+      position: absolute;
+      inset: 0;
+      background-color: #F2E9D8;
+      background-image:
+        linear-gradient(to right, rgba(19, 28, 43, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 28, 43, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-paseo-bolivar" data-width="1080" data-height="1920">
+    <div id="s7-coral-field" data-layout-ignore="true"></div>
+
+    <!-- Inline SVG clipPath + crisp #131C2B architectural shadow/outline for 480px stacked digits -->
+    <svg id="s7-digits-backing" viewBox="0 0 1080 1180" data-layout-ignore="true">
+      <defs>
+        <clipPath id="rex-digits-clip" clipPathUnits="userSpaceOnUse">
+          <text
+            x="540"
+            y="628"
+            text-anchor="middle"
+            font-family="Piazzolla, serif"
+            font-weight="900"
+            font-size="480"
+            letter-spacing="-14"
+          >19</text>
+          <text
+            id="s7-clip-num-bot"
+            x="540"
+            y="1068"
+            text-anchor="middle"
+            font-family="Piazzolla, serif"
+            font-weight="900"
+            font-size="480"
+            letter-spacing="-14"
+          >35</text>
+        </clipPath>
+      </defs>
+
+      <!-- Deep #131C2B drop shadow + outline behind the video-masked digits -->
+      <text
+        x="552"
+        y="640"
+        text-anchor="middle"
+        font-family="Piazzolla, serif"
+        font-weight="900"
+        font-size="480"
+        letter-spacing="-14"
+        fill="#131C2B"
+      >19</text>
+      <text
+        id="s7-shadow-num-bot"
+        x="552"
+        y="1080"
+        text-anchor="middle"
+        font-family="Piazzolla, serif"
+        font-weight="900"
+        font-size="480"
+        letter-spacing="-14"
+        fill="#131C2B"
+      >35</text>
+
+      <text
+        x="540"
+        y="628"
+        text-anchor="middle"
+        font-family="Piazzolla, serif"
+        font-weight="900"
+        font-size="480"
+        letter-spacing="-14"
+        fill="#131C2B"
+        stroke="#131C2B"
+        stroke-width="10"
+      >19</text>
+      <text
+        id="s7-stroke-num-bot"
+        x="540"
+        y="1068"
+        text-anchor="middle"
+        font-family="Piazzolla, serif"
+        font-weight="900"
+        font-size="480"
+        letter-spacing="-14"
+        fill="#131C2B"
+        stroke="#131C2B"
+        stroke-width="10"
+      >35</text>
+    </svg>
+
+    <!-- Live video gleaming inside giant 480px Piazzolla 900 stacked digits -->
+    <div id="s7-masked-video-stage" data-layout-ignore="true">
+      <video
+        id="v-s7-rex"
+        class="clip"
+        src="assets/footage/t10-rex.mp4"
+        data-start="0"
+        data-media-start="0.5"
+        data-duration="5"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+      <video
+        id="v-s7-garcia"
+        class="clip"
+        src="assets/footage/t11-garcia.mp4"
+        data-start="5"
+        data-hf-media-start-basis="local"
+        data-media-start="0.5"
+        data-duration="5"
+        data-track-index="1"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <!-- Sharp rectangular architectural viewport expanding over the coral field -->
+    <div id="s7-hero-window" data-layout-ignore="true">
+      <video
+        id="v-s7-rex-win"
+        class="clip"
+        src="assets/footage/t10-rex.mp4"
+        data-start="1.7"
+        data-hf-media-start-basis="local"
+        data-media-start="2.2"
+        data-duration="3.2"
+        data-beat="rex-window"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+      <video
+        id="v-s7-garcia-win"
+        class="clip"
+        src="assets/footage/t11-garcia.mp4"
+        data-start="6.35"
+        data-hf-media-start-basis="local"
+        data-media-start="1.85"
+        data-duration="3.65"
+        data-beat="garcia-window"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+
+      <!-- Crisp gold architectural reticle target on Edificio García's stepped ziggurat -->
+      <svg id="s7-garcia-reticle" viewBox="0 0 912 840">
+        <g stroke="#F2C46B" fill="none" stroke-width="2">
+          <rect x="336" y="136" width="240" height="240" opacity="0.72" />
+          <line x1="306" y1="256" x2="356" y2="256" />
+          <line x1="556" y1="256" x2="606" y2="256" />
+          <line x1="456" y1="106" x2="456" y2="156" />
+          <line x1="456" y1="356" x2="456" y2="406" />
+          <circle cx="456" cy="256" r="14" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="s7-ink-block" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div id="s7-ink-rule" data-layout-ignore="true"></div>
+      <div id="s7-kicker">ACTO III · PASEO BOLÍVAR</div>
+
+      <div id="s7-card-1" class="s7-card" data-hold="true">
+        <div class="s7-meta">7 DE FEBRERO DE 1935 · MANUEL CARRERÁ</div>
+        <h2 class="s7-building">Teatro Rex</h2>
+        <p class="s7-narrative">
+          Aletas verticales, refrigeración y cine sonoro en pleno centro.
+        </p>
+      </div>
+
+      <div id="s7-card-2" class="s7-card" data-hold="true">
+        <div class="s7-meta">C. 1939 · ESQUINA DEL PASEO BOLÍVAR</div>
+        <h2 class="s7-building">Edificio García</h2>
+        <p class="s7-narrative">
+          Una silueta escalonada que la ciudad dibuja de memoria, sin fotografía.
+        </p>
+      </div>
+    </div>
+
+    <div id="s7-drafting-sheet-rise" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const clipNumBot = document.getElementById("s7-clip-num-bot");
+    const shadowNumBot = document.getElementById("s7-shadow-num-bot");
+    const strokeNumBot = document.getElementById("s7-stroke-num-bot");
+
+    function setBottomDigits(val) {
+      clipNumBot.textContent = val;
+      shadowNumBot.textContent = val;
+      strokeNumBot.textContent = val;
+    }
+
+    // Architectural viewport choreography:
+    // 0.0..1.8s: closed (Rex gleaming inside 1935 digits)
+    // 1.8..4.85s: open to sharp rectangular architectural viewport
+    // 4.85..5.05s: snaps back to digits (rolling 1935 to 1939 with García inside!)
+    // 6.35..9.30s: opens into sharp architectural viewport for Edificio García
+    tl.fromTo(
+      "#s7-hero-window",
+      { clipPath: "inset(50% 50% 50% 50%)", opacity: 0 },
+      { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.44, ease: "expo.out" },
+      1.80
+    );
+    tl.fromTo(
+      "#s7-hero-window",
+      { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
+      { clipPath: "inset(50% 50% 50% 50%)", opacity: 0, duration: 0.22, ease: "power3.in", immediateRender: false },
+      4.62
+    );
+    tl.fromTo(
+      "#s7-hero-window",
+      { clipPath: "inset(50% 50% 50% 50%)", opacity: 0 },
+      { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.46, ease: "expo.out", immediateRender: false },
+      6.35
+    );
+
+    // Gold reticle locks onto Edificio García's stepped corner tower
+    tl.fromTo(
+      "#s7-garcia-reticle",
+      { opacity: 0, scale: 1.15 },
+      { opacity: 1, scale: 1, duration: 0.36, ease: "power3.out" },
+      6.70
+    );
+    tl.fromTo(
+      "#s7-garcia-reticle",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.20, ease: "power2.in", immediateRender: false },
+      9.10
+    );
+
+    // Deterministic year roll from 35 through 39 across 4.90s..5.42s
+    tl.eventCallback("onUpdate", function () {
+      const t = tl.time();
+      if (t < 4.92) {
+        setBottomDigits("35");
+      } else if (t < 5.06) {
+        setBottomDigits("36");
+      } else if (t < 5.20) {
+        setBottomDigits("37");
+      } else if (t < 5.34) {
+        setBottomDigits("38");
+      } else {
+        setBottomDigits("39");
+      }
+    });
+
+    // Persistent Paseo Bolívar kicker
+    tl.fromTo(
+      "#s7-kicker",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" },
+      0.10
+    );
+    tl.fromTo(
+      "#s7-kicker",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false },
+      9.16
+    );
+
+    // Card 1: Teatro Rex (0.15s to 4.80s)
+    tl.fromTo(
+      "#s7-card-1",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      0.15
+    );
+    tl.fromTo(
+      "#s7-card-1",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.16, ease: "power2.in", immediateRender: false },
+      4.64
+    );
+
+    // Card 2: Edificio García (4.92s to 9.30s)
+    tl.fromTo(
+      "#s7-card-2",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.20, ease: "power3.out" },
+      4.92
+    );
+    tl.fromTo(
+      "#s7-card-2",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.16, ease: "power2.in", immediateRender: false },
+      9.14
+    );
+
+    // Exit (9.30s to 10.00s): Warm limestone #F2E9D8 drafting sheet rises from y: 1920 to 0
+    tl.fromTo(
+      "#s7-drafting-sheet-rise",
+      { y: 1920 },
+      { y: 0, duration: 0.70, ease: "power3.inOut" },
+      9.30
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s7-paseo-bolivar"] = tl;
+    tl.seek(0);
+    setBottomDigits("35");
+  </script>
+</template>

@@ -26,16 +26,31 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background: #0B1220;
     }
 
-    #s5-bg {
+    #s5-video-stage {
       position: absolute;
-      inset: 0;
-      background: #0d1826;
-      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1202px;
+      overflow: hidden;
+      z-index: 2;
+      background: #0B1220;
     }
 
-    .s5-video {
+    #s5-prado-wrap,
+    #s5-romelio-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    #v-s5-prado,
+    #v-s5-romelio {
       position: absolute;
       left: 0;
       top: 0;
@@ -44,279 +59,298 @@
       object-fit: cover;
     }
 
-    #v-prado { z-index: 2; }
-    #v-romelio { z-index: 3; }
-    #v-rex { z-index: 4; }
+    #s5-pool-blueprint {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1200px;
+      z-index: 4;
+      pointer-events: none;
+    }
 
-    #s5-act-badge {
+    .s5-bp-casing {
+      fill: none;
+      stroke: rgba(19, 28, 43, 0.42);
+      stroke-width: 4;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    .s5-bp-stroke {
+      fill: none;
+      stroke: #F2C46B;
+      stroke-width: 2;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    #s5-band {
+      position: absolute;
+      left: 0;
+      top: 1200px;
+      width: 1080px;
+      height: 720px;
+      background: #0B1220;
+      z-index: 8;
+    }
+
+    #s5-band-rule {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 2px;
+      background: #F2C46B;
+    }
+
+    #s5-kicker {
       position: absolute;
       left: 88px;
-      top: 230px;
-      background: rgba(18, 18, 28, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.34);
-      border-radius: 999px;
-      padding: 14px 28px;
+      top: 28px;
+      width: 900px;
       font-family: "Jost", sans-serif;
+      font-weight: 500;
       font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       line-height: 1.2;
-      color: #f0be58;
-      z-index: 16;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #F2C46B;
       opacity: 0;
     }
 
     .s5-card {
       position: absolute;
       left: 88px;
-      width: 892px;
-      background: rgba(12, 22, 35, 0.92);
-      border: 1px solid rgba(240, 190, 88, 0.28);
-      border-radius: 6px;
-      padding: 30px 36px 34px;
+      top: 80px;
+      width: 900px;
       opacity: 0;
     }
-
-    #s5-card-a { top: 1120px; z-index: 10; }
-    #s5-card-b { top: 1140px; z-index: 11; }
-    #s5-card-c { top: 1120px; z-index: 12; }
 
     .s5-meta {
       font-family: "Jost", sans-serif;
+      font-weight: 500;
       font-size: 30px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.24;
-      color: #f0be58;
+      color: #F2C46B;
     }
 
-    .s5-title {
-      margin-top: 10px;
+    .s5-building {
+      margin-top: 6px;
       font-family: "Piazzolla", serif;
       font-weight: 600;
+      font-size: 66px;
       line-height: 1.04;
-      letter-spacing: -0.02em;
-      color: #fff9ee;
+      letter-spacing: -0.018em;
+      color: #F2E9D8;
     }
 
-    #s5-title-a { font-size: 68px; }
-    #s5-title-b { font-size: 64px; }
-    #s5-title-c { font-size: 68px; }
-
-    .s5-rule {
-      width: 100%;
-      height: 1px;
-      margin: 16px 0;
-      background: rgba(240, 190, 88, 0.24);
+    #s5-building-2 {
+      font-size: 62px;
     }
 
-    .s5-essay {
-      font-family: "Jost", sans-serif;
-      font-size: 40px;
+    .s5-narrative {
+      margin-top: 10px;
+      font-family: "Piazzolla", serif;
       font-weight: 400;
-      line-height: 1.25;
-      color: #f3ead8;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.24;
+      color: #F2E9D8;
     }
 
-    #s5-curtain {
+    #s5-fins-layer {
       position: absolute;
       inset: 0;
-      background: #f0be58;
-      z-index: 18;
-      opacity: 0;
+      z-index: 16;
       pointer-events: none;
     }
 
-    #s5-flash {
+    .s5-fin {
       position: absolute;
-      inset: 0;
-      background: rgba(246, 212, 140, 0.32);
-      z-index: 14;
-      opacity: 0;
-      pointer-events: none;
+      top: 0;
+      width: 218px;
+      height: 1920px;
+      background: #E5AA3E;
+      transform-origin: left center;
     }
+
+    #s5-fin-1 { left: 0px; }
+    #s5-fin-2 { left: 216px; }
+    #s5-fin-3 { left: 432px; }
+    #s5-fin-4 { left: 648px; }
+    #s5-fin-5 { left: 864px; }
   </style>
 
-  <div id="root" data-composition-id="s5-acto-iii-a" data-width="1080" data-height="1920">
-    <div id="s5-bg" data-layout-ignore="true"></div>
+  <div
+    id="root"
+    data-composition-id="s5-acto-iii-a"
+    data-width="1080"
+    data-height="1920"
+    data-motion-blur="on"
+  >
+    <div id="s5-video-stage" data-layout-allow-overflow="true">
+      <div id="s5-prado-wrap">
+        <video
+          id="v-s5-prado"
+          class="clip"
+          src="assets/footage/t05-el-prado.mp4"
+          data-start="0"
+          data-media-start="0.5"
+          data-duration="6.2"
+          data-track-index="1"
+          muted
+          playsinline
+        ></video>
 
-    <video
-      id="v-prado"
-      class="clip s5-video"
-      src="assets/footage/hotel-el-prado.mp4"
-      data-start="0"
-      data-duration="5.6"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
+        <!-- Golden architectural pool & courtyard wireframe aligned to El Prado pool -->
+        <svg id="s5-pool-blueprint" viewBox="0 0 1080 1200" data-layout-ignore="true">
+          <polygon class="s5-bp-casing" pathLength="1000" points="274,938 806,734 1054,984 522,1194" />
+          <polygon class="s5-bp-casing" pathLength="1000" points="356,1006 756,850 932,1026 532,1186" />
+          <polygon class="s5-bp-stroke" pathLength="1000" points="274,938 806,734 1054,984 522,1194" />
+          <polygon class="s5-bp-stroke" pathLength="1000" points="356,1006 756,850 932,1026 532,1186" />
+          <line class="s5-bp-stroke" pathLength="1000" x1="444" y1="1096" x2="844" y2="938" />
+          <line class="s5-bp-stroke" pathLength="1000" x1="556" y1="928" x2="732" y2="1106" />
+          <circle cx="644" cy="1017" r="10" fill="none" stroke="#F2C46B" stroke-width="2" />
+        </svg>
+      </div>
 
-    <video
-      id="v-romelio"
-      class="clip s5-video"
-      src="assets/footage/estadio-romelio-martinez.mp4"
-      data-start="5.6"
-      data-duration="3.0"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <video
-      id="v-rex"
-      class="clip s5-video"
-      src="assets/footage/cine-rex.mp4"
-      data-start="8.6"
-      data-duration="4.9"
-      data-track-index="1"
-      muted
-      playsinline
-    ></video>
-
-    <div id="s5-flash" data-layout-ignore="true"></div>
-
-    <div id="s5-act-badge">ACTO III · VÉRTIGO DÉCO</div>
-
-    <div id="s5-card-a" class="s5-card" data-layout-allow-caption-zone="true">
-      <div id="s5-meta-a" class="s5-meta">1930 · BURDETTE HIGGINS</div>
-      <h2 id="s5-title-a" class="s5-title">Hotel El Prado</h2>
-      <div id="s5-rule-a" class="s5-rule" data-layout-ignore="true"></div>
-      <p id="s5-essay-a" class="s5-essay">
-        Alas alrededor de la piscina. Contra el calor, sombra, aire y agua.
-      </p>
+      <div id="s5-romelio-wrap">
+        <video
+          id="v-s5-romelio"
+          class="clip"
+          src="assets/footage/t06-romelio.mp4"
+          data-start="5.8"
+          data-hf-media-start-basis="local"
+          data-media-start="0.4"
+          data-duration="5.2"
+          data-beat="romelio"
+          data-track-index="2"
+          muted
+          playsinline
+        ></video>
+      </div>
     </div>
 
-    <div id="s5-card-b" class="s5-card" data-layout-allow-caption-zone="true">
-      <div id="s5-meta-b" class="s5-meta">1934 · ART DÉCO DEPORTIVO</div>
-      <h2 id="s5-title-b" class="s5-title">Estadio Romelio Martínez</h2>
-      <div id="s5-rule-b" class="s5-rule" data-layout-ignore="true"></div>
-      <p id="s5-essay-b" class="s5-essay">
-        Torres como proas para la multitud del domingo.
-      </p>
+    <div id="s5-band" data-motion-blur="off" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true">
+      <div id="s5-band-rule" data-layout-ignore="true"></div>
+      <div id="s5-kicker">ACTO III · VÉRTIGO DÉCO</div>
+
+      <div id="s5-card-1" class="s5-card" data-hold="true">
+        <div id="s5-meta-1" class="s5-meta">1930 · BURDETTE HIGGINS</div>
+        <h2 id="s5-building-1" class="s5-building">Hotel El Prado</h2>
+        <p id="s5-copy-1" class="s5-narrative">
+          El clima del Caribe no se combate con muros: se gana con sombra, aire y agua.
+        </p>
+      </div>
+
+      <div id="s5-card-2" class="s5-card" data-hold="true">
+        <div id="s5-meta-2" class="s5-meta">1934 · ART DÉCO DEPORTIVO</div>
+        <h2 id="s5-building-2" class="s5-building">Estadio Romelio Martínez</h2>
+        <p id="s5-copy-2" class="s5-narrative">
+          Aletas déco y torres como proas para la multitud moderna del domingo.
+        </p>
+      </div>
     </div>
 
-    <div id="s5-card-c" class="s5-card" data-layout-allow-caption-zone="true">
-      <div id="s5-meta-c" class="s5-meta">7 DE FEBRERO DE 1935 · MANUEL CARRERÁ</div>
-      <h2 id="s5-title-c" class="s5-title">Teatro Rex</h2>
-      <div id="s5-rule-c" class="s5-rule" data-layout-ignore="true"></div>
-      <p id="s5-essay-c" class="s5-essay">
-        Esquina curva, aire refrigerado y cine sonoro en el centro.
-      </p>
+    <div id="s5-fins-layer" data-motion-blur="off" data-layout-ignore="true">
+      <div id="s5-fin-1" class="s5-fin"></div>
+      <div id="s5-fin-2" class="s5-fin"></div>
+      <div id="s5-fin-3" class="s5-fin"></div>
+      <div id="s5-fin-4" class="s5-fin"></div>
+      <div id="s5-fin-5" class="s5-fin"></div>
     </div>
-
-    <div id="s5-curtain" data-layout-ignore="true"></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Top Act III badge
+    // Iris opening onto Hotel El Prado pool from Scene 4
     tl.fromTo(
-      "#s5-act-badge",
-      { opacity: 0, y: -14 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
-      0.08
-    );
-    tl.fromTo(
-      "#s5-act-badge",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.26, ease: "power2.in", immediateRender: false },
-      13.14
+      "#s5-prado-wrap",
+      { clipPath: "circle(140px at 50% 42%)", x: 0 },
+      { clipPath: "circle(2200px at 50% 42%)", x: 0, duration: 0.45, ease: "power3.out" },
+      0.0
     );
 
-    // Shot A: Hotel El Prado (0.0–5.6s)
+    // Golden architectural pool wireframe draw (0.10s to 1.45s) and fade (2.35s to 2.95s)
     tl.fromTo(
-      "#s5-card-a",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
-      0.22
+      [".s5-bp-casing", ".s5-bp-stroke"],
+      { strokeDashoffset: 1000 },
+      { strokeDashoffset: 0, duration: 1.15, stagger: 0.04, ease: "power2.out" },
+      0.10
     );
     tl.fromTo(
-      "#s5-essay-a",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
-      0.38
-    );
-    tl.fromTo(
-      "#s5-card-a",
-      { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.22, ease: "power2.in", immediateRender: false },
-      5.18
+      "#s5-pool-blueprint",
+      { opacity: 0.96 },
+      { opacity: 0, duration: 0.60, ease: "power2.inOut", immediateRender: false },
+      2.35
     );
 
-    // Editorial curtain wipe (5.45–5.85s) -> Shot B
+    // Fast 8-frame horizontal whip transition at t = 6.0s (44.0s climax downbeat)
     tl.fromTo(
-      "#s5-curtain",
-      { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
-      { opacity: 1, clipPath: "inset(0% 0% 100% 0%)", duration: 0.001, ease: "none" },
-      5.44
+      "#s5-prado-wrap",
+      { x: 0 },
+      { x: -1080, duration: 0.27, ease: "power3.inOut", immediateRender: false },
+      5.86
     );
     tl.fromTo(
-      "#s5-curtain",
-      { clipPath: "inset(0% 0% 100% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power3.in", immediateRender: false },
-      5.45
-    );
-    tl.fromTo(
-      "#s5-curtain",
-      { clipPath: "inset(0% 0% 0% 0%)" },
-      { clipPath: "inset(100% 0% 0% 0%)", duration: 0.2, ease: "power3.out", immediateRender: false },
-      5.65
-    );
-    tl.fromTo(
-      "#s5-curtain",
-      { opacity: 1 },
-      { opacity: 0, duration: 0.001, ease: "none", immediateRender: false },
+      "#s5-romelio-wrap",
+      { x: 1080 },
+      { x: 0, duration: 0.27, ease: "power3.inOut" },
       5.86
     );
 
-    // Shot B: Estadio Romelio Martínez (5.6–8.6s)
+    // Persistent Act III kicker
     tl.fromTo(
-      "#s5-card-b",
-      { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" },
-      5.74
+      "#s5-kicker",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      0.12
     );
     tl.fromTo(
-      "#s5-card-b",
+      "#s5-kicker",
       { opacity: 1, y: 0 },
-      { opacity: 0, y: -8, duration: 0.2, ease: "power2.in", immediateRender: false },
-      8.32
+      { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false },
+      10.22
     );
 
-    // Beat cut flash at 8.6s -> Shot C: Teatro Rex (8.6–13.5s)
+    // Card 1: Hotel El Prado (0.20s to 5.80s)
     tl.fromTo(
-      "#s5-flash",
-      { opacity: 0 },
-      { opacity: 1, duration: 0.05, ease: "power1.out" },
-      8.57
+      "#s5-card-1",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      0.20
     );
     tl.fromTo(
-      "#s5-flash",
-      { opacity: 1 },
-      { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false },
-      8.62
+      "#s5-card-1",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -10, duration: 0.16, ease: "power2.in", immediateRender: false },
+      5.64
     );
 
+    // Card 2: Estadio Romelio Martínez (6.15s to 10.35s)
     tl.fromTo(
-      "#s5-card-c",
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
-      8.68
+      "#s5-card-2",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      6.15
     );
     tl.fromTo(
-      "#s5-essay-c",
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
-      8.82
-    );
-    tl.fromTo(
-      "#s5-card-c",
+      "#s5-card-2",
       { opacity: 1, y: 0 },
-      { opacity: 0, y: -10, duration: 0.26, ease: "power2.in", immediateRender: false },
-      13.12
+      { opacity: 0, y: -10, duration: 0.16, ease: "power2.in", immediateRender: false },
+      10.20
+    );
+
+    // Exit (10.40s to 11.00s): 5 vertical Solar Gold #E5AA3E Art Déco fins wipe across canvas
+    tl.fromTo(
+      ".s5-fin",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.42, stagger: 0.04, ease: "power3.inOut" },
+      10.40
     );
 
     window.__timelines = window.__timelines || {};
